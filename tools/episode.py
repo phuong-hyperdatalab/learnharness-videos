@@ -56,7 +56,10 @@ def srt(ep):
     print(f"{n - 1} dòng phụ đề, {off:.1f} s")
 
 
-def assemble(ep, module, quality="1080p60"):
+def assemble(ep, module, quality=None):
+    if quality is None:  # bản thật mới nhất: 1080p30 (render_all.sh -qh) hoặc 1080p60 cũ
+        base = ROOT / "media" / "videos" / module
+        quality = next((q for q in ("1080p30", "1080p60") if (base / q).exists()), "1080p30")
     vids = sorted((ROOT / "media" / "videos" / module / quality).glob("S[0-9][0-9]*.mp4"))
     segs = [sid for sid, _ in segments(ep)]
     assert len(vids) == len(segs), f"{len(vids)} cảnh nhưng {len(segs)} đoạn kịch bản"
@@ -80,4 +83,4 @@ def assemble(ep, module, quality="1080p60"):
 
 if __name__ == "__main__":
     cmd, ep = sys.argv[1], Path(sys.argv[2])
-    {"durations": lambda: durations(ep), "srt": lambda: srt(ep), "assemble": lambda: assemble(ep, sys.argv[3])}[cmd]()
+    {"durations": lambda: durations(ep), "srt": lambda: srt(ep), "assemble": lambda: assemble(ep, sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None)}[cmd]()

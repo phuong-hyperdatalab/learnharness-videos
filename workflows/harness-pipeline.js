@@ -6,7 +6,7 @@ export const meta = {
     { title: 'Kịch bản', detail: 'đọc nguồn ở HEAD (sources.py), viết script.md' },
     { title: 'Review', detail: '4 reviewer song song (nguồn, sự thật, dsh, sư phạm) + trọng tài, tối đa 1 vòng sửa' },
     { title: 'Lồng tiếng', detail: 'cổng review_gate, ElevenLabs giọng kênh, durations.json' },
-    { title: 'Hoạt hình', detail: 'Manim theo templates/bbg.py, render 1080p60', model: 'fable' },
+    { title: 'Hoạt hình', detail: 'Manim theo templates/bbg.py, render 1080p30 qua hàng đợi chung', model: 'fable' },
     { title: 'Ghép', detail: 'phụ đề, ghép video, thumbnail, SEO' },
     { title: 'QA', detail: 'kiểm tra khung hình, thời lượng, cập nhật kanban' },
   ],
@@ -19,7 +19,8 @@ const COMMON = `Bạn làm việc trong repo ${ROOT} (kênh YouTube "DeepSeek Ha
 Thông tin video (tiêu đề, phần, ref nguồn, thứ tự đăng) ở ${ROOT}/data/plan.json; danh mục nguồn ở ${ROOT}/data/sources.json.
 KHÔNG dùng learnharness.org làm nguồn (bản sao cũ). Đọc nguồn ở HEAD qua: python tools/sources.py path <REF>.
 Chạy lệnh từ thư mục gốc repo, mỗi lệnh Bash một lệnh riêng, không nối bằng && (quyền được cấp theo từng lệnh).
-Chỉ làm đúng nhiệm vụ của trạm mình; không commit, không sửa templates/, tools/, data/sources.json hay tập khác.`
+Chỉ làm đúng nhiệm vụ của trạm mình; không commit, không sửa templates/, tools/, data/sources.json hay tập khác.
+Máy dùng chung RAM/Docker với SWD-Videos và fl-pilot (đọc D:/Project/RENDERING.md): KHÔNG gọi docker trực tiếp, KHÔNG render song song; mọi render Manim chỉ qua bash tools/render_all.sh (tự xếp hàng ở D:/Project/.studio-queue, có thể phải chờ). KHÔNG BAO GIỜ dừng/khởi động lại Docker hay container khác; Docker treo thì trả ok=false và ghi rõ.`
 
 const RESULT = {
   type: 'object',
@@ -116,8 +117,9 @@ NHIỆM VỤ: lồng tiếng video ${code}, thư mục ${prev.folder}.
 NHIỆM VỤ: làm hoạt hình Manim cho video ${code}, thư mục ${prev.folder} (bước 4 trong PRODUCTION.md).
 - Viết ${prev.folder}/scenes/<mã_gạch_dưới>.py (ví dụ p0_01.py), from harness import * (templates/harness.py, trên nền bbg.py), theo STYLE_GUIDE.md: mọi cảnh có header(tên video, tên phần) cố định; nền tối; icon nét + khối node solid/tint + group viền đứt + arrow/elbow trắng có nhãn; dựng dần khớp lời đọc. Mỗi đoạn script là một class S<NN>...(Scene) dài đúng durations.json[key]. Thêm class Thumbnail theo mục 7.
 - Lệnh, đường dẫn file và đoạn code trên hình dùng khối terminal theo STYLE_GUIDE.md mục 9, chép đúng từng ký tự từ script.md.
+- Font mono trong image là "Noto Sans Mono" (đã đặt trong templates/harness.py); tránh ký tự ngoài font. Import _tint thì từ bbg, không phải harness.
 - Render nháp: bash tools/render_all.sh <file> -ql ; trích khung cuối mỗi cảnh trong media/videos/<tên file>/480p15 bằng ffmpeg vào thư mục tạm, ghép thành ảnh lưới và XEM ảnh. Sửa mọi chữ chồng chữ, đường nối cắt qua hộp, phần tử tràn khung.
-- Khi sạch: bash tools/render_all.sh <file> -qh
+- Khi sạch: bash tools/render_all.sh <file> -qh (ra media/videos/<tên file>/1080p30). Có thể render lại riêng vài cảnh nháp: bash tools/render_all.sh <file> -ql S03Ten S05Ten
 - Trả về folder và trong notes ghi tên module Manim (tên file không đuôi).`,
     { label: `hoạt hình ${code}`, phase: 'Hoạt hình', schema: RESULT, model: 'fable' }), code, 'Hoạt hình'),
 
@@ -127,14 +129,14 @@ NHIỆM VỤ: ghép video ${code}, thư mục ${prev.folder}. Ghi chú trạm tr
 - python tools/episode.py srt ${prev.folder}
 - python tools/episode.py assemble ${prev.folder} <module Manim>
 - Chép media/images/<module>/Thumbnail_ManimCE_v0.22.1.png thành ${prev.folder}/thumbnail.png
-- Viết ${prev.folder}/seo.md theo PRODUCTION.md bước 7 (mốc thời gian cộng dồn durations.json, mục Tham khảo ghi link GitHub của từng ref kèm commit đã review trong review/verdict.json, thẻ, 2 gợi ý Shorts).`,
+- Viết ${prev.folder}/seo.md theo PRODUCTION.md bước 7, theo đúng mẫu episodes/p0-01-vi-sao-can-harness/seo.md (mốc thời gian cộng dồn durations.json, mục Tham khảo ghi link GitHub của từng ref kèm commit đã review trong review/verdict.json, thẻ, 2 gợi ý Shorts).`,
     { label: `ghép ${code}`, phase: 'Ghép', schema: RESULT, effort: 'low' }), code, 'Ghép'),
 
   // 6. QA + kanban
   async (prev, code) => stop(await agent(`${COMMON}
 NHIỆM VỤ: kiểm tra chất lượng và cập nhật kanban cho video ${code}, thư mục ${prev.folder}.
 - python tools/review_gate.py check ${prev.folder} phải vẫn OK (nguồn có thể đổi trong lúc dựng). Nếu chặn: ok=false.
-- Kiểm tra: file <mã>-final.mp4 có cả hình và tiếng (ffprobe), thời lượng khớp tổng durations.json (±1 giây); trích 6 khung rải đều và xem: không lỗi chữ tiếng Việt, không chồng chữ, lệnh trên hình đúng với script.md; phụ đề vi.srt hợp lệ; seo.md đủ mục.
+- Kiểm tra: file <mã>-final.mp4 có cả hình và tiếng (ffprobe), thời lượng khớp tổng durations.json (±1 giây), độ phân giải 1920x1080; trích 6 khung rải đều và xem: không lỗi chữ tiếng Việt, không chồng chữ, lệnh trên hình đúng với script.md; phụ đề vi.srt hợp lệ; seo.md đủ mục.
 - Nếu có lỗi nhỏ ở seo/phụ đề thì tự sửa. Lỗi hình ảnh thì KHÔNG sửa, ghi rõ vào notes và trả ok=false.
 - Nếu đạt: python tools/tracker.py stage ${SLUG}:${code} "Thumbnail và SEO" "<tóm tắt>" ; rồi upload final.mp4 (render), subs/vi.srt (subtitle), thumbnail.png (thumbnail), script.md (script), review/verdict.json (review) bằng python tools/tracker.py upload ...
 - Không chuyển sang "Đã đăng", không tải lên YouTube (điều phối viên làm sau khi xem bản dựng).`,

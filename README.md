@@ -36,7 +36,7 @@ episodes/<mã>-<slug>/        script.md, review/, audio/, scenes/, subs/, seo.md
 
 ## Lịch đăng
 
-20h thứ Bảy hằng tuần, từ 16/01/2027 đến 21/08/2027 (không trùng tối thứ Tư của kênh SWD). Thứ tự đăng xen kẽ lý thuyết (P0–P3) với thực hành dsh (P4) và dự án (P5), xem `data/plan.json`.
+20h thứ Bảy hằng tuần, từ 19/12/2026 đến 24/07/2027 (không trùng tối thứ Tư của kênh SWD). Thứ tự đăng xen kẽ lý thuyết (P0–P3) với thực hành dsh (P4) và dự án (P5), xem `data/plan.json`.
 
 ## Lệnh thường dùng
 

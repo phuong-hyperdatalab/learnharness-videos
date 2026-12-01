@@ -4,7 +4,7 @@
   "name": "DeepSeek Harness Engineering",
   "language": "vi",
   "color": "#22B8CF",
-  "description": "Kênh tiếng Việt về Harness Engineering và DeepSeek Harness, theo khóa học trên learnharness.org. 32 video, 20h thứ Bảy hằng tuần từ 16/01/2027.",
+  "description": "Kênh tiếng Việt về Harness Engineering và DeepSeek Harness, theo khóa học trên learnharness.org. 32 video, 20h thứ Bảy hằng tuần từ 19/12/2026.",
   "stages": [
    "Kế hoạch",
    "Đối chiếu nguồn",
@@ -29,7 +29,7 @@
   ],
   "brief": "Kênh tiếng Việt cho lập trình viên đang dùng AI coding agent (Claude Code, Codex, DeepSeek Harness) và sinh viên học khóa DeepSeek Harness Engineering trên learnharness.org. Nguồn kiến thức chính là khóa Learn Harness Engineering (walkinglabs/learn-harness-engineering, bản tiếng Việt docs/vi, luôn đọc bản mới nhất, không đọc bản sao trên learnharness.org vì có thể cũ) và tài liệu chính thức của DeepSeek Harness (deepseek-ai/deepseek-harness, đang ở developer preview nên lệnh và API có thể đổi). Phần thực hành dùng dsh-installer, Harness Flow và Harness Map của Lam. Mỗi video 6-10 phút, mở bằng một tình huống thật khi dùng agent (agent báo xong nhưng test đỏ, agent quên việc sau khi nén ngữ cảnh...), kết bằng một việc cụ thể người xem làm được ngay trong repo của mình. Mọi con số, mốc thời gian và trích dẫn phải có nguồn; số liệu mà nguồn ghi là minh họa thì nói rõ là minh họa. Lộ trình 6 phần: P0 vì sao cần harness, P1 ngữ cảnh và trạng thái, P2 kiểm chứng và quan sát, P3 kỹ thuật mới (loop, graph, mổ xẻ harness), P4 thực hành dsh, P5 dự án; đăng xen kẽ lý thuyết với thực hành dsh. Hình ảnh dùng chung ngữ pháp v2 với kênh Kiến trúc phần mềm hiện đại (nền than, sơ đồ động). Mục tiêu 90 ngày: CTR trên 5%, thời lượng xem trên 45%, 1.000 người đăng ký."
  },
- "start_date": "2027-01-16",
+ "start_date": "2026-12-19",
  "publish_time": "20:00:00+07:00",
  "videos": [
   [

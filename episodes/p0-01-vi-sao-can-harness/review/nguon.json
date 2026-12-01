@@ -1,0 +1,31 @@
+{
+  "role": "nguon",
+  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s09-smaller-example",
+      "claim": "Agent mất gần cả phiên dò cấu trúc repo",
+      "problem": "Hơi mạnh hơn nguồn ở HEAD. Bản sửa a9342ff (22/10/2026) đã bỏ con số '40% cửa sổ ngữ cảnh' và thay bằng 'phần lớn phiên'; 'gần cả phiên' là phóng đại nhẹ so với câu đã được hiệu chỉnh.",
+      "evidence": "L01 @ HEAD fe2c4eb: .cache/sources/lhe/docs/vi/lectures/lecture-01-why-capable-agents-still-fail/index.md dòng 75 ('Agent dành phần lớn phiên để khám phá cấu trúc repo'); git show a9342ff cho dòng này",
+      "fix": "Agent dành phần lớn phiên để dò cấu trúc repo, viết code sai mẫu xử lý lỗi của dự án, ..."
+    },
+    {
+      "severity": "thap",
+      "segment": "s10-do-now",
+      "claim": "Bài giảng coi đây là bước có lợi tức cao nhất.",
+      "problem": "Bỏ sót ý kết quan trọng của nguồn khép lại câu mở đầu (phản xạ đổi sang mô hình đắt hơn ở s01): một file AGENTS.md có thể hiệu quả hơn việc nâng cấp lên mô hình đắt tiền hơn. Không sai, chỉ là cơ hội nối hook với kết.",
+      "evidence": "L01 @ HEAD: index.md dòng 57 và dòng 87 ('Một tệp AGENTS.md có thể hiệu quả hơn việc nâng cấp lên mô hình đắt tiền hơn')",
+      "fix": "Bài giảng coi đây là bước có lợi tức cao nhất: một file AGENTS.md có thể đáng giá hơn việc nâng cấp lên mô hình đắt tiền hơn."
+    },
+    {
+      "severity": "thap",
+      "segment": "s08-openai-experiment",
+      "claim": "Codex không kém, nó chỉ thiếu công cụ và cấu trúc.",
+      "problem": "Bỏ sót cách nhóm OpenAI khắc phục mà nguồn nêu: chia mục tiêu lớn thành các khối nhỏ (thiết kế, code, review, test) để agent lắp từng khối. Tùy chọn thêm nếu còn thời lượng; không bắt buộc.",
+      "evidence": "L01 @ HEAD: index.md dòng 65",
+      "fix": "Codex không kém, nó chỉ thiếu công cụ và cấu trúc. Họ chia mục tiêu lớn thành những khối nhỏ để agent lắp từng khối một."
+    }
+  ],
+  "notes": "drift --video P0-01: lhe 0 commit mới từ pin, pin = HEAD fe2c4eb; lần sửa gần nhất của L01 là a9342ff (22/10/2026, hiệu chỉnh số liệu dẫn nguồn). Kịch bản đã dùng đúng mọi số liệu đã sửa ở HEAD (77,2% Sonnet 4.5 ngày 29/09/2025; Opus 4.5 20 phút/$9 so với 6 giờ/$200, kết quả chưa hoàn thành; 08/2025, 3 lên 7 kỹ sư, ~1.500 PR, 3,5 PR/kỹ sư/ngày; ví dụ FastAPI không có số đo) và không còn số cũ nào (50-60%, 40%, 60%, 'chơi được hoàn toàn'). Chỉ có 3 phát hiện mức thấp; câu kết dẫn đúng P0-02 theo plan.json."
+}

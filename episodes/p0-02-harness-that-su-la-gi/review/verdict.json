@@ -1,0 +1,14 @@
+{
+ "code": "P0-02",
+ "verdict": "pass",
+ "summary": "Vong 1: 0 cao. 2 vua chap nhan: (1) s09 'phan hoi re nhat ma loi nhieu nhat' co nguon L02 index.md dong 91 (va dong 60 'ROI cao nhat'), su-pham bao sai; (2) nhip s06 ~55s vuot 15-35s: s06 co 5 buoc dung dan nen moi 3-5s van doi hinh, cung muc do dai voi P0-01 va muc tieu 990 tu/9 doan; neu dung hinh thay dai thi tach s06 thanh 2 canh o tram Manim. Thap (tuy chon): s08 neu du 5 nguyen nhan (dong 71); thong nhat 'AGENTS cham MD' voi P0-01; 'he thong con' ghi vao bang thuat ngu; 'thi nghiem loai tru (ablation)'. Nguon: lhe HEAD = pin fe2c4eb, khong drift.",
+ "reviewed_at": "2026-12-01T03:28:29+00:00",
+ "script_sha256": "053b85c0f703d29ba5179567d98f271e0a5eab999c1648af9b10b13d9ff54e58",
+ "refs": [
+  "L02"
+ ],
+ "source_commits": {
+  "lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"
+ },
+ "open_findings": 0
+}

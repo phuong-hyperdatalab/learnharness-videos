@@ -1,0 +1,32 @@
+{
+  "role": "nguon",
+  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s07-team-story",
+      "claim": "Bài giảng không kèm nghiên cứu công bố, nên hãy coi đây là câu chuyện tham khảo.",
+      "problem": "Đúng với HEAD nhưng nên biết lịch sử nguồn: commit 9fb48af (30/09/2026) từng đổi tiêu đề mục thành 'Ví dụ giảng dạy' và ghi 'tình huống và số liệu là giả định để giải thích', rồi bị revert ở 95c42ed (20/10/2026); HEAD lại gọi là 'Câu chuyện thật của một nhóm'. Chính người duy trì khóa học đã có lúc coi số liệu 20/60/80/80-100% là minh họa, nên cách nói 'câu chuyện tham khảo' của kịch bản là an toàn và nên giữ; nếu muốn chặt hơn có thể nói rõ số liệu không phải đo lường công bố.",
+      "evidence": "lhe@fe2c4eb docs/vi/lectures/lecture-02-what-a-harness-actually-is/index.md dòng 73-85; git show 9fb48af và 95c42ed trên cùng file",
+      "fix": "Giữ nguyên, hoặc: 'Bài giảng không kèm nghiên cứu công bố, nên hãy coi các con số dưới đây là câu chuyện tham khảo, không phải kết quả đo lường.'"
+    },
+    {
+      "severity": "thap",
+      "segment": "s08-ablation",
+      "claim": "Muốn tìm điểm nghẽn, bạn phải đọc nhật ký lỗi và tìm nguyên nhân: tác vụ mơ hồ, thiếu ngữ cảnh, hay thiếu kiểm chứng.",
+      "problem": "Liệt kê thiếu: HEAD nêu năm nhóm nguyên nhân (tác vụ mơ hồ, thiếu ngữ cảnh, môi trường không tái lập được, thiếu phản hồi xác minh, quản lý trạng thái đứt gãy). Câu 'hay' nghe như danh sách đủ. Ngoài ra kịch bản bỏ qua hai ý của nguồn: thành phần gỡ ra mà không ảnh hưởng thì chưa nên vội bỏ, và Anthropic thấy khi mô hình mạnh hơn một số thành phần mất vai trò nhưng thành phần mới quan trọng lại xuất hiện.",
+      "evidence": "lhe@fe2c4eb docs/vi/lectures/lecture-02-what-a-harness-actually-is/index.md dòng 36 và 71",
+      "fix": "'...tìm nguyên nhân: tác vụ mơ hồ, thiếu ngữ cảnh, môi trường không dựng lại được, thiếu kiểm chứng, hay trạng thái bị đứt. Và phần gỡ ra mà không thấy khác cũng đừng vội bỏ: có thể tác vụ hiện tại chưa dùng tới nó.'"
+    },
+    {
+      "severity": "thap",
+      "segment": "s06-five-subsystems",
+      "claim": "Năm là phản hồi: các lệnh kiểm chứng như test, kiểm tra kiểu, lint và build.",
+      "problem": "Ý mới quan trọng ở nguồn bị bỏ sót một phần: HEAD gọi phản hồi là 'hệ thống phụ có ROI cao nhất' ngay trong mục này (kịch bản chỉ nói ở s09, vậy là chấp nhận được). Ví dụ lệnh xác minh của nguồn là test, type check, lint và một lệnh 'make check' chạy tất cả; 'build' đến từ câu chuyện ở giai đoạn 3. Không sai, chỉ ghi nhận để reviewer sư phạm cân nhắc."
+      ,
+      "evidence": "lhe@fe2c4eb docs/vi/lectures/lecture-02-what-a-harness-actually-is/index.md dòng 60-67, 81, 91",
+      "fix": "Không bắt buộc sửa."
+    }
+  ],
+  "notes": "drift --video P0-02: 0 commit mới từ pin (lhe HEAD = pin fe2c4eb, 24/11/2026), không có ref nào cần diff. Đối chiếu từng đoạn s01-s09 với docs/vi bài 02 ở HEAD (và bản en): mọi ý, số liệu và lệnh còn khớp, không có phần bị viết lại hay xoá; chỉ có ba ghi chú mức thấp. Các ý 'đưa bản đồ, đừng đưa cẩm nang' và 'repo là nguồn sự thật' bị lược nhưng đã có tập riêng P0-03, P0-04 trong plan."
+}

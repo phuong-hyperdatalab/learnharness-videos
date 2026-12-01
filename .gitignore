@@ -12,3 +12,4 @@ __pycache__/
 .youtube/
 .claude/settings.local.json
 data/review/*.json
+episodes/*/build/

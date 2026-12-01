@@ -1,0 +1,375 @@
+1
+00:00:00,100 --> 00:00:02,488
+Bạn giao cho AI coding agent một việc.
+
+2
+00:00:02,538 --> 00:00:04,863
+Nó chạy khoảng hai mươi phút rồi báo:
+
+3
+00:00:04,913 --> 00:00:05,441
+xong rồi.
+
+4
+00:00:05,491 --> 00:00:06,660
+Bạn mở code ra xem.
+
+5
+00:00:06,710 --> 00:00:08,906
+Tính năng mới có, nhưng test cũ đỏ.
+
+6
+00:00:08,956 --> 00:00:11,794
+Một lỗi được sửa, một lỗi khác lại xuất hiện.
+
+7
+00:00:11,844 --> 00:00:15,324
+Và kết quả cuối cùng cũng không hẳn là thứ bạn yêu cầu.
+
+8
+00:00:15,374 --> 00:00:18,212
+Phản xạ đầu tiên là đổi sang mô hình đắt hơn.
+
+9
+00:00:18,262 --> 00:00:20,009
+Khoan đã, hãy xem từng bước.
+
+10
+00:00:20,660 --> 00:00:23,337
+Ngày hai mươi chín tháng chín năm 2025,
+
+11
+00:00:23,387 --> 00:00:28,861
+Anthropic công bố Claude Sonnet 4.5 đạt 77,2 phần trăm trên SWE-bench Verified.
+
+12
+00:00:28,911 --> 00:00:33,687
+Nhưng các bài trong benchmark có mô tả vấn đề rõ ràng và có sẵn test.
+
+13
+00:00:33,737 --> 00:00:35,924
+Việc hằng ngày của bạn thì khác:
+
+14
+00:00:35,974 --> 00:00:40,889
+yêu cầu mơ hồ, không có test, quy tắc nghiệp vụ nằm rải rác trong code.
+
+15
+00:00:40,939 --> 00:00:47,043
+Khoảng chênh giữa điểm benchmark và hiệu quả trên việc thật được gọi là khoảng cách năng
+
+16
+00:00:47,093 --> 00:00:47,323
+lực.
+
+17
+00:00:47,373 --> 00:00:50,890
+Và phần lớn khoảng cách đó không nằm trong mô hình.
+
+18
+00:00:51,539 --> 00:00:54,082
+Anthropic từng làm một phép so sánh.
+
+19
+00:00:54,132 --> 00:00:55,234
+Cùng một prompt:
+
+20
+00:00:55,284 --> 00:00:58,331
+xây một trình tạo trò chơi retro hai chiều.
+
+21
+00:00:58,381 --> 00:00:59,555
+Cùng một mô hình:
+
+22
+00:00:59,605 --> 00:01:00,203
+Opus 4.5.
+
+23
+00:01:00,253 --> 00:01:05,101
+Lần đầu chạy trần, không hỗ trợ gì, mất hai mươi phút và chín đô la.
+
+24
+00:01:05,151 --> 00:01:10,070
+Ứng dụng mở được, nhưng các thực thể trong game không phản hồi input.
+
+25
+00:01:10,120 --> 00:01:13,454
+Lần hai chạy trong harness đầy đủ với ba agent:
+
+26
+00:01:13,504 --> 00:01:18,280
+lập kế hoạch, sinh code và đánh giá, mất sáu giờ và hai trăm đô la.
+
+27
+00:01:18,329 --> 00:01:24,185
+Lần này lối chơi cốt lõi chạy được, dù vật lý còn thô và ứng dụng chưa hoàn thành.
+
+28
+00:01:24,235 --> 00:01:25,481
+Mô hình không đổi.
+
+29
+00:01:25,531 --> 00:01:27,210
+Thứ thay đổi là harness.
+
+30
+00:01:27,859 --> 00:01:28,976
+Vậy harness là gì?
+
+31
+00:01:29,026 --> 00:01:33,512
+Hiểu đơn giản, đó là toàn bộ phần kỹ thuật bên ngoài trọng số mô hình.
+
+32
+00:01:33,562 --> 00:01:38,631
+Hướng dẫn bạn đưa cho agent, công cụ nó được dùng, môi trường nó chạy trong đó,
+
+33
+00:01:38,681 --> 00:01:43,945
+cách lưu trạng thái giữa các phiên, và tín hiệu cho nó biết mình làm đúng hay sai.
+
+34
+00:01:43,995 --> 00:01:47,573
+Cái gì không phải trọng số mô hình thì thuộc về harness.
+
+35
+00:01:47,623 --> 00:01:53,341
+Theo OpenAI, Codex trong một repo có harness tốt đi thẳng từ không đáng tin cậy sang đáng
+
+36
+00:01:53,391 --> 00:01:53,859
+tin cậy.
+
+37
+00:01:53,909 --> 00:01:56,969
+Không phải tốt hơn một chút, mà đổi hẳn về chất.
+
+38
+00:01:57,619 --> 00:01:59,664
+Agent thường bị kẹt ở năm chỗ.
+
+39
+00:01:59,714 --> 00:02:00,991
+Một, yêu cầu mơ hồ.
+
+40
+00:02:01,041 --> 00:02:05,250
+Bạn nói thêm tìm kiếm, nhưng tìm cái gì, có phân trang không?
+
+41
+00:02:05,300 --> 00:02:06,716
+Agent buộc phải đoán.
+
+42
+00:02:06,766 --> 00:02:09,160
+Hai, quy ước chỉ nằm trong đầu bạn.
+
+43
+00:02:09,210 --> 00:02:15,234
+Cả nhóm dùng SQLAlchemy 2.0 nhưng agent viết kiểu 1.x, vì nó chưa từng thấy quy ước đó.
+
+44
+00:02:15,284 --> 00:02:21,099
+Ba, môi trường thiếu thứ, agent đốt ngữ cảnh vào lỗi cài gói thay vì làm việc chính.
+
+45
+00:02:21,149 --> 00:02:23,054
+Bốn, không có cách xác minh.
+
+46
+00:02:23,104 --> 00:02:27,871
+Không test, không lint, agent nhìn lại code thấy ổn là tuyên bố xong.
+
+47
+00:02:27,921 --> 00:02:29,268
+Năm, mất trạng thái.
+
+48
+00:02:29,318 --> 00:02:32,409
+Mỗi phiên mới lại phải khám phá dự án từ đầu.
+
+49
+00:02:33,059 --> 00:02:34,692
+Chỗ thứ tư đáng nói riêng.
+
+50
+00:02:34,742 --> 00:02:40,450
+Khoảng chênh giữa sự tự tin của agent và độ đúng thật của kết quả được gọi là khoảng cách
+
+51
+00:02:40,500 --> 00:02:41,032
+xác minh.
+
+52
+00:02:41,082 --> 00:02:45,690
+Agent nói tôi xong rồi khi chưa xong, đó là kiểu thất bại phổ biến nhất.
+
+53
+00:02:45,740 --> 00:02:46,920
+Anthropic còn thấy:
+
+54
+00:02:46,970 --> 00:02:51,643
+khi agent cảm nhận ngữ cảnh sắp cạn, nó vội kết thúc và bỏ bước kiểm tra.
+
+55
+00:02:51,693 --> 00:02:54,942
+Họ gọi đó là context anxiety, tức lo lắng ngữ cảnh.
+
+56
+00:02:54,992 --> 00:02:58,436
+Nếu không có điều kiện hoàn thành chạy được bằng lệnh,
+
+57
+00:02:58,486 --> 00:03:01,929
+agent sẽ tự đặt ra định nghĩa hoàn thành của riêng nó.
+
+58
+00:03:02,579 --> 00:03:05,165
+Nguyên tắc cốt lõi của bài này rất ngắn:
+
+59
+00:03:05,215 --> 00:03:08,723
+khi có sự cố, kiểm tra harness trước, đổi mô hình sau.
+
+60
+00:03:08,773 --> 00:03:14,389
+Nếu mô hình đó làm tốt những việc tương tự có cấu trúc rõ, hãy mặc định lỗi ở harness.
+
+61
+00:03:14,439 --> 00:03:16,432
+Cách làm là vòng lặp chẩn đoán.
+
+62
+00:03:16,482 --> 00:03:20,056
+Chạy agent, quan sát lỗi, quy lỗi về một trong năm lớp:
+
+63
+00:03:20,106 --> 00:03:24,206
+đặc tả tác vụ, ngữ cảnh, môi trường, xác minh, hoặc trạng thái.
+
+64
+00:03:24,256 --> 00:03:26,117
+Sửa đúng lớp đó rồi chạy lại.
+
+65
+00:03:26,167 --> 00:03:28,094
+Ghi một cuốn nhật ký đơn giản:
+
+66
+00:03:28,144 --> 00:03:30,993
+việc nào đạt, việc nào hỏng, hỏng ở lớp nào.
+
+67
+00:03:31,043 --> 00:03:34,089
+Sau vài vòng, bạn sẽ thấy điểm nghẽn nằm ở đâu.
+
+68
+00:03:34,739 --> 00:03:40,112
+Tháng tám năm 2025, ba kỹ sư OpenAI bắt đầu từ một repo trống với một quy tắc:
+
+69
+00:03:40,162 --> 00:03:42,754
+họ không tự viết code, chỉ Codex viết.
+
+70
+00:03:42,804 --> 00:03:47,621
+Năm tháng sau, repo có khoảng một triệu dòng code, nhóm lên bảy kỹ sư,
+
+71
+00:03:47,671 --> 00:03:51,028
+và đã gộp khoảng một nghìn năm trăm pull request,
+
+72
+00:03:51,078 --> 00:03:54,851
+trung bình ba phẩy năm pull request mỗi kỹ sư mỗi ngày.
+
+73
+00:03:54,901 --> 00:03:57,424
+Lúc đầu tiến độ lại chậm hơn dự kiến.
+
+74
+00:03:57,474 --> 00:04:00,900
+Codex không kém, nó chỉ thiếu công cụ và cấu trúc.
+
+75
+00:04:00,950 --> 00:04:06,809
+Mỗi lần vướng, họ không hỏi agent đã cố đủ chưa, mà hỏi agent đang thiếu năng lực gì.
+
+76
+00:04:07,459 --> 00:04:09,969
+Bài giảng còn kể một ví dụ gần hơn.
+
+77
+00:04:10,019 --> 00:04:16,112
+Một nhóm nhờ agent thêm một endpoint vào ứng dụng FastAPI, chỉ bằng một câu yêu cầu.
+
+78
+00:04:16,162 --> 00:04:21,889
+Agent mất gần cả phiên dò cấu trúc repo, viết code sai mẫu xử lý lỗi của dự án,
+
+79
+00:04:21,939 --> 00:04:27,080
+dùng cú pháp SQLAlchemy cũ, rồi báo xong khi endpoint vẫn lỗi lúc chạy.
+
+80
+00:04:27,130 --> 00:04:32,638
+Sau đó nhóm thêm file AGENTS chấm MD mô tả kiến trúc và phiên bản công nghệ,
+
+81
+00:04:32,688 --> 00:04:35,490
+thêm lệnh xác minh chạy pytest và mypy.
+
+82
+00:04:35,540 --> 00:04:40,024
+Cùng mô hình đó giờ làm theo quy ước và tự kiểm tra bằng lệnh.
+
+83
+00:04:40,074 --> 00:04:42,729
+Họ không đổi mô hình, họ đổi harness.
+
+84
+00:04:43,379 --> 00:04:45,730
+Việc bạn làm được ngay hôm nay:
+
+85
+00:04:45,780 --> 00:04:49,368
+tạo một file AGENTS chấm MD ở thư mục gốc repo.
+
+86
+00:04:49,418 --> 00:04:50,220
+Ghi ba thứ:
+
+87
+00:04:50,270 --> 00:04:54,556
+công nghệ và phiên bản đang dùng, các quy ước kiến trúc,
+
+88
+00:04:54,606 --> 00:04:57,343
+và lệnh xác minh mà agent phải chạy.
+
+89
+00:04:57,393 --> 00:05:01,756
+Với việc tiếp theo bạn giao, đừng chỉ viết thêm tìm kiếm.
+
+90
+00:05:01,806 --> 00:05:05,550
+Hãy viết tiêu chí hoàn thành kiểm được bằng lệnh:
+
+91
+00:05:05,600 --> 00:05:11,589
+endpoint nào, phân trang mặc định hai mươi mục, test và kiểm tra kiểu đều qua.
+
+92
+00:05:11,639 --> 00:05:15,150
+Bài giảng coi đây là bước có lợi tức cao nhất.
+
+93
+00:05:15,200 --> 00:05:16,389
+Video tiếp theo:
+
+94
+00:05:16,439 --> 00:05:20,569
+harness thật sự là gì, mọi thứ ngoài trọng số mô hình.

@@ -1,0 +1,31 @@
+{
+  "role": "su-that",
+  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s08-openai-experiment",
+      "claim": "Năm tháng sau, repo có khoảng một triệu dòng code, nhóm lên bảy kỹ sư, và đã gộp khoảng một nghìn năm trăm pull request",
+      "problem": "Gộp mốc thời gian chặt hơn nguồn: nguồn chỉ gắn 'năm tháng sau' với một triệu dòng code; bảy kỹ sư và 1.500 PR là 'sau đó' và 'trong cả giai đoạn'. Câu đọc vẫn chấp nhận được nhưng dễ hiểu là cả ba số đều tính đúng tại mốc 5 tháng.",
+      "evidence": "L01 docs/vi/lectures/lecture-01-why-capable-agents-still-fail/index.md dòng 63 (bản en dòng 63: 'The team later grew to seven engineers; over the period it merged about 1,500 PRs')",
+      "fix": "Năm tháng sau, repo có khoảng một triệu dòng code. Nhóm dần lên bảy kỹ sư, và trong cả giai đoạn đã gộp khoảng một nghìn năm trăm pull request, trung bình ba phẩy năm pull request mỗi kỹ sư mỗi ngày."
+    },
+    {
+      "severity": "thap",
+      "segment": "s09-smaller-example",
+      "claim": "[hình] chip đỏ \"khám phá repo cả phiên\"",
+      "problem": "Phóng đại so với nguồn: bài giảng nói agent dành 'phần lớn phiên' để khám phá; lời đọc đã nói 'gần cả phiên' nhưng chip hình ghi 'cả phiên'.",
+      "evidence": "L01 index.md dòng 75: 'Agent dành phần lớn phiên để khám phá cấu trúc repo'",
+      "fix": "Đổi chip thành \"khám phá repo gần cả phiên\" hoặc \"phần lớn phiên dò repo\"."
+    },
+    {
+      "severity": "thap",
+      "segment": "s02-benchmark-gap",
+      "claim": "Và phần lớn khoảng cách đó không nằm trong mô hình.",
+      "problem": "Nguồn không định lượng phần khoảng cách năng lực nằm ngoài mô hình; bài giảng nói vấn đề 'có thể hoàn toàn không nằm ở mô hình' và 'phần lớn thời gian, đó thậm chí không phải là vấn đề mô hình'. Ý gần đúng, nhưng câu khẳng định như một kết luận đo được.",
+      "evidence": "L01 index.md dòng 10 và dòng 84",
+      "fix": "Và bài giảng cho rằng, phần lớn thời gian, vấn đề không nằm ở mô hình."
+    }
+  ],
+  "notes": "Đã đối chiếu mọi con số, ngày, tên sản phẩm với L01 ở HEAD (lhe@fe2c4eb, bản vi và en khớp nhau): 77,2% SWE-bench Verified ngày 29/09/2025 (dòng 8), Opus 4.5 20 phút/9 đô la và 6 giờ/200 đô la (dòng 14), OpenAI 'không đáng tin cậy' sang 'đáng tin cậy' (dòng 18), context anxiety (dòng 27), năm lớp (dòng 45), tiêu chí hoàn thành 20 mục, pytest, mypy --strict (dòng 47-55), AGENTS.md ROI cao nhất (dòng 57), 08/2025, 3 rồi 7 kỹ sư, 1 triệu dòng, 1.500 PR, 3,5 PR/kỹ sư/ngày (dòng 63), ví dụ FastAPI và lệnh pytest/mypy (dòng 73-77) đều truy được; ví dụ FastAPI đã được gắn nhãn 'ví dụ trong bài giảng'. Không có phát hiện cao; ba phát hiện thấp chỉ là độ chặt diễn đạt. Không mở URL gốc của Anthropic/OpenAI; các số liệu bên ngoài được dẫn đúng như bài giảng trích."
+}

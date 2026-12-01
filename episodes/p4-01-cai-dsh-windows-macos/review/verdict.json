@@ -1,0 +1,17 @@
+{
+ "code": "P4-01",
+ "verdict": "pass",
+ "summary": "Vong 2: khong con muc cao/vua; cac muc vong 1 da sua dung nguon (s10 git add -A, s07 default-workspace, s03 Node/pnpm cai rieng, s09 thong tin dang nhap). Con 5 muc thap chap nhan, tuy chon: s09 them 'khong coi dsh la lop bao ve duy nhat'; s07 hinh AGENTS.md nen ghi nhan 'ban ghi vao'; s03 'luon lay ban moi' la hanh vi npx mac dinh; s08 ghep 2 nguon da chap nhan tu vong 1; s02 'mot video sau trong phan dsh nay'. Nguon o HEAD trung pin (installer d421c22, dsh 841f76d).",
+ "reviewed_at": "2026-12-01T03:31:11+00:00",
+ "script_sha256": "273503648943ef4af71b4bb204fabe6ca264bae299a48753970b41d16de5158b",
+ "refs": [
+  "INSTALLER",
+  "DSH-README",
+  "DSH-SAFETY"
+ ],
+ "source_commits": {
+  "dsh": "841f76d3c51966375ebed9b25512ebce4ac02079",
+  "installer": "d421c22bb821acd567f570ab155cedebe6dd3e79"
+ },
+ "open_findings": 0
+}

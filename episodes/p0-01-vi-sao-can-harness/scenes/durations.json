@@ -1,0 +1,12 @@
+{
+ "s01-hook": 20.56,
+ "s02-benchmark-gap": 30.88,
+ "s03-same-horse": 36.32,
+ "s04-what-is-harness": 29.76,
+ "s05-failure-modes": 35.44,
+ "s06-verification-gap": 29.52,
+ "s07-diagnostic-loop": 32.16,
+ "s08-openai-experiment": 32.72,
+ "s09-smaller-example": 35.92,
+ "s10-do-now": 37.84
+}

@@ -1,0 +1,9 @@
+{"role": "su-pham", "source_commits": {"installer": "d421c22", "dsh": "841f76d"},
+ "findings": [
+  {"severity": "thap", "segment": "s02-dsh-la-gi",
+   "claim": "Video sau trong phần này sẽ mổ xẻ kỹ ý tưởng đó.",
+   "problem": "Theo thứ tự đăng, P4-02 (Cordis) đến sau P0-03 và P0-04, nên 'video sau' có thể bị hiểu là video đăng ngay tiếp theo, trong khi câu kết s10 dẫn sang P0-03. Không sai, chỉ hơi dễ nhầm.",
+   "evidence": "data/plan.json thứ tự videos: P0-02, P4-01, P0-03, P0-04, P4-02",
+   "fix": "'Một video sau trong phần dsh này sẽ mổ xẻ kỹ ý tưởng đó.'"}
+ ],
+ "notes": "Vòng 2: cả 4 mục vòng 1 đã sửa (s07 nêu rõ default-workspace, s01 'chủ yếu chỉ với một dòng lệnh', s10 bỏ 'việc đầu tiên', s03 thêm câu đánh đổi). Thuật ngữ nhất quán, không phóng đại so với INSTALLER/SAFETY, có nhắc developer preview, câu kết dẫn đúng P0-03 là video đăng kế tiếp. Không có phát hiện cao hay vừa."}

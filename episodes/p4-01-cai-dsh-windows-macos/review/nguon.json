@@ -1,0 +1,18 @@
+{
+ "role": "nguon",
+ "source_commits": {
+  "installer": "d421c22bb821acd567f570ab155cedebe6dd3e79",
+  "dsh": "841f76d3c51966375ebed9b25512ebce4ac02079"
+ },
+ "findings": [
+  {
+   "severity": "thap",
+   "segment": "s09-an-toan",
+   "claim": "Sandbox và hộp thoại xin phép giúp giảm rủi ro, nhưng không bảo đảm cô lập.",
+   "problem": "Đúng với HEAD, nhưng vẫn bỏ sót một ý ngắn ngay sau đó trong SAFETY.md: không dựa vào dsh làm lớp bảo vệ an ninh duy nhất cho tác vụ không tin cậy. Danh sách tài nguyên ở dòng 9 cũng có 'processes' (tiến trình), kịch bản không nhắc. Không sai, chỉ chưa đủ.",
+   "evidence": "DSH-SAFETY .cache/sources/dsh/SAFETY.md dòng 9, 13, 15 (dsh@841f76d)",
+   "fix": "Tùy chọn: '... nhưng không bảo đảm cô lập, nên đừng coi dsh là lớp bảo vệ duy nhất khi chạy việc không tin cậy.'"
+  }
+ ],
+ "notes": "Vòng 2: hai nguồn ở HEAD vẫn trùng pin (installer d421c22, dsh 841f76d; drift 0 commit, git ls-remote khớp), không ref nào đổi. Hai mục thấp vòng 1 đã được sửa đúng nguồn (s03 Node/pnpm luôn cài riêng, Git chỉ nếu thiếu trên Windows; s09 thêm ý không lộ thông tin đăng nhập; s08 thêm biến môi trường đặt commit khác). Mọi lệnh, đường dẫn, phiên bản (Node 24.22.3, pnpm 11.28.5, dsh 0.2.3-alpha.3, Flow 8c395eb, Map 2e2fc4b), 5–10 phút, 4 GB khớp HEAD; chỉ còn một ý bỏ sót mức thấp, tùy chọn."
+}

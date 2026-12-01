@@ -1,0 +1,9 @@
+{
+  "role": "dsh",
+  "source_commits": {
+    "dsh": "841f76d3c51966375ebed9b25512ebce4ac02079",
+    "installer": "d421c22bb821acd567f570ab155cedebe6dd3e79"
+  },
+  "findings": [],
+  "notes": "Vòng 2: drift = 0 commit mới từ pin cho dsh và installer, nên docs/upgrade-guide không có thay đổi phá vỡ cần xét. Đã đối chiếu lại ở HEAD: npx @deepseek-ai/dsh web (README.md dòng 24, apps/cli/package.json dòng 2), Cordis và developer preview (README dòng 7, 11-13), lệnh irm/curl chép đúng README installer dòng 16 và 38, Node 24.22.3 / pnpm 11.28.5 / MinGit chỉ khi thiếu (install-dsh.cmd dòng 18-20, 53; README dòng 79-87), dsh 0.2.3-alpha.3 commit 841f76d, Flow 8c395eb, Map 2e2fc4b, DONE / INSTALL FAILED, C:\\dsh, ~/dsh, run-dsh, default-workspace và điều kiện cài mới (README dòng 57-68), biến môi trường ghim (README dòng 94-106), 5 khuyến nghị SAFETY.md dòng 19-23: đều khớp. Hai phát hiện thấp vòng 1 đã được sửa (s03 nay nói Node.js và pnpm luôn cài riêng, Git chỉ khi máy Windows thiếu; s09 đã thêm ý không lộ thông tin đăng nhập). Kịch bản nhắc dsh là developer preview (s02) và thông báo an toàn (s09)."
+}

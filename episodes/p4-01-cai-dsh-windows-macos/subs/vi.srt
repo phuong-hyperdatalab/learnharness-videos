@@ -1,0 +1,343 @@
+1
+00:00:00,100 --> 00:00:03,590
+Bạn muốn thử một AI coding agent mới cho repo của mình.
+
+2
+00:00:03,640 --> 00:00:07,903
+Cả buổi trôi qua, bạn vẫn chưa gõ được câu lệnh đầu tiên cho agent:
+
+3
+00:00:07,953 --> 00:00:10,285
+máy thiếu Git, Node.js sai phiên bản,
+
+4
+00:00:10,335 --> 00:00:14,341
+còn thư mục dự án lại nằm trong OneDrive đang đồng bộ liên tục.
+
+5
+00:00:14,391 --> 00:00:18,654
+Video này đi từ máy trống đến lúc DeepSeek Harness, gọi tắt là dsh,
+
+6
+00:00:18,704 --> 00:00:22,131
+chạy trong trình duyệt, chủ yếu chỉ với một dòng lệnh.
+
+7
+00:00:22,181 --> 00:00:23,290
+Hãy xem từng bước.
+
+8
+00:00:23,940 --> 00:00:28,308
+DeepSeek Harness là một agent harness mã nguồn mở do DeepSeek phát triển.
+
+9
+00:00:28,358 --> 00:00:33,512
+Nó được xây trên kiến trúc mọi thứ đều là plugin, dựa trên một thư viện tên là Cordis.
+
+10
+00:00:33,562 --> 00:00:36,417
+Video sau trong phần này sẽ mổ xẻ kỹ ý tưởng đó.
+
+11
+00:00:36,467 --> 00:00:38,778
+Điều quan trọng cần biết trước khi cài:
+
+12
+00:00:38,828 --> 00:00:42,348
+dsh đang ở giai đoạn developer preview, thay đổi rất nhanh,
+
+13
+00:00:42,398 --> 00:00:47,130
+và chính nhóm phát triển cảnh báo rằng sẽ có những thay đổi phá vỡ tương thích.
+
+14
+00:00:47,780 --> 00:00:49,103
+Có hai đường để cài.
+
+15
+00:00:49,153 --> 00:00:53,154
+Đường chính thức trong README của dsh là cài Node.js trước,
+
+16
+00:00:53,204 --> 00:00:56,725
+rồi chạy lệnh n p x tải gói dsh và mở giao diện web.
+
+17
+00:00:56,775 --> 00:01:01,668
+Đường thứ hai, mà kênh dùng cho phần thực hành, là bộ cài dsh-installer.
+
+18
+00:01:01,718 --> 00:01:06,269
+Nó cài một bước trên Windows và macOS, không cần cài Node.js trước.
+
+19
+00:01:06,319 --> 00:01:11,625
+Bộ cài tự đặt một bản Node.js và pnpm riêng, thêm Git nếu máy Windows chưa có,
+
+20
+00:01:11,675 --> 00:01:14,577
+build dsh từ mã nguồn ở một commit đã ghim,
+
+21
+00:01:14,627 --> 00:01:19,246
+rồi cài thêm hai plugin của khóa học là Harness Flow và Harness Map.
+
+22
+00:01:19,296 --> 00:01:19,864
+Đánh đổi:
+
+23
+00:01:19,914 --> 00:01:25,769
+cách chính thức luôn lấy bản mới, còn bộ cài cho mọi người cùng một môi trường đã thử.
+
+24
+00:01:26,419 --> 00:01:32,739
+Trên Windows, mở PowerShell bằng cách nhấn phím Windows, gõ chữ PowerShell rồi nhấn Enter.
+
+25
+00:01:32,789 --> 00:01:35,995
+Dán dòng lệnh trên màn hình vào và nhấn Enter.
+
+26
+00:01:36,045 --> 00:01:40,454
+Bạn chờ khoảng năm đến mười phút, đến khi cửa sổ hiện chữ DONE.
+
+27
+00:01:40,504 --> 00:01:46,682
+Nếu không muốn dùng PowerShell, bạn có thể tải file install-dsh chấm cmd về và nhấp đúp.
+
+28
+00:01:46,732 --> 00:01:51,778
+Khi Windows hiện cảnh báo bảo vệ máy tính, bấm More info rồi Run anyway.
+
+29
+00:01:51,828 --> 00:01:54,538
+Mọi thứ được cài vào thư mục dsh ở ổ C.
+
+30
+00:01:54,588 --> 00:01:59,209
+Nếu máy chưa có Git, bộ cài đặt một bản Git riêng vào cùng chỗ đó.
+
+31
+00:01:59,859 --> 00:02:04,578
+Trên macOS, nhấn Command và phím cách, gõ Terminal rồi nhấn Return.
+
+32
+00:02:04,628 --> 00:02:07,995
+Dán dòng lệnh curl trên màn hình và nhấn Return.
+
+33
+00:02:08,045 --> 00:02:13,191
+Lần đầu, macOS có thể hỏi cài Command Line Tools, đây là gói cần cho Git.
+
+34
+00:02:13,241 --> 00:02:17,035
+Bấm Install, chờ xong, rồi chạy lại đúng dòng lệnh đó.
+
+35
+00:02:17,085 --> 00:02:21,020
+Cũng chờ khoảng năm đến mười phút đến khi thấy chữ DONE.
+
+36
+00:02:21,070 --> 00:02:25,291
+Lần này mọi thứ nằm trong thư mục dsh ở thư mục nhà của bạn.
+
+37
+00:02:25,341 --> 00:02:29,206
+Trên cả hai hệ điều hành, bạn không cần quyền quản trị,
+
+38
+00:02:29,256 --> 00:02:33,049
+chỉ cần kết nối Internet và khoảng bốn gigabyte trống.
+
+39
+00:02:33,699 --> 00:02:40,378
+Để khởi động, trên Windows bạn nhấp đúp file run-dsh chấm cmd trong thư mục dsh ở ổ C.
+
+40
+00:02:40,428 --> 00:02:46,559
+Trên macOS, nhấp đúp file run-dsh chấm command trong thư mục dsh ở thư mục nhà.
+
+41
+00:02:46,609 --> 00:02:49,063
+Trình duyệt sẽ mở giao diện dsh.
+
+42
+00:02:49,113 --> 00:02:54,461
+Lần đầu, bạn nhập API key DeepSeek của chính mình ngay trên trang đó.
+
+43
+00:02:54,511 --> 00:02:57,121
+Bộ cài không chứa sẵn API key nào.
+
+44
+00:02:57,171 --> 00:03:01,346
+Từ đây, phiên làm việc mới mặc định dùng Harness Flow,
+
+45
+00:03:01,396 --> 00:03:04,554
+còn Harness Map nằm sẵn ở panel bên phải.
+
+46
+00:03:04,604 --> 00:03:10,969
+Muốn dừng dsh, đóng cửa sổ dòng lệnh đang chạy nó, hoặc trên macOS nhấn Control C.
+
+47
+00:03:11,619 --> 00:03:15,585
+Bộ cài còn clone sẵn một dự án khởi đầu tên là harness-tool.
+
+48
+00:03:15,635 --> 00:03:18,797
+Lần đầu mở dsh, dự án này là workspace mặc định.
+
+49
+00:03:18,847 --> 00:03:22,678
+Dự án khởi đầu cố ý không chọn sẵn ngôn ngữ hay framework.
+
+50
+00:03:22,728 --> 00:03:27,229
+Bạn tự chọn công nghệ trong bài thực hành, rồi ghi lại lệnh cài đặt,
+
+51
+00:03:27,279 --> 00:03:30,775
+lệnh chạy và lệnh kiểm chứng vào file AGENTS chấm md.
+
+52
+00:03:30,825 --> 00:03:34,791
+Lưu ý, dsh chỉ tạo workspace mặc định khi cài mới hoàn toàn.
+
+53
+00:03:34,841 --> 00:03:40,479
+Nếu bạn đã dùng dsh trước đó, hãy tự thêm thư mục default-workspace nằm trong thư mục
+
+54
+00:03:40,529 --> 00:03:43,289
+deepseek-harness của bộ cài làm workspace.
+
+55
+00:03:43,939 --> 00:03:47,333
+Vì sao bộ cài lại ghim phiên bản cụ thể của từng thứ?
+
+56
+00:03:47,383 --> 00:03:49,088
+Vì dsh đang thay đổi nhanh.
+
+57
+00:03:49,138 --> 00:03:51,427
+Plugin được ghim theo commit đầy đủ,
+
+58
+00:03:51,477 --> 00:03:55,910
+nên một lần cài mới không âm thầm chạy theo một nhánh đang di chuyển.
+
+59
+00:03:55,960 --> 00:04:01,238
+Bộ cài cũng đặt thư mục workspace trong thư mục cài đặt thay vì thư mục Documents,
+
+60
+00:04:01,288 --> 00:04:04,227
+để dự án không bị OneDrive hay iCloud đồng bộ.
+
+61
+00:04:04,277 --> 00:04:06,891
+Nếu cài hỏng, cửa sổ hiện INSTALL FAILED.
+
+62
+00:04:06,941 --> 00:04:10,660
+Bạn chụp màn hình gửi người hỗ trợ, sửa lỗi, rồi chạy lại.
+
+63
+00:04:10,710 --> 00:04:12,869
+Những bước đã xong sẽ được bỏ qua.
+
+64
+00:04:12,919 --> 00:04:18,457
+Khi cần bản mới hơn, bộ cài cho phép đặt commit khác qua biến môi trường rồi chạy lại.
+
+65
+00:04:18,507 --> 00:04:19,431
+Đánh đổi ở đây:
+
+66
+00:04:19,481 --> 00:04:24,889
+bạn có một môi trường ổn định cho khóa học, nhưng không tự động có bản dsh mới nhất.
+
+67
+00:04:25,540 --> 00:04:29,689
+Trước khi giao việc thật cho agent, hãy đọc thông báo an toàn của dsh.
+
+68
+00:04:29,740 --> 00:04:32,990
+Đây là phần mềm thử nghiệm, chưa qua kiểm toán bảo mật.
+
+69
+00:04:33,040 --> 00:04:37,970
+Nó có thể chạy mã và lệnh do mô hình sinh ra, nạp plugin bên thứ ba, truy cập mạng,
+
+70
+00:04:38,020 --> 00:04:40,610
+file và thông tin đăng nhập mà bạn cho phép.
+
+71
+00:04:40,660 --> 00:04:45,110
+Sandbox và hộp thoại xin phép giúp giảm rủi ro, nhưng không bảo đảm cô lập.
+
+72
+00:04:45,160 --> 00:04:46,910
+Vì vậy nhóm phát triển khuyên:
+
+73
+00:04:46,960 --> 00:04:51,590
+chạy với quyền tối thiểu, ưu tiên máy ảo, container hoặc một môi trường riêng,
+
+74
+00:04:51,640 --> 00:04:56,930
+giữ bản sao lưu, không đưa thông tin đăng nhập hay dữ liệu nhạy cảm cho nó nếu không chấp
+
+75
+00:04:56,980 --> 00:05:02,090
+nhận rủi ro, và xem kỹ plugin, cấu hình cùng các lệnh được đề xuất trước khi cho chạy.
+
+76
+00:05:02,740 --> 00:05:06,237
+Việc bạn làm được ngay hôm nay, kể cả khi chưa cài dsh:
+
+77
+00:05:06,287 --> 00:05:10,043
+mở repo của bạn, thêm mọi thay đổi đang dở, kể cả file mới,
+
+78
+00:05:10,093 --> 00:05:14,816
+rồi commit để có điểm quay lại, rồi tạo file AGENTS chấm md ở thư mục gốc.
+
+79
+00:05:14,866 --> 00:05:16,106
+Viết vào đó ba dòng:
+
+80
+00:05:16,156 --> 00:05:19,525
+lệnh cài đặt, lệnh chạy và lệnh kiểm chứng của dự án.
+
+81
+00:05:19,575 --> 00:05:24,686
+Đó cũng là việc dự án khởi đầu của khóa học yêu cầu bạn làm trong bài thực hành,
+
+82
+00:05:24,736 --> 00:05:26,814
+và cả bạn lẫn agent đều đọc được.
+
+83
+00:05:26,864 --> 00:05:30,362
+Nhưng vì sao mọi thứ agent cần lại phải nằm trong repo,
+
+84
+00:05:30,412 --> 00:05:33,781
+chứ không phải trong đầu bạn hay trong tin nhắn chat?
+
+85
+00:05:33,831 --> 00:05:35,522
+Video tiếp theo sẽ trả lời:
+
+86
+00:05:35,572 --> 00:05:38,489
+repo phải là nguồn sự thật duy nhất của agent.

@@ -4,6 +4,7 @@
 Quy tắc (plan.json):
   "schedule": {"start": "2026-12-05", "time": "20:00:00+07:00", "weekdays": [0,1,2,3,4,5,6], "launch": 3}
   - launch: số video công khai cùng lúc ngày ra mắt (gói khởi đầu); launch_time: giờ của gói này (mặc định = time).
+  - same_day_after_launch: true thì video đầu tiên sau gói ra mắt đăng ngay tối ngày ra mắt (giờ "time").
   - weekdays: thứ trong tuần được đăng (0 = thứ Hai ... 6 = Chủ nhật). Mỗi ngày tối đa 1 video sau gói ra mắt.
 youtube.py và seed_channel.mjs đọc data/schedule.json, nên đổi nhịp chỉ cần sửa plan.json rồi chạy lại lệnh này.
 """
@@ -21,8 +22,9 @@ def build():
     codes = [v[0] for v in plan["videos"]]
     for c in codes[: s.get("launch", 1)]:
         out[c] = f"{d.isoformat()}T{s.get('launch_time', s['time'])}"
-    for c in codes[s.get("launch", 1):]:
-        d += timedelta(days=1)
+    for i, c in enumerate(codes[s.get("launch", 1):]):
+        if not (i == 0 and s.get("same_day_after_launch")):
+            d += timedelta(days=1)
         while d.weekday() not in days:
             d += timedelta(days=1)
         out[c] = f"{d.isoformat()}T{s['time']}"

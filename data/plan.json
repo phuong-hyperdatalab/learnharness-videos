@@ -1,10 +1,11 @@
 {
  "channel": {
   "slug": "harness-vn",
-  "name": "DeepSeek Harness Engineering",
+    "name": "LearnHarness - Làm chủ AI Agent",
+    "youtube_channel_id": "UClmtoL_ZPSOOg0lFWq9iOsQ",
   "language": "vi",
   "color": "#22B8CF",
-  "description": "Kênh tiếng Việt về Harness Engineering và DeepSeek Harness, theo khóa học trên learnharness.org. 32 video: ra mắt 3 video 15h ngày 01/12/2026, sau đó mỗi ngày 1 video lúc 20h.",
+  "description": "Kênh tiếng Việt về Harness Engineering và DeepSeek Harness, theo khóa học trên learnharness.org. 32 video: ra mắt 15h ngày 01/12/2026, sau đó mỗi ngày 1 video lúc 20h (đến 31/12).",
   "stages": [
    "Kế hoạch",
    "Đối chiếu nguồn",
@@ -315,7 +316,8 @@
    5,
    6
   ],
-  "launch": 3,
+  "launch": 1,
+  "same_day_after_launch": true,
   "launch_time": "15:00:00+07:00"
  }
 }

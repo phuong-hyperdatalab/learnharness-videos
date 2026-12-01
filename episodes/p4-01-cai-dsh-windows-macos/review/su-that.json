@@ -1,0 +1,34 @@
+{
+  "role": "su-that",
+  "source_commits": {
+    "installer": "d421c22bb821acd567f570ab155cedebe6dd3e79",
+    "dsh": "841f76d3c51966375ebed9b25512ebce4ac02079"
+  },
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s07-starter",
+      "claim": "(hình) Bên trong hiện icon_doc \"AGENTS.md\" màu vàng với ba dòng trống: \"cài đặt\", \"chạy\", \"kiểm chứng\".",
+      "problem": "chưa kiểm được: README của installer chỉ nói học viên ghi lệnh cài đặt, chạy, kiểm chứng vào AGENTS.md trong bài thực hành. Không nguồn nào nói starter có sẵn AGENTS.md với ba mục trống. Repo harness-tool không có trong danh mục nguồn. Lời đọc đúng nguồn, chỉ hình có thể gợi ý sai.",
+      "evidence": "INSTALLER .cache/sources/installer/README.md dòng 59-61 (installer@d421c22)",
+      "fix": "Giữ lời đọc. Trên hình, cho AGENTS.md hiện ra như file học viên sẽ viết (ví dụ nhãn \"bạn ghi vào\"), không phải file có sẵn trong starter."
+    },
+    {
+      "severity": "thap",
+      "segment": "s03-hai-cach-cai",
+      "claim": "Đánh đổi: cách chính thức luôn lấy bản mới, còn bộ cài cho mọi người cùng một môi trường đã thử.",
+      "problem": "suy luận, không phải lời nguồn: DSH-README không nói npx luôn lấy bản mới nhất (đúng với hành vi mặc định của npx khi không ghi phiên bản). Vế sau khớp INSTALLER: ghim commit, 'tested revision', CI cài trên máy sạch.",
+      "evidence": "DSH-README .cache/sources/dsh/README.md dòng 21-24; INSTALLER README dòng 84, 94, 104-105, 119",
+      "fix": "Có thể giữ. Hoặc: 'cách chính thức lấy bản đang phát hành trên npm, còn bộ cài cho mọi người cùng một phiên bản đã thử.'"
+    },
+    {
+      "severity": "thap",
+      "segment": "s08-vi-sao-ghim",
+      "claim": "Vì sao bộ cài lại ghim phiên bản cụ thể của từng thứ? Vì dsh đang thay đổi nhanh.",
+      "problem": "ghép hai nguồn (giữ từ vòng 1, chấp nhận được): INSTALLER chỉ nêu lý do ghim plugin là không âm thầm đi theo nhánh đang di chuyển; 'thay đổi nhanh' đến từ DSH-README. Câu kế tiếp đã nói đúng lý do của installer.",
+      "evidence": "INSTALLER README dòng 94, 101; DSH-README dòng 13",
+      "fix": "Giữ nguyên."
+    }
+  ],
+  "notes": "Vòng 2: các mục vòng 1 đã sửa đúng (git add -A + commit -m ở s10; câu starter khớp README dòng 61; s03 Node.js/pnpm cài riêng, Git chỉ khi Windows thiếu; s09 đủ 5 khuyến nghị SAFETY.md dòng 19-23). Mọi con số, đường dẫn, lệnh và tên (5–10 phút, 4 GB, C:\\dsh, ~/dsh, run-dsh.cmd/.command, Node.js 24.22.3, pnpm 11.28.5, dsh 0.2.3-alpha.3, Flow 8c395eb, Map 2e2fc4b, Cordis, developer preview, npx @deepseek-ai/dsh web, không kèm API key) khớp nguồn ở HEAD. Không có mục cao hay vừa; chỉ 3 mục thấp."
+}

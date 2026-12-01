@@ -1,0 +1,339 @@
+1
+00:00:00,100 --> 00:00:03,158
+Bạn giao cho agent một tính năng nhỏ trong dự án React.
+
+2
+00:00:03,208 --> 00:00:06,211
+Nó cài thư viện bằng npm, trong khi cả nhóm dùng yarn.
+
+3
+00:00:06,261 --> 00:00:08,076
+Nó đặt tên component sai quy ước.
+
+4
+00:00:08,126 --> 00:00:11,015
+Rồi nó báo xong, dù chưa chạy được một bài test nào.
+
+5
+00:00:11,065 --> 00:00:14,011
+Phản xạ đầu tiên thường là đổi sang mô hình mạnh hơn.
+
+6
+00:00:14,061 --> 00:00:16,272
+Nhưng vấn đề có thể không nằm ở mô hình.
+
+7
+00:00:16,322 --> 00:00:17,290
+Hãy xem từng bước.
+
+8
+00:00:17,940 --> 00:00:23,380
+Chữ harness đang xuất hiện ở khắp nơi, nhưng nhiều người dùng nó để chỉ một file prompt.
+
+9
+00:00:23,430 --> 00:00:25,688
+Một file prompt chưa phải là harness.
+
+10
+00:00:25,738 --> 00:00:29,244
+Khóa Learn Harness Engineering đưa ra một định nghĩa gọn:
+
+11
+00:00:29,294 --> 00:00:33,237
+harness là toàn bộ phần kỹ thuật nằm ngoài trọng số của mô hình.
+
+12
+00:00:33,287 --> 00:00:38,415
+File hướng dẫn, công cụ, môi trường chạy, các bước kiểm tra, tất cả đều là harness.
+
+13
+00:00:38,465 --> 00:00:42,970
+Và phần bao quanh đó quyết định mô hình phát huy được bao nhiêu năng lực.
+
+14
+00:00:43,619 --> 00:00:48,240
+Hãy hình dung bạn là kỹ sư mới, được thả vào một dự án không có tài liệu.
+
+15
+00:00:48,290 --> 00:00:51,119
+Không có README, không ai chỉ cách chạy test.
+
+16
+00:00:51,169 --> 00:00:56,750
+Bạn vẫn viết được code, nhưng phần lớn thời gian sẽ dành cho việc đoán xem dự án này vận
+
+17
+00:00:56,800 --> 00:00:57,581
+hành thế nào.
+
+18
+00:00:57,631 --> 00:00:58,989
+Agent còn khổ hơn bạn.
+
+19
+00:00:59,039 --> 00:01:04,427
+Bạn có thể hỏi đồng nghiệp, còn agent chỉ thấy những file bạn đặt trước mặt nó và chỉ
+
+20
+00:01:04,477 --> 00:01:06,539
+chạy được những lệnh nó có quyền.
+
+21
+00:01:06,589 --> 00:01:10,570
+Thứ gì không có trong repo thì với agent coi như không tồn tại.
+
+22
+00:01:11,219 --> 00:01:15,043
+Hai công ty làm mô hình hàng đầu cũng đi tới cùng kết luận,
+
+23
+00:01:15,093 --> 00:01:17,144
+dù nhấn vào những chỗ khác nhau.
+
+24
+00:01:17,194 --> 00:01:20,559
+Theo bài giảng, OpenAI coi repo chính là bản đặc tả:
+
+25
+00:01:20,609 --> 00:01:23,513
+mọi ngữ cảnh agent cần phải nằm trong kho mã,
+
+26
+00:01:23,563 --> 00:01:27,322
+qua file hướng dẫn có cấu trúc và lệnh kiểm chứng rõ ràng.
+
+27
+00:01:27,372 --> 00:01:29,685
+Họ tóm việc của kỹ sư thành ba phần:
+
+28
+00:01:29,735 --> 00:01:33,494
+thiết kế môi trường, diễn đạt ý định và xây vòng phản hồi.
+
+29
+00:01:33,544 --> 00:01:38,549
+Anthropic thì nhấn vào tính liên tục của trạng thái, đường phục hồi khi hỏng,
+
+30
+00:01:38,599 --> 00:01:40,650
+và theo dõi tiến độ có cấu trúc.
+
+31
+00:01:40,700 --> 00:01:45,049
+Họ còn gọi thẳng Claude Agent SDK là một harness đa năng cho agent.
+
+32
+00:01:45,699 --> 00:01:50,545
+Claude Code đọc file CLAUDE chấm md trong repo, chạy được lệnh shell và chạy test.
+
+33
+00:01:50,595 --> 00:01:55,381
+Nhưng nếu bạn không cho nó biết cách chạy test, nó không có cách nào tự kiểm tra.
+
+34
+00:01:55,431 --> 00:01:59,740
+Cursor lấy hướng dẫn từ file cursor rules, nhưng phần trạng thái khá yếu:
+
+35
+00:01:59,790 --> 00:02:02,128
+đóng IDE mở lại là ngữ cảnh cũ biến mất.
+
+36
+00:02:02,178 --> 00:02:06,606
+Codex tách mỗi tác vụ vào một git worktree riêng, kèm log, metric và trace,
+
+37
+00:02:06,656 --> 00:02:10,069
+nên mỗi thay đổi được kiểm chứng trong môi trường độc lập.
+
+38
+00:02:10,119 --> 00:02:11,979
+Còn AutoGPT là bài học cảnh báo.
+
+39
+00:02:12,029 --> 00:02:16,039
+Ngữ cảnh phình mãi, không có phản hồi chính xác, agent cứ quay vòng.
+
+40
+00:02:16,089 --> 00:02:19,741
+Nhiều người bảo AutoGPT không chạy được, nhưng theo bài giảng,
+
+41
+00:02:19,791 --> 00:02:22,009
+thứ không chạy được là harness của nó.
+
+42
+00:02:22,659 --> 00:02:25,755
+Bài giảng chia harness thành năm hệ thống con.
+
+43
+00:02:25,805 --> 00:02:26,918
+Một là hướng dẫn:
+
+44
+00:02:26,968 --> 00:02:32,935
+file AGENTS chấm md hoặc CLAUDE chấm md, nói dự án làm gì, dùng công nghệ phiên bản nào,
+
+45
+00:02:32,985 --> 00:02:36,628
+lệnh chạy lần đầu, những ràng buộc không được vi phạm.
+
+46
+00:02:36,678 --> 00:02:37,653
+Hai là công cụ:
+
+47
+00:02:37,703 --> 00:02:43,603
+đủ quyền để làm việc, như chạy shell để cài gói, nhưng theo nguyên tắc quyền tối thiểu.
+
+48
+00:02:43,653 --> 00:02:44,765
+Ba là môi trường:
+
+49
+00:02:44,815 --> 00:02:48,184
+khóa phiên bản thư viện, ghi rõ phiên bản runtime,
+
+50
+00:02:48,234 --> 00:02:51,398
+dùng Docker hoặc devcontainer để dựng lại được.
+
+51
+00:02:51,448 --> 00:02:52,629
+Bốn là trạng thái:
+
+52
+00:02:52,679 --> 00:02:56,732
+một file tiến độ ghi việc đã xong, đang làm và đang bị chặn,
+
+53
+00:02:56,782 --> 00:03:00,835
+cập nhật trước khi hết phiên, đọc lại khi phiên mới bắt đầu.
+
+54
+00:03:00,885 --> 00:03:01,929
+Năm là phản hồi:
+
+55
+00:03:01,979 --> 00:03:05,963
+các lệnh kiểm chứng như test, kiểm tra kiểu, lint và build.
+
+56
+00:03:06,013 --> 00:03:09,929
+Thiếu một trong năm phần, agent sẽ làm việc rất gượng gạo.
+
+57
+00:03:10,580 --> 00:03:15,522
+Khóa học kể lại câu chuyện của một nhóm làm ứng dụng React viết bằng TypeScript,
+
+58
+00:03:15,572 --> 00:03:18,517
+khoảng hai mươi nghìn dòng code, dùng GPT bốn o.
+
+59
+00:03:18,567 --> 00:03:23,509
+Bài giảng không kèm nghiên cứu công bố, nên hãy coi đây là câu chuyện tham khảo.
+
+60
+00:03:23,559 --> 00:03:27,628
+Lúc đầu chỉ có README sơ sài, năm lần chạy thì một lần thành công,
+
+61
+00:03:27,678 --> 00:03:31,060
+tức hai mươi phần trăm, với đúng những lỗi ở đầu video.
+
+62
+00:03:31,110 --> 00:03:36,239
+Thêm file AGENTS chấm md ghi rõ công nghệ và quy ước, tỷ lệ lên sáu mươi phần trăm.
+
+63
+00:03:36,289 --> 00:03:41,731
+Ghi thêm lệnh kiểm chứng gồm yarn test, yarn lint và yarn build, lên tám mươi phần trăm.
+
+64
+00:03:41,781 --> 00:03:46,349
+Cuối cùng thêm file tiến độ, kết quả ổn định từ tám mươi tới gần trọn vẹn.
+
+65
+00:03:46,399 --> 00:03:47,472
+Mô hình không đổi.
+
+66
+00:03:47,522 --> 00:03:48,969
+Thứ thay đổi là harness.
+
+67
+00:03:49,620 --> 00:03:52,215
+Làm sao biết phần nào đáng đầu tư nhất?
+
+68
+00:03:52,265 --> 00:03:55,606
+Bài giảng gợi ý một thí nghiệm gỡ bỏ có kiểm soát.
+
+69
+00:03:55,656 --> 00:03:59,200
+Giữ nguyên mô hình, mỗi lần gỡ đúng một hệ thống con,
+
+70
+00:03:59,250 --> 00:04:02,320
+rồi xem gỡ phần nào làm kết quả tụt mạnh nhất.
+
+71
+00:04:02,370 --> 00:04:05,915
+Phần đó đang đóng góp nhiều nhất cho tác vụ hiện tại.
+
+72
+00:04:05,965 --> 00:04:07,203
+Nhưng cần cẩn thận:
+
+73
+00:04:07,253 --> 00:04:10,052
+thí nghiệm này không tự chỉ ra điểm nghẽn.
+
+74
+00:04:10,102 --> 00:04:14,460
+Muốn tìm điểm nghẽn, bạn phải đọc nhật ký lỗi và tìm nguyên nhân:
+
+75
+00:04:14,510 --> 00:04:17,919
+tác vụ mơ hồ, thiếu ngữ cảnh, hay thiếu kiểm chứng.
+
+76
+00:04:17,969 --> 00:04:23,210
+Và harness cũng mục dần như code, nên phải rà lại định kỳ như trả nợ kỹ thuật.
+
+77
+00:04:23,860 --> 00:04:28,245
+Trong năm phần, phản hồi thường là phần rẻ nhất mà lợi nhiều nhất.
+
+78
+00:04:28,295 --> 00:04:33,890
+Vì vậy, việc bạn làm được ngay hôm nay là mở file AGENTS chấm md hoặc CLAUDE chấm md
+
+79
+00:04:33,940 --> 00:04:39,669
+trong repo của mình, thêm một mục tên là lệnh xác minh, ghi đúng lệnh chạy test, lint,
+
+80
+00:04:39,719 --> 00:04:42,626
+build, và nếu được thì một lệnh chạy tất cả.
+
+81
+00:04:42,676 --> 00:04:46,322
+Sau đó tự chấm năm hệ thống con theo thang một đến năm,
+
+82
+00:04:46,372 --> 00:04:50,287
+chọn phần thấp điểm nhất và dành ba mươi phút cải thiện nó.
+
+83
+00:04:50,337 --> 00:04:52,841
+Video tiếp theo chuyển sang thực hành:
+
+84
+00:04:52,891 --> 00:04:56,873
+cài DeepSeek Harness, gọi tắt là dsh, trên Windows và macOS,
+
+85
+00:04:56,923 --> 00:05:00,569
+để bạn có một harness thật để thử ngay những ý vừa học.

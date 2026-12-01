@@ -11,9 +11,9 @@ import bbg
 from bbg import *  # noqa: F401,F403
 from manim import DOWN, LEFT, RIGHT, UP, Circle, Line, RoundedRectangle, Text, VGroup, Arc, PI, Polygon
 
-bbg.CHANNEL = CHANNEL = "DeepSeek Harness Engineering"
+bbg.CHANNEL = CHANNEL = "LearnHarness - Làm chủ AI Agent"
 
-MONO = "JetBrains Mono"
+MONO = "Noto Sans Mono"  # có trong image manimcommunity/manim; JetBrains Mono thì không
 TERM_BG = "#161616"
 PROMPT = GREEN
 COMMENT = MUTE

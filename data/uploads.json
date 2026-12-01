@@ -1,0 +1,23 @@
+{
+ "P0-01": {
+  "folder": "episodes/p0-01-vi-sao-can-harness",
+  "id": "2YFZL7fj3Vw",
+  "publishAt": "",
+  "thumbnail": false,
+  "tags_synced": true
+ },
+ "P0-02": {
+  "folder": "episodes/p0-02-harness-that-su-la-gi",
+  "id": "yJQ9kUtPWV4",
+  "publishAt": "2026-12-01T20:00:00+07:00",
+  "thumbnail": false,
+  "tags_synced": true
+ },
+ "P4-01": {
+  "folder": "episodes/p4-01-cai-dsh-windows-macos",
+  "id": "ht6k8JXWUrg",
+  "publishAt": "2026-12-02T20:00:00+07:00",
+  "thumbnail": false,
+  "tags_synced": true
+ }
+}

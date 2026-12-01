@@ -36,7 +36,7 @@ episodes/<mã>-<slug>/        script.md, review/, audio/, scenes/, subs/, seo.md
 
 ## Lịch đăng
 
-Nén tối đa trong giới hạn của YouTube: ra mắt 3 video cùng lúc lúc 15h thứ Ba 01/12/2026 (P0-01, P0-02, P4-01), sau đó mỗi ngày 1 video lúc 20h, video cuối 30/12/2026. Lịch tính từ `plan.json["schedule"]` bằng `python tools/schedule.py` ra `data/schedule.json`; `youtube.py` và `seed_channel.mjs` đọc file này. Muốn thưa lại (ví dụ thứ Ba, Năm, Bảy) chỉ cần sửa `weekdays` rồi chạy lại lệnh.
+Nén tối đa trong giới hạn của YouTube: ra mắt P0-01 lúc 15h thứ Ba 01/12/2026, P0-02 lúc 20h cùng ngày, sau đó mỗi ngày 1 video lúc 20h, video cuối 31/12/2026. Lịch tính từ `plan.json["schedule"]` bằng `python tools/schedule.py` ra `data/schedule.json`; `youtube.py` và `seed_channel.mjs` đọc file này. Muốn thưa lại (ví dụ thứ Ba, Năm, Bảy) chỉ cần sửa `weekdays` rồi chạy lại lệnh.
 
 Giới hạn cần nhớ: quota YouTube Data API mặc định 10.000 đơn vị/ngày, mỗi video tốn khoảng 2.050 (video 1.600, phụ đề 400, thumbnail 50), tức tối đa 4 video/ngày, nên cần tải lên trước theo lô và hẹn giờ công khai. Kênh phải xác minh số điện thoại để đặt thumbnail riêng và tải video dài hơn 15 phút.
 

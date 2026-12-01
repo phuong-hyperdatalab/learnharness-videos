@@ -1,0 +1,14 @@
+{
+ "code": "P0-01",
+ "verdict": "pass",
+ "summary": "Vong 1: 0 cao, 2 vua chap nhan, 10 thap (gop con 8). Vua s03 (thieu cau danh doi): chap nhan vi loi doc da neu ro 20 phut/9 do so voi 6 gio/200 do, nguoi xem thay duoc cai gia. Vua s04/s07 (hai bo nam muc): chap nhan vi s04 la thanh phan harness, s07 la nam lop chan doan, hai khai niem khac nhau deu bam L01. Thap (tuy chon, khong chan): s09 'gan ca phien'->'phan lon phien' va chip hinh; s08 tach moc 5 thang khoi 7 ky su/1.500 PR; s02 bo khang dinh dinh luong; s10 'loi tuc'->'ty suat hoan von', noi AGENTS.md voi hook; hook s01 dai ~22s; thuat ngu 'lenh xac minh' thong nhat voi P0-02.",
+ "reviewed_at": "2026-12-01T03:28:41+00:00",
+ "script_sha256": "6048d06c85e11ff17a87a891069b1629127b41408d763db3327d4c51903ed2a7",
+ "refs": [
+  "L01"
+ ],
+ "source_commits": {
+  "lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"
+ },
+ "open_findings": 0
+}

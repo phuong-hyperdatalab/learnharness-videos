@@ -15,6 +15,8 @@ Sau khi tải lên, ghi youtube_url và meta.youtube vào tracker; không tự c
 """
 import http.server, json, os, re, secrets, sys, threading, urllib.parse, urllib.request, webbrowser, mimetypes
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sq  # hàng đợi + quota YouTube chung của máy (cả 3 kênh dùng chung dự án Google studio-92674)
 
 ROOT = Path(__file__).resolve().parents[1]
 CFG = ROOT / ".youtube"
@@ -89,12 +91,21 @@ def api(method, url, token, body=None, ctype="application/json", extra=None):
     data = body if isinstance(body, (bytes, bytearray)) else (json.dumps(body).encode() if body is not None else None)
     h = {**UA, "authorization": f"Bearer {token}", **({"content-type": ctype} if data is not None else {}), **(extra or {})}
     req = urllib.request.Request(url, data=data, method=method, headers=h)
+    cost = sq.yt_cost(method, url)
+    if cost >= 50 and not sq.yt_can(cost + (400 if cost == 1600 else 0)):
+        raise ApiError(f"{method} {url.split('?')[0]} -> quota chung hôm nay đã hết (xem python D:/Project/.studio-queue/studio_queue.py status)")
     try:
         with urllib.request.urlopen(req, timeout=600) as r:
             raw = r.read()
+            sq.yt_charge(cost, "harness", f"{method} {url.split('?')[0].rsplit('/', 1)[-1]}")
             return r.headers, (json.loads(raw) if raw else {})
     except urllib.error.HTTPError as e:
-        raise ApiError(f"{method} {url.split('?')[0]} -> {e.code} {e.read().decode(errors='replace')[:400]}")
+        body = e.read().decode(errors='replace')
+        if e.code == 429 or "quotaExceeded" in body:
+            sq.yt_exhausted("harness")
+        elif cost:
+            sq.yt_charge(cost, "harness", f"lỗi {e.code}")
+        raise ApiError(f"{method} {url.split('?')[0]} -> {e.code} {body[:400]}")
 
 
 def whoami():
@@ -188,6 +199,11 @@ def due_of(code):
 
 
 def upload(ep, code, now=False):
+    with sq.slot("youtube", "harness", eta=900, what=f"upload {code}"):
+        return _upload(ep, code, now)
+
+
+def _upload(ep, code, now=False):
     ep = Path(ep)
     video = next(ep.glob("*-final.mp4"))
     title, desc, tags = parse_seo(ep)

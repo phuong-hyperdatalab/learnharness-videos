@@ -1,0 +1,14 @@
+.env
+.venv/
+node_modules/
+media/
+__pycache__/
+*.wav
+*.mp4
+*.mp3
+*.pdf
+.hyperframes/
+.cache/
+.youtube/
+.claude/settings.local.json
+data/review/*.json

@@ -1,0 +1,299 @@
+{
+ "_doc": "Danh mục nguồn và mốc (pin) đã review. tools/sources.py đọc file này. Chỉ đổi pin bằng 'python tools/sources.py pin <nguồn>' sau khi review xong.",
+ "sources": {
+  "lhe": {
+   "repo": "https://github.com/walkinglabs/learn-harness-engineering.git",
+   "branch": "main",
+   "pin": "fe2c4ebd2010aa877b504e141437729296c934e8",
+   "pinned_at": "2026-11-24",
+   "role": "primary",
+   "note": "Nguồn kiến thức chính; bản tiếng Việt ở docs/vi. learnharness.org sao từ đây."
+  },
+  "site": {
+   "repo": "https://github.com/Learning-Harness/harness-landing-page.git",
+   "branch": "main",
+   "pin": "d9e43411c6c258215f5d1a5fefd88215d38d2a39",
+   "pinned_at": "2026-06-16",
+   "role": "mirror",
+   "mirror": {
+    "of": "lhe",
+    "paths": {
+     "docs/vi": "docs/vi"
+    }
+   },
+   "note": "Mã nguồn learnharness.org. Chỉ dùng để phát hiện chỗ trang web đã cũ, không dùng làm nguồn cho kịch bản."
+  },
+  "dsh": {
+   "repo": "https://github.com/deepseek-ai/deepseek-harness.git",
+   "branch": "master",
+   "pin": "841f76d3c51966375ebed9b25512ebce4ac02079",
+   "pinned_at": "2026-11-28",
+   "role": "primary",
+   "volatile": true,
+   "note": "Developer preview 0.2.3-alpha.3: API có thể đổi không báo trước. Video phần P3/P4 phải được review lại khi nguồn này đổi."
+  },
+  "installer": {
+   "repo": "https://github.com/nguyenquocan0101/dsh-installer.git",
+   "branch": "main",
+   "pin": "d421c22bb821acd567f570ab155cedebe6dd3e79",
+   "pinned_at": "2026-11-30",
+   "role": "primary"
+  },
+  "flow": {
+   "repo": "https://github.com/nguyenquocan0101/harness-flow.git",
+   "branch": "main",
+   "pin": "8c395ebbed86d1c6bbc68f6f6a0fff0549d01032",
+   "pinned_at": "2026-11-30",
+   "role": "primary"
+  },
+  "map": {
+   "repo": "https://github.com/nguyenquocan0101/harness-map.git",
+   "branch": "main",
+   "pin": "2e2fc4b36c04d701d5b4bb49f50db65f008388d4",
+   "pinned_at": "2026-11-30",
+   "role": "primary"
+  }
+ },
+ "refs": {
+  "L01": {
+   "src": "lhe",
+   "path": "docs/vi/lectures/lecture-01-why-capable-agents-still-fail",
+   "title": "Bài 01 (why capable agents still fail)"
+  },
+  "L02": {
+   "src": "lhe",
+   "path": "docs/vi/lectures/lecture-02-what-a-harness-actually-is",
+   "title": "Bài 02 (what a harness actually is)"
+  },
+  "L03": {
+   "src": "lhe",
+   "path": "docs/vi/lectures/lecture-03-why-the-repository-must-become-the-system-of-record",
+   "title": "Bài 03 (why the repository must become the system of record)"
+  },
+  "L04": {
+   "src": "lhe",
+   "path": "docs/vi/lectures/lecture-04-why-one-giant-instruction-file-fails",
+   "title": "Bài 04 (why one giant instruction file fails)"
+  },
+  "L05": {
+   "src": "lhe",
+   "path": "docs/vi/lectures/lecture-05-why-long-running-tasks-lose-continuity",
+   "title": "Bài 05 (why long running tasks lose continuity)"
+  },
+  "L06": {
+   "src": "lhe",
+   "path": "docs/vi/lectures/lecture-06-why-initialization-needs-its-own-phase",
+   "title": "Bài 06 (why initialization needs its own phase)"
+  },
+  "L07": {
+   "src": "lhe",
+   "path": "docs/vi/lectures/lecture-07-why-agents-overreach-and-under-finish",
+   "title": "Bài 07 (why agents overreach and under finish)"
+  },
+  "L08": {
+   "src": "lhe",
+   "path": "docs/vi/lectures/lecture-08-why-feature-lists-are-harness-primitives",
+   "title": "Bài 08 (why feature lists are harness primitives)"
+  },
+  "L09": {
+   "src": "lhe",
+   "path": "docs/vi/lectures/lecture-09-why-agents-declare-victory-too-early",
+   "title": "Bài 09 (why agents declare victory too early)"
+  },
+  "L10": {
+   "src": "lhe",
+   "path": "docs/vi/lectures/lecture-10-why-end-to-end-testing-changes-results",
+   "title": "Bài 10 (why end to end testing changes results)"
+  },
+  "L11": {
+   "src": "lhe",
+   "path": "docs/vi/lectures/lecture-11-why-observability-belongs-inside-the-harness",
+   "title": "Bài 11 (why observability belongs inside the harness)"
+  },
+  "L12": {
+   "src": "lhe",
+   "path": "docs/vi/lectures/lecture-12-why-every-session-must-leave-a-clean-state",
+   "title": "Bài 12 (why every session must leave a clean state)"
+  },
+  "L13": {
+   "src": "lhe",
+   "path": "docs/vi/lectures/lecture-13-loop-engineering",
+   "title": "Bài 13 (loop engineering)"
+  },
+  "L14": {
+   "src": "lhe",
+   "path": "docs/vi/lectures/lecture-14-graph-engineering",
+   "title": "Bài 14 (graph engineering)"
+  },
+  "PRJ01": {
+   "src": "lhe",
+   "path": "docs/vi/projects/project-01-baseline-vs-minimal-harness",
+   "title": "Dự án 01 (baseline vs minimal harness)"
+  },
+  "PRJ02": {
+   "src": "lhe",
+   "path": "docs/vi/projects/project-02-agent-readable-workspace",
+   "title": "Dự án 02 (agent readable workspace)"
+  },
+  "PRJ03": {
+   "src": "lhe",
+   "path": "docs/vi/projects/project-03-multi-session-continuity",
+   "title": "Dự án 03 (multi session continuity)"
+  },
+  "PRJ04": {
+   "src": "lhe",
+   "path": "docs/vi/projects/project-04-incremental-indexing",
+   "title": "Dự án 04 (incremental indexing)"
+  },
+  "PRJ05": {
+   "src": "lhe",
+   "path": "docs/vi/projects/project-05-grounded-qa-verification",
+   "title": "Dự án 05 (grounded qa verification)"
+  },
+  "PRJ06": {
+   "src": "lhe",
+   "path": "docs/vi/projects/project-06-runtime-observability-and-debugging",
+   "title": "Dự án 06 (runtime observability and debugging)"
+  },
+  "PRJ07": {
+   "src": "lhe",
+   "path": "docs/vi/projects/project-07-loop-engineering-first-loop",
+   "title": "Dự án 07 (loop engineering first loop)"
+  },
+  "PRJ08": {
+   "src": "lhe",
+   "path": "docs/vi/projects/project-08-graph-engineering-first-graph",
+   "title": "Dự án 08 (graph engineering first graph)"
+  },
+  "HD-CLAUDE": {
+   "src": "lhe",
+   "path": "docs/vi/harness-designs/claude-code",
+   "title": "Phân tích thiết kế Claude Code"
+  },
+  "HD-CODEX": {
+   "src": "lhe",
+   "path": "docs/vi/harness-designs/codex",
+   "title": "Phân tích thiết kế Codex"
+  },
+  "HD-DSH": {
+   "src": "lhe",
+   "path": "docs/vi/harness-designs/deepseek",
+   "title": "Phân tích thiết kế DeepSeek Harness"
+  },
+  "HD-PI": {
+   "src": "lhe",
+   "path": "docs/vi/harness-designs/pi",
+   "title": "Phân tích thiết kế Pi"
+  },
+  "LHE-RES": {
+   "src": "lhe",
+   "path": "docs/vi/resources",
+   "title": "Tài nguyên, mẫu và tham khảo của khóa học"
+  },
+  "DSH-README": {
+   "src": "dsh",
+   "path": "README.md",
+   "title": "README DeepSeek Harness"
+  },
+  "DSH-SAFETY": {
+   "src": "dsh",
+   "path": "SAFETY.md",
+   "title": "Cảnh báo an toàn dsh"
+  },
+  "DSH-ARCH": {
+   "src": "dsh",
+   "path": "docs/architecture.md",
+   "title": "Kiến trúc dsh"
+  },
+  "DSH-CORDIS": {
+   "src": "dsh",
+   "path": "docs/cordis-primer.md",
+   "title": "Cordis primer"
+  },
+  "DSH-CORDIS-TUT": {
+   "src": "dsh",
+   "path": "docs/cordis-tutorial",
+   "title": "Cordis tutorial"
+  },
+  "DSH-SEAMS": {
+   "src": "dsh",
+   "path": "docs/capability-seams.md",
+   "title": "Capability seams"
+  },
+  "DSH-LIFECYCLE": {
+   "src": "dsh",
+   "path": "docs/agent-lifecycle.md",
+   "title": "Agent lifecycle"
+  },
+  "DSH-EVENTS": {
+   "src": "dsh",
+   "path": "docs/event-producer-consumer.md",
+   "title": "Event producer/consumer"
+  },
+  "DSH-TOOLPIPE": {
+   "src": "dsh",
+   "path": "docs/tool-execution-pipeline.md",
+   "title": "Tool execution pipeline"
+  },
+  "DSH-CLI": {
+   "src": "dsh",
+   "path": "docs/cli-help.md",
+   "title": "CLI help"
+  },
+  "DSH-USER": {
+   "src": "dsh",
+   "path": "docs/user",
+   "title": "Hướng dẫn người dùng"
+  },
+  "DSH-UPGRADE": {
+   "src": "dsh",
+   "path": "docs/upgrade-guide",
+   "title": "Upgrade guides (breaking changes)"
+  },
+  "DSH-SKILL": {
+   "src": "dsh",
+   "path": "packages/skill/README.md",
+   "title": "Gói skill"
+  },
+  "DSH-SUBAGENT": {
+   "src": "dsh",
+   "path": "packages/subagent/README.md",
+   "title": "Gói subagent"
+  },
+  "DSH-TEAM": {
+   "src": "dsh",
+   "path": "packages/team/README.md",
+   "title": "Gói agent team"
+  },
+  "DSH-COMPACTION": {
+   "src": "dsh",
+   "path": "packages/compaction",
+   "title": "Gói compaction"
+  },
+  "DSH-GOAL": {
+   "src": "dsh",
+   "path": "packages/goal",
+   "title": "Gói goal"
+  },
+  "INSTALLER": {
+   "src": "installer",
+   "path": "README.md",
+   "title": "dsh-installer (Windows/macOS)"
+  },
+  "FLOW": {
+   "src": "flow",
+   "path": "README.md",
+   "title": "Harness Flow"
+  },
+  "FLOW-ROUTING": {
+   "src": "flow",
+   "path": "routing.md",
+   "title": "Harness Flow routing"
+  },
+  "MAP": {
+   "src": "map",
+   "path": "README.md",
+   "title": "Harness Map"
+  }
+ }
+}

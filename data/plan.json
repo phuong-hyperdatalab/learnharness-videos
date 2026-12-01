@@ -1,0 +1,307 @@
+{
+ "channel": {
+  "slug": "harness-vn",
+  "name": "DeepSeek Harness Engineering",
+  "language": "vi",
+  "color": "#22B8CF",
+  "description": "Kênh tiếng Việt về Harness Engineering và DeepSeek Harness, theo khóa học trên learnharness.org. 32 video, 20h thứ Bảy hằng tuần từ 16/01/2027.",
+  "stages": [
+   "Kế hoạch",
+   "Đối chiếu nguồn",
+   "Kịch bản",
+   "Review nội dung",
+   "Lồng tiếng",
+   "Sơ đồ và hoạt hình",
+   "Phụ đề",
+   "Dựng",
+   "Thumbnail và SEO",
+   "Đã đăng",
+   "Đã phân tích"
+  ],
+  "publish_stage": 9,
+  "parts": [
+   "Vì sao cần harness",
+   "Ngữ cảnh và trạng thái",
+   "Kiểm chứng và quan sát",
+   "Kỹ thuật harness mới",
+   "Thực hành với DeepSeek Harness",
+   "Dự án thực hành"
+  ],
+  "brief": "Kênh tiếng Việt cho lập trình viên đang dùng AI coding agent (Claude Code, Codex, DeepSeek Harness) và sinh viên học khóa DeepSeek Harness Engineering trên learnharness.org. Nguồn kiến thức chính là khóa Learn Harness Engineering (walkinglabs/learn-harness-engineering, bản tiếng Việt docs/vi, luôn đọc bản mới nhất, không đọc bản sao trên learnharness.org vì có thể cũ) và tài liệu chính thức của DeepSeek Harness (deepseek-ai/deepseek-harness, đang ở developer preview nên lệnh và API có thể đổi). Phần thực hành dùng dsh-installer, Harness Flow và Harness Map của Lam. Mỗi video 6-10 phút, mở bằng một tình huống thật khi dùng agent (agent báo xong nhưng test đỏ, agent quên việc sau khi nén ngữ cảnh...), kết bằng một việc cụ thể người xem làm được ngay trong repo của mình. Mọi con số, mốc thời gian và trích dẫn phải có nguồn; số liệu mà nguồn ghi là minh họa thì nói rõ là minh họa. Lộ trình 6 phần: P0 vì sao cần harness, P1 ngữ cảnh và trạng thái, P2 kiểm chứng và quan sát, P3 kỹ thuật mới (loop, graph, mổ xẻ harness), P4 thực hành dsh, P5 dự án; đăng xen kẽ lý thuyết với thực hành dsh. Hình ảnh dùng chung ngữ pháp v2 với kênh Kiến trúc phần mềm hiện đại (nền than, sơ đồ động). Mục tiêu 90 ngày: CTR trên 5%, thời lượng xem trên 45%, 1.000 người đăng ký."
+ },
+ "start_date": "2027-01-16",
+ "publish_time": "20:00:00+07:00",
+ "videos": [
+  [
+   "P0-01",
+   0,
+   "Mô hình mạnh vẫn thất bại: vì sao AI coding agent cần harness",
+   [
+    "L01"
+   ]
+  ],
+  [
+   "P0-02",
+   0,
+   "Harness thật sự là gì? Mọi thứ ngoài trọng số mô hình",
+   [
+    "L02"
+   ]
+  ],
+  [
+   "P4-01",
+   4,
+   "Cài DeepSeek Harness (dsh) trên Windows và macOS",
+   [
+    "INSTALLER",
+    "DSH-README",
+    "DSH-SAFETY"
+   ]
+  ],
+  [
+   "P0-03",
+   0,
+   "Repo phải là nguồn sự thật duy nhất của agent",
+   [
+    "L03"
+   ]
+  ],
+  [
+   "P0-04",
+   0,
+   "Vì sao một file hướng dẫn khổng lồ thất bại",
+   [
+    "L04"
+   ]
+  ],
+  [
+   "P4-02",
+   4,
+   "Cordis: vì sao trong dsh mọi thứ đều là plugin",
+   [
+    "DSH-ARCH",
+    "DSH-CORDIS",
+    "DSH-CORDIS-TUT"
+   ]
+  ],
+  [
+   "P1-01",
+   1,
+   "Tác vụ dài mất liên tục: nén hay đặt lại ngữ cảnh",
+   [
+    "L05",
+    "DSH-COMPACTION"
+   ]
+  ],
+  [
+   "P1-02",
+   1,
+   "Khởi tạo cần một pha riêng",
+   [
+    "L06"
+   ]
+  ],
+  [
+   "P5-01",
+   5,
+   "Dự án 1: chạy agent trần so với harness tối giản",
+   [
+    "PRJ01"
+   ]
+  ],
+  [
+   "P1-03",
+   1,
+   "Feature list là viên gạch nền của harness",
+   [
+    "L08"
+   ]
+  ],
+  [
+   "P1-04",
+   1,
+   "Mỗi phiên phải để lại trạng thái sạch",
+   [
+    "L12"
+   ]
+  ],
+  [
+   "P4-03",
+   4,
+   "Capability seam: đổi provider mà tool không đổi",
+   [
+    "DSH-SEAMS",
+    "DSH-ARCH"
+   ]
+  ],
+  [
+   "P2-01",
+   2,
+   "Agent làm lan man mà không làm xong: giới hạn WIP",
+   [
+    "L07"
+   ]
+  ],
+  [
+   "P2-02",
+   2,
+   "Agent tuyên bố xong quá sớm",
+   [
+    "L09",
+    "DSH-GOAL"
+   ]
+  ],
+  [
+   "P5-02",
+   5,
+   "Dự án 2: workspace mà agent đọc được",
+   [
+    "PRJ02"
+   ]
+  ],
+  [
+   "P2-03",
+   2,
+   "Test end-to-end thay đổi kết quả thế nào",
+   [
+    "L10"
+   ]
+  ],
+  [
+   "P2-04",
+   2,
+   "Khả năng quan sát phải nằm trong harness",
+   [
+    "L11"
+   ]
+  ],
+  [
+   "P4-04",
+   4,
+   "Pipeline sự kiện và session log: model thấy gì thì phải ghi lại",
+   [
+    "DSH-ARCH",
+    "DSH-EVENTS",
+    "DSH-TOOLPIPE",
+    "DSH-LIFECYCLE"
+   ]
+  ],
+  [
+   "P5-03",
+   5,
+   "Dự án 3: giữ liên tục qua nhiều phiên",
+   [
+    "PRJ03"
+   ]
+  ],
+  [
+   "P3-01",
+   3,
+   "Loop engineering: vòng lặp maker và checker",
+   [
+    "L13"
+   ]
+  ],
+  [
+   "P5-07",
+   5,
+   "Dự án 7: vòng lặp đầu tiên",
+   [
+    "PRJ07"
+   ]
+  ],
+  [
+   "P3-02",
+   3,
+   "Graph engineering: điều phối agent bằng đồ thị",
+   [
+    "L14"
+   ]
+  ],
+  [
+   "P5-08",
+   5,
+   "Dự án 8: đồ thị đầu tiên",
+   [
+    "PRJ08"
+   ]
+  ],
+  [
+   "P3-03",
+   3,
+   "Mổ xẻ harness của Claude Code và Codex",
+   [
+    "HD-CLAUDE",
+    "HD-CODEX",
+    "HD-PI"
+   ]
+  ],
+  [
+   "P3-04",
+   3,
+   "Mổ xẻ DeepSeek Harness: harness tách khỏi mô hình",
+   [
+    "HD-DSH",
+    "DSH-ARCH"
+   ]
+  ],
+  [
+   "P4-05",
+   4,
+   "Skills trong dsh: đóng gói quy trình cho agent",
+   [
+    "DSH-SKILL"
+   ]
+  ],
+  [
+   "P4-06",
+   4,
+   "Subagent và agent team trong dsh",
+   [
+    "DSH-SUBAGENT",
+    "DSH-TEAM"
+   ]
+  ],
+  [
+   "P5-04",
+   5,
+   "Dự án 4: đánh chỉ mục tăng dần",
+   [
+    "PRJ04"
+   ]
+  ],
+  [
+   "P5-05",
+   5,
+   "Dự án 5: hỏi đáp có căn cứ và kiểm chứng",
+   [
+    "PRJ05"
+   ]
+  ],
+  [
+   "P5-06",
+   5,
+   "Dự án 6: quan sát và gỡ lỗi khi chạy",
+   [
+    "PRJ06"
+   ]
+  ],
+  [
+   "P4-07",
+   4,
+   "Harness Flow: quy trình 6 nhóm trên dsh",
+   [
+    "FLOW",
+    "FLOW-ROUTING"
+   ]
+  ],
+  [
+   "P4-08",
+   4,
+   "Harness Map: nhìn thấy agent đang làm gì",
+   [
+    "MAP"
+   ]
+  ]
+ ]
+}

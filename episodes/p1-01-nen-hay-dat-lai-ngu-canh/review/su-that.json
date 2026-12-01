@@ -1,39 +1,55 @@
 {
   "role": "su-that",
-  "source_commits": {"lhe": "fe2c4eb", "dsh": "841f76d3c5"},
+  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8", "dsh": "841f76d3c51966375ebed9b25512ebce4ac02079"},
   "findings": [
-    {
-      "severity": "vua",
-      "segment": "s07-dsh-nen-tu-dong",
-      "claim": "giữ nguyên văn phần mới nhất, với ngân sách khoảng mười sáu phần trăm cửa sổ",
-      "problem": "Sai mẫu số: README ghi phần giữ lại là 16% của W − O (cửa sổ trừ trần đầu ra), không phải 16% của cả cửa sổ. Nhãn hình '16% gần nhất' cũng nên khớp.",
-      "evidence": "DSH-COMPACTION: .cache/sources/dsh/packages/compaction/compaction-basic/README.md dòng 64 ('Retention keeps the newest 16% of W − O verbatim') và dòng 70 (retainRatio 0.16, 'fraction of W − O')",
-      "fix": "và giữ nguyên văn phần mới nhất, khoảng mười sáu phần trăm phần cửa sổ còn lại sau khi trừ chỗ dành cho câu trả lời."
-    },
     {
       "severity": "thap",
       "segment": "s07-dsh-nen-tu-dong",
       "claim": "ngưỡng mặc định là tám mươi phần trăm cửa sổ, hoặc sớm hơn nếu cần chừa chỗ cho câu trả lời",
-      "problem": "Đúng ý nhưng đơn giản hóa: ngưỡng là floor(min(W × 0.8, W − O − B)), trong đó ngoài trần đầu ra O còn có khoảng đệm B = 65.536 token. Chấp nhận được cho lời đọc; chỉ lưu ý nếu muốn chính xác hơn.",
-      "evidence": "DSH-COMPACTION: packages/compaction/compaction-basic/README.md dòng 64, 68-69",
-      "fix": "hoặc sớm hơn nếu cần chừa chỗ cho câu trả lời và một khoảng đệm an toàn."
+      "problem": "Đúng ý nhưng đơn giản hóa: ngưỡng là floor(min(W × 0.8, W − O − B)); ngoài trần đầu ra O còn khoảng đệm B = 65.536 token. Với cửa sổ mặc định 1M của adapter DeepSeek thì ngưỡng xấp xỉ 80% nên chấp nhận được; với cửa sổ nhỏ (vd. 128K) khoảng đệm mới là yếu tố quyết định.",
+      "evidence": "DSH-COMPACTION: .cache/sources/dsh/packages/compaction/compaction-basic/README.md dòng 64, 68-69; packages/llm/llm-deepseek/README.md dòng 61 (defaultContextWindow 1,000,000)",
+      "fix": "ngưỡng mặc định là tám mươi phần trăm cửa sổ, hoặc sớm hơn nếu cần chừa chỗ cho câu trả lời và một khoảng đệm an toàn."
     },
     {
       "severity": "thap",
       "segment": "s08-dsh-checkpoint",
       "claim": "[hình] icon_doc 'checkpoint' với 7 mục: Yêu cầu và ý định, File và code, Lỗi và cách sửa, Việc còn lại, Đang làm, Bước tiếp theo, Bối cảnh then chốt",
-      "problem": "Khung tóm tắt của dsh có 8 mục; hình liệt kê như danh sách đầy đủ nhưng thiếu 'Key Technical Concepts' (Khái niệm kỹ thuật chính, mục thứ 2). Lời đọc liệt kê không đầy đủ nhưng không tự nhận là đủ nên không sai.",
-      "evidence": "DSH-COMPACTION: packages/compaction/compaction-basic/README.md dòng 210-232",
+      "problem": "Khung tóm tắt của dsh có 8 mục; hình trình bày như danh sách đầy đủ nhưng thiếu 'Key Technical Concepts' (mục thứ 2). Lời đọc liệt kê không đầy đủ nhưng không tự nhận là đủ nên không sai.",
+      "evidence": "DSH-COMPACTION: packages/compaction/compaction-basic/README.md dòng 208-232",
       "fix": "Thêm mục 'Khái niệm kỹ thuật' vào hình, ngay sau 'Yêu cầu và ý định'."
     },
     {
       "severity": "thap",
       "segment": "s08-dsh-checkpoint",
       "claim": "và mỗi lần nén tốn thêm một lượt gọi mô hình",
-      "problem": "Hơi tuyệt đối: nếu bước cắt gọn kết quả công cụ đã đủ thì không cần gọi mô hình để tóm tắt; ngược lại các lần thử lại có thể tốn hơn một lượt.",
-      "evidence": "DSH-COMPACTION: packages/compaction/compaction-basic/README.md dòng 12 ('one extra model request'), dòng 98 (pruning makes no model call, can skip summary), dòng 244 (retries can pay more than once)",
+      "problem": "Hơi tuyệt đối: nếu bước cắt gọn kết quả công cụ đã đủ thì không cần gọi mô hình; ngược lại các lần thử lại có thể tốn hơn một lượt.",
+      "evidence": "DSH-COMPACTION: packages/compaction/compaction-basic/README.md dòng 12 ('one extra model request'), dòng 98 (trimming makes no model call, can skip the summary), dòng 244 (retries can pay more than once)",
       "fix": "và mỗi lần tóm tắt tốn thêm một lượt gọi mô hình."
+    },
+    {
+      "severity": "thap",
+      "segment": "s04-context-anxiety",
+      "claim": "Anthropic gọi đây là context anxiety, tạm hiểu là lo lắng ngữ cảnh.",
+      "problem": "L05 dòng 20 nói vậy và bài Anthropic (đã mở, 24/3/2026) có dùng thuật ngữ, nhưng bài không nói Anthropic đặt ra tên này. Câu 'Anthropic gọi' vẫn đúng nghĩa đen; chỉ lưu ý không nên nói là Anthropic đặt tên.",
+      "evidence": "L05: docs/vi/lectures/lecture-05-why-long-running-tasks-lose-continuity/index.md dòng 20, 57; URL https://www.anthropic.com/engineering/harness-design-long-running-apps (đã mở)",
+      "fix": "Giữ nguyên, hoặc: 'Anthropic dùng tên context anxiety, tạm hiểu là lo lắng ngữ cảnh.'"
+    },
+    {
+      "severity": "thap",
+      "segment": "s02-cua-so-huu-han",
+      "claim": "và những thứ đó phình nhanh hơn cửa sổ",
+      "problem": "Nguồn nói phình nhanh hơn tốc độ cửa sổ được mở rộng (qua các thế hệ mô hình), không phải nhanh hơn cửa sổ.",
+      "evidence": "L05: index.md dòng 16",
+      "fix": "và những thứ đó phình nhanh hơn tốc độ cửa sổ được mở rộng."
+    },
+    {
+      "severity": "thap",
+      "segment": "s03-cai-gi-va-vi-sao",
+      "claim": "Mỗi lần sang phiên mới, trôi dạt lại tích thêm.",
+      "problem": "Nguồn có điều kiện 'không kiểm soát' thì trôi dạt mới tích tụ; kịch bản bỏ điều kiện này.",
+      "evidence": "L05: index.md dòng 56",
+      "fix": "Mỗi lần sang phiên mới lại sinh thêm trôi dạt, và nếu không kiểm soát, nó tích tụ dần."
     }
   ],
-  "notes": "Mọi con số và trích dẫn còn lại đều truy được: 128K/200K/1M, trôi dạt, context anxiety, Sonnet 4.5 và Opus 4.5 (L05 dòng 16-20, 53-58, 136-144; đã mở URL Anthropic harness-design-long-running-apps, ngày 24/3/2026, xác nhận đúng), bốn công cụ bàn giao và ngưỡng 60% (L05 dòng 74-132), dsh bật nén mặc định, pruner và /compact có trong base (packages/bundle/base/cordis.patch.yml dòng 372, 448), nén và thử lại khi tràn, /compact chỉ chạy khi rảnh. Không có phát hiện cao; một mục vừa về mẫu số của 16%."
+  "notes": "Không có phát hiện cao hay vừa; mục 16% của W − O ở vòng trước đã được sửa đúng (compaction-basic/README.md dòng 64, 70). Các con số và trích dẫn còn lại đều truy được: 128K/200K/1M, hai lối nén/đặt lại (L05 dòng 16, 53, 58), cái gì/vì sao (dòng 18), context anxiety, ví von phòng thi, Sonnet 4.5/Opus 4.5 (dòng 20, 136-146; đã mở URL Anthropic ngày 24/3/2026, xác nhận Sonnet 4.5 cần reset, Opus 4.5 gần như hết hành vi), bốn công cụ bàn giao, chi phí tái thiết lập, ngưỡng 60% (dòng 55, 74-132); dsh bật nén mặc định, pruner và /compact có trong base (packages/bundle/base/cordis.patch.yml dòng 367-373, 447-448), nén và thử lại khi tràn, /compact chỉ khi rảnh, khung checkpoint, không giảm system prompt/công cụ (compaction-basic/README.md dòng 12, 94, 98, 208-232)."
 }

@@ -7,36 +7,36 @@
   "findings": [
     {
       "severity": "thap",
-      "segment": "s08-dsh-checkpoint",
-      "claim": "[Hình] icon_doc \"checkpoint\" với 7 mục: Yêu cầu và ý định, File và code, Lỗi và cách sửa, Việc còn lại, Đang làm, Bước tiếp theo, Bối cảnh then chốt",
-      "problem": "Thiếu một mục: khung checkpoint ở HEAD có 8 mục, gồm cả \"Key Technical Concepts\" (nằm giữa Primary Request and Intent và Files and Code). Lời đọc không liệt kê đủ nên không sai, nhưng hình nói là khung cố định thì nên đủ mục.",
-      "evidence": "DSH-COMPACTION: .cache/sources/dsh/packages/compaction/compaction-basic/README.md dòng 210-232 (Compaction instruction: Primary Request and Intent, Key Technical Concepts, Files and Code, Errors and Fixes, Pending Jobs, Current Work, Next Step, Critical Context)",
-      "fix": "Thêm mục \"Khái niệm kỹ thuật\" vào hình, giữa \"Yêu cầu và ý định\" và \"File và code\" (8 mục)."
+      "segment": "s07-dsh-nen-tu-dong",
+      "claim": "Theo tài liệu của gói, ngưỡng mặc định là tám mươi phần trăm cửa sổ, hoặc sớm hơn nếu cần chừa chỗ cho câu trả lời.",
+      "problem": "Đơn giản hoá thiếu một vế: công thức ở HEAD là floor(min(W × 0.8, W − O − B)) với B = 65.536 token dự phòng, không chỉ chừa chỗ cho câu trả lời. Với cấu hình DeepSeek thực tế (ví dụ deepseek-flash context_window 1.048.576, max_output_tokens 393.216) vế W − O − B có thể thấp hơn 80%, nên ngưỡng thật có thể sớm hơn khá nhiều. Câu hiện tại vẫn đúng về định tính ('hoặc sớm hơn').",
+      "evidence": "DSH-COMPACTION: .cache/sources/dsh/packages/compaction/compaction-basic/README.md dòng 64 và 68; packages/llm/llm-deepseek-account/tests/provider.spec.ts dòng 15 (dsh@841f76d)",
+      "fix": "Theo tài liệu của gói, ngưỡng mặc định là tám mươi phần trăm cửa sổ, hoặc sớm hơn nếu cần chừa chỗ cho câu trả lời và một khoảng dự phòng."
     },
     {
       "severity": "thap",
-      "segment": "s07-dsh-nen-tu-dong",
-      "claim": "ngưỡng mặc định là tám mươi phần trăm cửa sổ, hoặc sớm hơn nếu cần chừa chỗ cho câu trả lời ... giữ nguyên văn phần mới nhất, với ngân sách khoảng mười sáu phần trăm cửa sổ",
-      "problem": "Đúng ý ở HEAD nhưng giản lược: ngưỡng là floor(min(W×0,8, W − O − B)) với B là khoảng đệm 65.536 token ngoài phần chừa cho câu trả lời O; phần giữ lại là 16% của (W − O), không phải 16% cửa sổ. Chữ \"khoảng\" đã che được; không bắt buộc sửa.",
-      "evidence": "DSH-COMPACTION: .cache/sources/dsh/packages/compaction/compaction-basic/README.md dòng 64-70 (default trigger, B = 65,536, retainRatio 0.16 of W − O)",
-      "fix": "Có thể giữ nguyên; hoặc: \"... hoặc sớm hơn để chừa chỗ cho câu trả lời và một khoảng đệm ... giữ nguyên văn phần mới nhất, khoảng mười sáu phần trăm phần cửa sổ còn lại sau khi trừ chỗ cho câu trả lời\"."
+      "segment": "s08-dsh-checkpoint",
+      "claim": "[Hình] icon_doc 'checkpoint' với các mục: Yêu cầu và ý định, File và code, Lỗi và cách sửa, Việc còn lại, Đang làm, Bước tiếp theo, Bối cảnh then chốt.",
+      "problem": "Khung checkpoint ở HEAD có 8 mục, hình chỉ có 7: thiếu 'Key Technical Concepts' (khái niệm kỹ thuật chính), nằm giữa 'Primary Request and Intent' và 'Files and Code'. Lời đọc chỉ liệt kê một phần nên không sai, nhưng hình trình bày như danh sách đủ.",
+      "evidence": "DSH-COMPACTION: .cache/sources/dsh/packages/compaction/compaction-basic/README.md, khối Compaction instruction (khoảng dòng 205-235: Primary Request and Intent, Key Technical Concepts, Files and Code, Errors and Fixes, Pending Jobs, Current Work, Next Step, Critical Context)",
+      "fix": "Thêm mục 'Khái niệm kỹ thuật' vào hình (sau 'Yêu cầu và ý định'), hoặc ghi nhãn hình là 'một số mục'."
     },
     {
       "severity": "thap",
       "segment": "s09-file-ban-giao",
-      "claim": "Thứ nhất là file tiến độ ... Thứ tư là thói quen vào ca và tan ca ghi trong AGENTS chấm md. Thước đo là chi phí dựng lại",
-      "problem": "Bỏ sót ý ở HEAD: bài giảng nhấn mạnh ghi lại kết quả xác minh (test nào pass, test nào fail, vì sao) như một artifact bàn giao riêng và là một phần của định nghĩa chi phí tái thiết lập. Kịch bản chỉ nhắc test ở s01. Tuỳ chọn, không làm sai nội dung.",
-      "evidence": "L05: .cache/sources/lhe/docs/vi/lectures/lecture-05-why-long-running-tasks-lose-continuity/index.md dòng 40 (\"Ghi chú xác minh\"), 55 (Chi phí tái thiết lập), 68 (khoảng cách xác minh), 83 (Trạng thái test trong PROGRESS.md)",
-      "fix": "Ở PROGRESS chấm md thêm: \"việc đã xong, đang làm, test nào đang xanh hay đỏ, vấn đề đã biết, bước tiếp theo\"."
+      "claim": "Thứ nhất là file tiến độ, PROGRESS chấm md: việc đã xong, đang làm, vấn đề đã biết, bước tiếp theo.",
+      "problem": "Bỏ sót ý xác minh mà bài giảng coi là một phần cốt lõi của trạng thái lưu: mẫu PROGRESS.md có mục 'Trạng thái hiện tại' (commit mới nhất, test pass/fail, lint), sơ đồ có nhánh 'Ghi chú xác minh: test nào pass và fail', và khái niệm cốt lõi nêu 'bản ghi xác minh'. Phần mở đầu kịch bản lại nêu 'test đang xanh hay đỏ' là thứ bị quên, nên nên khép vòng ở đây.",
+      "evidence": "L05: .cache/sources/lhe/docs/vi/lectures/lecture-05-why-long-running-tasks-lose-continuity/index.md dòng 40, 54, 55, 68, 81-84 (lhe@fe2c4eb)",
+      "fix": "Thứ nhất là file tiến độ, PROGRESS chấm md: trạng thái hiện tại gồm commit mới nhất và test nào đang xanh, đỏ; việc đã xong, đang làm, vấn đề đã biết, bước tiếp theo."
     },
     {
       "severity": "thap",
       "segment": "s10-lam-ngay",
       "claim": "Bài giảng còn gợi ý một ngưỡng: tác vụ ngốn hơn sáu mươi phần trăm cửa sổ ngữ cảnh thì bắt đầu chuẩn bị bàn giao.",
-      "problem": "Đúng với HEAD. Bỏ sót nửa còn lại của \"chiến lược hỗn hợp\": tác vụ ngắn làm gọn trong một phiên, không phải tác vụ nào cũng cần đặt lại. Ý này cân bằng thông điệp và khớp với kết luận \"tùy mô hình\" ở s06.",
-      "evidence": "L05: index.md dòng 132 và 164 (Chiến lược hỗn hợp)",
-      "fix": "Trước câu ngưỡng: \"Không phải tác vụ nào cũng cần bàn giao; việc ngắn cứ làm gọn trong một phiên.\""
+      "problem": "Đúng với HEAD, nhưng bỏ vế còn lại của 'chiến lược hỗn hợp': không phải tác vụ nào cũng cần đặt lại, tác vụ ngắn xử lý gọn trong một phiên, chỉ tác vụ dài nhiều phiên mới bắt buộc dùng file tiến độ và nhật ký quyết định. Đây là một trong năm điểm chính của bài.",
+      "evidence": "L05: index.md dòng 132 và 164 (lhe@fe2c4eb)",
+      "fix": "Bài giảng gọi đây là chiến lược hỗn hợp: tác vụ ngắn cứ làm gọn trong một phiên; tác vụ nào ngốn hơn sáu mươi phần trăm cửa sổ ngữ cảnh thì bắt đầu chuẩn bị bàn giao."
     }
   ],
-  "notes": "drift --video P1-01: 0 commit mới từ pin ở lhe và dsh, HEAD trùng commit kịch bản ghi (lhe@fe2c4eb, dsh@841f76d). Mọi ý về L05 (cửa sổ hữu hạn 128K/200K/1M, cái gì/vì sao, trôi dạt, context anxiety, nén và đặt lại, Sonnet 4.5 và Opus 4.5, bốn công cụ, ngưỡng 60%) và về dsh compaction (0,8, 16%, pruner tuỳ preset nên 'có thể' là đúng, nén khi tràn rồi thử lại, /compact chỉ khi rảnh, không giảm system prompt hay công cụ, tốn thêm một lượt gọi mô hình) đều còn đúng ở HEAD; chỉ có phát hiện thấp. Ví dụ 200+ tính năng của Anthropic và số LangChain ở L05 dòng 150-156 không dùng ở đây là hợp lý vì thuộc chủ đề khởi tạo P1-02."
+  "notes": "drift --video P1-01: cả lhe và dsh đều 0 commit mới từ pin; HEAD trùng commit kịch bản ghi (lhe@fe2c4eb, dsh@841f76d), lịch sử L05 gần nhất (a9342ff, 22/10/2026) đã nằm trong bản này. Mọi ý của s01-s10 còn khớp HEAD (cửa sổ hữu hạn 128K/200K/1M, cái gì/vì sao, trôi dạt, context anxiety, Sonnet 4.5 so với Opus 4.5, ngưỡng 0,8 và giữ 16% của W − O, pruner và /compact được gắn sẵn trong bundle base, khôi phục khi tràn, giới hạn system prompt/công cụ và một lượt gọi thêm); chỉ có 4 góp ý mức thấp về độ đầy đủ."
 }

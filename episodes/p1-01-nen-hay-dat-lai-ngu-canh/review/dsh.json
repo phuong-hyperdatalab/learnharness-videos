@@ -1,28 +1,28 @@
 {
   "role": "dsh",
-  "source_commits": {"dsh": "841f76d3c51966375ebed9b25512ebce4ac02079"},
+  "source_commits": {"dsh": "841f76d3c51966375ebed9b25512ebce4ac02079", "lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
   "findings": [
     {
       "severity": "thap",
       "segment": "s07-dsh-nen-tu-dong",
-      "claim": "và giữ nguyên văn phần mới nhất, với ngân sách khoảng mười sáu phần trăm cửa sổ.",
-      "problem": "Chưa chính xác hẳn: phần giữ nguyên văn là 16% của (cửa sổ trừ phần dành cho đầu ra), không phải 16% cả cửa sổ. Chữ 'khoảng' làm sai lệch chấp nhận được, nhưng có thể nói gọn mà đúng hơn.",
-      "evidence": "DSH-COMPACTION: packages/compaction/compaction-basic/README.md dòng 64 ('Retention keeps the newest 16% of `W − O` verbatim') và dòng 70 (retainRatio 0.16, 'fraction of `W − O`').",
-      "fix": "và giữ nguyên văn phần mới nhất, mặc định khoảng mười sáu phần trăm cửa sổ sau khi đã trừ phần dành cho câu trả lời."
+      "claim": "Theo tài liệu của gói, ngưỡng mặc định là tám mươi phần trăm cửa sổ, hoặc sớm hơn nếu cần chừa chỗ cho câu trả lời.",
+      "problem": "Đúng ý nhưng thiếu. Công thức floor(min(W × 0.8, W − O − B)) chừa cả phần đầu ra O lẫn một khoảng dự phòng cố định B = 65.536 token. Với cửa sổ dưới khoảng 330K token (ví dụ 128K, 200K), chính khoảng dự phòng này quyết định ngưỡng, nên nén chạy sớm hơn 80% khá nhiều. Cột hình (vạch cyan cố định ở 80%) vì vậy chỉ đúng với cửa sổ lớn.",
+      "evidence": "DSH-COMPACTION: packages/compaction/compaction-basic/README.md dòng 64 (công thức, B = 65,536) và dòng 68-69 (thresholdRatio 0.8, headroomTokens 65536).",
+      "fix": "Lời đọc: \"ngưỡng mặc định là tám mươi phần trăm cửa sổ, hoặc sớm hơn nếu cần chừa chỗ cho câu trả lời và một khoảng dự phòng.\" Hình: ghi nhãn vạch là \"tối đa 80%\" thay vì \"80%\"."
     },
     {
       "severity": "thap",
       "segment": "s07-dsh-nen-tu-dong",
-      "claim": "ngưỡng mặc định là tám mươi phần trăm cửa sổ, hoặc sớm hơn nếu cần chừa chỗ cho câu trả lời.",
-      "problem": "Đúng ý nhưng thiếu: công thức floor(min(W × 0.8, W − O − B)) chừa cả phần đầu ra O lẫn một khoảng dự phòng B = 65.536 token. Với cửa sổ nhỏ (dưới khoảng 330K token) chính khoảng dự phòng này làm nén chạy sớm hơn 80%. Không bắt buộc sửa, chỉ để lời đọc khớp tài liệu hơn.",
-      "evidence": "DSH-COMPACTION: packages/compaction/compaction-basic/README.md dòng 64 và dòng 68-69 (thresholdRatio 0.8, headroomTokens 65536).",
-      "fix": "ngưỡng mặc định là tám mươi phần trăm cửa sổ, hoặc sớm hơn nếu cần chừa chỗ cho câu trả lời và một khoảng dự phòng."
+      "claim": "> [Manim · Cảnh 7] ... Terminal nhỏ: `> /compact`.",
+      "problem": "/compact là lệnh gõ trong ô chat của giao diện có command adapter (Web client của dsh), không phải lệnh terminal; ACP và các bề mặt tự động hóa không có command adapter nên chỉ có nén tự động. Hình terminal dễ khiến người xem gõ /compact vào shell.",
+      "evidence": "DSH-COMPACTION: packages/compaction/command-compact/README.md dòng 28 ('Type `/compact` in a chat UI') và dòng 65 ('the Web client provides the command adapter. Automation surfaces that compose no command adapter keep automatic condensation only'); packages/interaction/commands/README.md dòng 28.",
+      "fix": "Đổi \"Terminal nhỏ\" thành \"Ô chat nhỏ\" với nội dung `/compact`; lời đọc giữ nguyên (\"gõ lệnh gạch chéo compact\")."
     },
     {
       "severity": "thap",
       "segment": "s08-dsh-checkpoint",
       "claim": "> [Manim · Cảnh 8] ... các mục hiện dần: \"Yêu cầu và ý định\", \"File và code\", \"Lỗi và cách sửa\", \"Việc còn lại\", \"Đang làm\", \"Bước tiếp theo\", \"Bối cảnh then chốt\".",
-      "problem": "Cột hình liệt kê khung checkpoint nhưng thiếu mục 'Key Technical Concepts'. Khung ở HEAD có 8 mục theo thứ tự cố định, và lệnh nén yêu cầu giữ đủ mọi mục. Lời đọc không liệt kê hết nên không sai, nhưng hình nên đủ 8 mục để khớp nguồn.",
+      "problem": "Cột hình liệt kê khung checkpoint nhưng thiếu mục 'Key Technical Concepts'. Khung ở HEAD có 8 mục theo thứ tự cố định và lệnh nén buộc giữ đủ mọi mục. Lời đọc không liệt kê hết nên không sai, nhưng hình nên đủ 8 mục.",
       "evidence": "DSH-COMPACTION: packages/compaction/compaction-basic/README.md dòng 208-232 (Primary Request and Intent, Key Technical Concepts, Files and Code, Errors and Fixes, Pending Jobs, Current Work, Next Step, Critical Context).",
       "fix": "Thêm mục \"Khái niệm kỹ thuật\" vào cảnh 8, đặt giữa \"Yêu cầu và ý định\" và \"File và code\"."
     },
@@ -30,10 +30,10 @@
       "severity": "thap",
       "segment": "s07-dsh-nen-tu-dong",
       "claim": "DeepSeek Harness, gọi tắt là dsh, bật sẵn tính năng nén.",
-      "problem": "Kịch bản không hướng dẫn cài đặt nên chưa bắt buộc nhắc developer preview. Tuy vậy, các giá trị mặc định (0,8; 0,16) và lệnh /compact thuộc bản 0.2.3-alpha.3, và dev note của gói ghi rõ hai tỉ lệ này chưa được chốt. Nên thêm một câu ngắn nói đây là bản preview, có thể đổi.",
-      "evidence": "data/sources.json nguồn dsh (note 'Developer preview 0.2.3-alpha.3'); packages/compaction/compaction-basic/README.md dòng 274 ('Default ratios, undecided').",
+      "problem": "Kịch bản không hướng dẫn cài đặt nên chưa bắt buộc nhắc developer preview. Tuy vậy, các giá trị mặc định (0,8; 0,16) thuộc bản 0.2.3-alpha.3 và dev note của gói ghi rõ hai tỉ lệ này chưa được chốt. Nên thêm một câu ngắn nói đây là bản preview, con số có thể đổi.",
+      "evidence": "data/sources.json nguồn dsh (note 'Developer preview 0.2.3-alpha.3'); packages/compaction/compaction-basic/package.json version 0.2.3-alpha.3; packages/compaction/compaction-basic/README.md dòng 274 ('Default ratios, undecided').",
       "fix": "Thêm sau câu đầu s07: \"dsh đang ở bản developer preview, nên các con số dưới đây có thể đổi theo phiên bản.\""
     }
   ],
-  "notes": "Mọi tên gói, lệnh và hành vi nhắc trong kịch bản đều có ở HEAD = pin 841f76d. Đã kiểm: dsh-compaction-basic, dsh-command-compact và tool-result-pruner đều được nạp trong packages/bundle/base/cordis.patch.yml (dòng 368, 373, 448); /compact chỉ chạy khi agent rảnh; nén rồi thử lại khi tràn ngữ cảnh; tốn thêm một lượt gọi mô hình; không giảm được system prompt và công cụ. drift báo 0 commit mới, không có upgrade-guide nào mới sau pin (mới nhất là v0.2.3-alpha.2). Không có phát hiện cao hay vừa."
+  "notes": "HEAD dsh = pin 841f76d (drift 0 commit), không có upgrade-guide mới sau pin và không guide nào (kể cả v0.2.1-alpha.4/model-switch-compaction) làm sai ý trong kịch bản. Đã kiểm ở HEAD: dsh-compaction-basic, dsh-command-compact và tool-result-pruner đều nạp sẵn trong packages/bundle/base/cordis.patch.yml (dòng 368, 373, 448); giữ 16% của W − O; nén rồi thử lại khi tràn; /compact chỉ chạy khi agent rảnh; tốn thêm một lượt gọi mô hình; không giảm được system prompt và công cụ. Không có phát hiện cao hay vừa."
 }

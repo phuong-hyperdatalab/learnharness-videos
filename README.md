@@ -36,7 +36,9 @@ episodes/<mã>-<slug>/        script.md, review/, audio/, scenes/, subs/, seo.md
 
 ## Lịch đăng
 
-20h thứ Bảy hằng tuần, từ 19/12/2026 đến 24/07/2027 (không trùng tối thứ Tư của kênh SWD). Thứ tự đăng xen kẽ lý thuyết (P0–P3) với thực hành dsh (P4) và dự án (P5), xem `data/plan.json`.
+Nén tối đa trong giới hạn của YouTube: ra mắt 3 video cùng lúc lúc 20h thứ Bảy 05/12/2026 (P0-01, P0-02, P4-01), sau đó mỗi ngày 1 video lúc 20h, video cuối 03/01/2027. Lịch tính từ `plan.json["schedule"]` bằng `python tools/schedule.py` ra `data/schedule.json`; `youtube.py` và `seed_channel.mjs` đọc file này. Muốn thưa lại (ví dụ thứ Ba, Năm, Bảy) chỉ cần sửa `weekdays` rồi chạy lại lệnh.
+
+Giới hạn cần nhớ: quota YouTube Data API mặc định 10.000 đơn vị/ngày, mỗi video tốn khoảng 2.050 (video 1.600, phụ đề 400, thumbnail 50), tức tối đa 4 video/ngày, nên cần tải lên trước theo lô và hẹn giờ công khai. Kênh phải xác minh số điện thoại để đặt thumbnail riêng và tải video dài hơn 15 phút.
 
 ## Lệnh thường dùng
 

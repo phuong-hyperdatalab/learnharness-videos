@@ -6,7 +6,7 @@ Một lần duy nhất:
   2. python tools/youtube.py auth      -> mở trình duyệt, đăng nhập bằng tài khoản quản lý KÊNH DeepSeek Harness Engineering, lưu .youtube/token.json
 
 Mỗi video:
-  python tools/youtube.py upload episodes/p0-01-vi-sao-can-harness P0-01           # private + publishAt 20:00 (giờ VN) ngày đăng
+  python tools/youtube.py upload episodes/p0-01-vi-sao-can-harness P0-01           # private + publishAt theo data/schedule.json
   python tools/youtube.py upload episodes/p0-01-vi-sao-can-harness P0-01 --now     # private, không hẹn giờ
   python tools/youtube.py whoami                                               # in tên kênh đang được uỷ quyền
 
@@ -177,13 +177,14 @@ def parse_seo(ep):
 
 
 def due_of(code):
-    plan = json.loads((ROOT / "data" / "plan.json").read_text(encoding="utf-8"))
-    from datetime import date, timedelta
-    start = date.fromisoformat(plan["start_date"])
-    for i, v in enumerate(plan["videos"]):
-        if v[0] == code:
-            return (start + timedelta(days=7 * i)).isoformat()
-    sys.exit(f"Không thấy {code} trong plan.json")
+    """Giờ công khai (ISO, giờ VN) theo data/schedule.json (tạo bằng tools/schedule.py)."""
+    f = ROOT / "data" / "schedule.json"
+    if not f.exists():
+        sys.exit("Thiếu data/schedule.json: chạy python tools/schedule.py")
+    sch = json.loads(f.read_text(encoding="utf-8"))
+    if code not in sch:
+        sys.exit(f"Không thấy {code} trong data/schedule.json")
+    return sch[code]
 
 
 def upload(ep, code, now=False):
@@ -194,7 +195,7 @@ def upload(ep, code, now=False):
     tok = access_token()
     status = {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "embeddable": True}
     if not now:
-        status["publishAt"] = f"{due_of(code)}T20:00:00+07:00"
+        status["publishAt"] = due_of(code)
     meta = {"snippet": {"title": title, "description": desc, "tags": tags, "categoryId": "27",
                         "defaultLanguage": "vi", "defaultAudioLanguage": "vi"}, "status": status}
     size = video.stat().st_size

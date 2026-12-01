@@ -47,12 +47,12 @@ for (const [id, r] of Object.entries(src.refs)) {
 console.log('Nguồn tham chiếu:', Object.keys(src.refs).length);
 
 const have = DRY ? [] : (await call('GET', `/videos?channel=${ch.slug}`)).data.map((v) => v.code);
-const start = new Date(plan.start_date + 'T00:00:00Z');
+const sched = JSON.parse(fs.readFileSync(new URL('../data/schedule.json', import.meta.url), 'utf8')); // python tools/schedule.py
 let made = 0;
 for (const [i, [code, part, title, refs]] of plan.videos.entries()) {
   if (have.includes(code)) { await call('PATCH', `/videos/${ch.slug}:${code}`, { papers: refs }); continue; }
-  const due = new Date(start.getTime() + i * 7 * 86400000).toISOString().slice(0, 10);
-  await call('POST', '/videos', { channel: ch.slug, code, part, n: Number(code.split('-')[1]), seq: i + 1, title, due, kind: 'long', papers: refs });
+  const due = sched[code].slice(0, 10);
+  await call('POST', '/videos', { channel: ch.slug, code, part, n: Number(code.split('-')[1]), seq: i + 1, title, due, kind: 'long', papers: refs, meta: { schedule: { publish_at: sched[code] } } });
   made++;
 }
-console.log(`Video mới: ${made}/${plan.videos.length}. Video cuối đăng ngày`, new Date(start.getTime() + (plan.videos.length - 1) * 7 * 86400000).toISOString().slice(0, 10));
+console.log(`Video mới: ${made}/${plan.videos.length}. Video cuối công khai`, sched[plan.videos.at(-1)[0]]);

@@ -1,0 +1,19 @@
+{"role": "nguon", "source_commits": {"lhe": "fe2c4eb"},
+ "findings": [
+  {"severity": "vua", "segment": "s09-tradeoff",
+   "claim": "Theo bài giảng, phần đầu tư đó được thu hồi trong khoảng ba đến bốn phiên kế tiếp.",
+   "problem": "Con số 3-4 phiên có gốc từ đoạn 'dữ liệu thực nghiệm của Anthropic' (kèm 31%) mà commit a9342ff (22/10/2026, 'correct cited course data') đã xoá khỏi thân bài; ở HEAD nó chỉ còn ở mục 'Những điểm chính cần nhớ', không dẫn nguồn. Ghi chú đầu script.md nói lời đọc sẽ nói rõ là minh họa, nhưng s09 không nói, và đồ thị Cảnh 9 vẽ điểm cắt ở phiên 3–4 với dòng nguồn chỉ ghi 'L06'.",
+   "evidence": "lhe@fe2c4eb docs/vi/lectures/lecture-06-why-initialization-needs-its-own-phase/index.md:141 (còn lại); git show a9342ff: dòng cũ 48 'Thời gian đầu tư cho khởi tạo được thu hồi hoàn toàn trong 3-4 phiên kế tiếp' bị xoá cùng số 31%; bản en dòng 141 giống.",
+   "fix": "Bài giảng ước lượng, như một ví dụ minh họa chứ không phải số đo, rằng phần đầu tư đó được thu hồi sau khoảng ba đến bốn phiên. Đổi dòng nguồn Cảnh 9 thành 'ước lượng minh họa, L06'."},
+  {"severity": "thap", "segment": "s10-do-it-now",
+   "claim": "`- [ ] Agent mới trả lời được: chạy thế nào?`",
+   "problem": "Thiếu một nửa tiêu chí: ở HEAD dòng này là agent mới trả lời được cả 'chạy thế nào' và 'test thế nào' chỉ dựa vào nội dung repo.",
+   "evidence": "lhe@fe2c4eb docs/vi/lectures/lecture-06-why-initialization-needs-its-own-phase/index.md:120",
+   "fix": "`- [ ] Agent mới trả lời được: chạy và test thế nào?`"},
+  {"severity": "thap", "segment": "s02-two-jobs",
+   "claim": "Bài giảng sáu của khóa Learn Harness Engineering ...",
+   "problem": "Không sai, chỉ lưu ý: tiêu đề bản vi ở HEAD là 'Bài 06. Khởi tạo trước mỗi phiên agent' (khác tên thư mục/tên video). Nếu mô tả video hoặc hình có ghi tên bài thì dùng tên này.",
+   "evidence": "lhe@fe2c4eb docs/vi/lectures/lecture-06-why-initialization-needs-its-own-phase/index.md:6",
+   "fix": "Giữ nguyên lời đọc; nếu ghi tên bài trong mô tả thì dùng 'Bài 06. Khởi tạo trước mỗi phiên agent'."}
+ ],
+ "notes": "drift --video P1-02: 0 commit mới từ pin; lhe HEAD = fe2c4eb (đúng commit script ghi). Kịch bản đã theo bản sau a9342ff: không còn số 31% và tỉ lệ 80/20 đã bị xoá, đoạn Anthropic (init.sh, tệp tiến độ, danh sách tính năng, commit đầu) và OpenAI khớp HEAD; năm đầu ra, bốn điều kiện sẵn sàng, ví dụ React (20 phút, dưới 3 phút, khoảng 60%), giả định Vitest/Jest đều khớp index.md HEAD, code/ không đổi từ 28/4/2026. Không thấy ý mới quan trọng ở nguồn bị bỏ sót; chỉ còn số 3-4 phiên ở s09 cần gắn nhãn minh họa."}

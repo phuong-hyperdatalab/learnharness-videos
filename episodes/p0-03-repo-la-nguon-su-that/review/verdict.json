@@ -1,0 +1,14 @@
+{
+ "code": "P0-03",
+ "verdict": "pass",
+ "summary": "Vòng 2: không còn phát hiện cao/vừa. Sửa vòng 1 ở s03 (OpenAI 'system of record', 'repo là spec' gán cho bài giảng, Anthropic: tiến độ vào file + git, su-that đã đối chiếu bài gốc) và s09 ('được mở và hợp nhất') đúng. Nhịp cảnh dài chấp nhận: hình đổi theo hàng/thẻ mỗi 3-5 giây. Còn ý thấp tùy chọn: s09 thêm thư mục docs có kiểm tra độ cập nhật/liên kết; s03 câu 'Bài giảng gọi vai trò này là hệ thống ghi chép' hơi lặp.",
+ "reviewed_at": "2026-12-01T21:32:16+00:00",
+ "script_sha256": "2d5fe70ee5049ab19fb987124881113f31dce1ed059d038005f234361bb9c734",
+ "refs": [
+  "L03"
+ ],
+ "source_commits": {
+  "lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"
+ },
+ "open_findings": 0
+}

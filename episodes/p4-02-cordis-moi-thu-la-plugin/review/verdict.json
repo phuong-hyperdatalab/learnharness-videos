@@ -1,0 +1,16 @@
+{
+ "code": "P4-02",
+ "verdict": "pass",
+ "summary": "Vong 1: 0 cao, 0 vua; 4 tram chi co ghi chu thap (s05 FAILED thieu 'kiem tra cau hinh', s07 lop patch gian luoc, s01 hook nen noi ro minh hoa, s09 'mai', s10 nhac developer preview, thuat ngu session log). Nguon dsh HEAD 841f76d trung pin, drift 0. Chap nhan, co the sua tuy chon.",
+ "reviewed_at": "2026-12-01T21:30:34+00:00",
+ "script_sha256": "17ae2c9e1a3e2438ca8647fb484158e6b4a080d03810c7329c3e59f0153c48ca",
+ "refs": [
+  "DSH-ARCH",
+  "DSH-CORDIS",
+  "DSH-CORDIS-TUT"
+ ],
+ "source_commits": {
+  "dsh": "841f76d3c51966375ebed9b25512ebce4ac02079"
+ },
+ "open_findings": 0
+}

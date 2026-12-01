@@ -1,0 +1,39 @@
+{
+  "role": "nguon",
+  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s03-repo-is-spec",
+      "claim": "OpenAI, trong bài viết về harness engineering, coi repo là hệ thống ghi chép ... Bài giảng tóm lại thành nguyên tắc repo là spec, tức bản đặc tả có thẩm quyền cao nhất.",
+      "problem": "Câu đã viết lại theo verdict vòng 1 nên khác cách gán của nguồn ở HEAD: bài giảng (vi và en) vẫn viết OpenAI 'gọi đây là nguyên tắc repo là spec'. Kịch bản chuyển cụm này sang bài giảng là có chủ ý (bài gốc OpenAI dùng 'system of record'), và tiêu đề mục OpenAI ở HEAD đúng là 'system of record', nên không sai với HEAD về nội dung. Chỉ ghi lại để trọng tài biết nguồn chưa đổi cách gán.",
+      "evidence": "L03 @fe2c4eb docs/vi/lectures/lecture-03-why-the-repository-must-become-the-system-of-record/index.md dòng 16 ('Họ gọi đây là nguyên tắc \"repo là spec\"'), dòng 101 (tiêu đề mục OpenAI); docs/en/.../index.md dòng 16 ('They call this the \"repo as spec\" principle')",
+      "fix": "Giữ nguyên câu đã sửa."
+    },
+    {
+      "severity": "thap",
+      "segment": "s03-repo-is-spec",
+      "claim": "Anthropic, trong tài liệu về agent chạy dài, cho mỗi phiên ghi lại tiến độ vào file và commit vào git để phiên sau đọc tiếp.",
+      "problem": "Ý này không có trong L03 ở HEAD: bài giảng chỉ nói Anthropic coi trạng thái liên tục là điều kiện cần và khả năng phục hồi kiến thức xuyên phiên quyết định tỷ lệ thành công. Chi tiết 'ghi tiến độ vào file + commit git' lấy từ bài Anthropic mà bài giảng dẫn ở mục Đọc thêm. Không sai về độ mới, nhưng bằng chứng nằm ở URL ngoài chứ không ở ref; vai Sự thật cần xác nhận đã mở URL. Nhãn hình 'Anthropic: tiến độ ghi vào file + git' cũng vậy.",
+      "evidence": "L03 @fe2c4eb docs/vi/.../index.md dòng 18 và dòng 122 (https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)",
+      "fix": "Giữ nếu su-that đã đối chiếu bài Anthropic; nếu chưa thì bám bài giảng: 'Anthropic, trong tài liệu về agent chạy dài, coi trạng thái lưu bền qua các phiên là điều kiện để tác vụ dài đi tiếp.'"
+    },
+    {
+      "severity": "thap",
+      "segment": "s09-openai-evidence",
+      "claim": "OpenAI giữ kiến trúc, quyết định thiết kế, kế hoạch và tiến độ trong các tệp có quản lý phiên bản.",
+      "problem": "Bỏ sót (không bắt buộc), vẫn còn từ vòng 1: mục OpenAI ở HEAD nói nhóm dùng thư mục docs có cấu trúc và kiểm tra độ cập nhật cùng liên kết, là ví dụ thực tế cho nguyên tắc 4 và chống suy giảm kiến thức ở s07.",
+      "evidence": "L03 @fe2c4eb docs/vi/.../index.md dòng 103; docs/en/.../index.md dòng 103 ('structured docs directory, with checks for freshness and cross-links')",
+      "fix": "(s09, sau câu về tệp có quản lý phiên bản) Nhóm xếp chúng vào một thư mục docs có cấu trúc, và kiểm tra tự động xem tài liệu còn cập nhật, liên kết còn sống không."
+    },
+    {
+      "severity": "thap",
+      "segment": "s05-fresh-session",
+      "claim": "Mở một phiên agent mới, chỉ cho nó nhìn repo, rồi hỏi năm câu.",
+      "problem": "Đúng với bài giảng ở HEAD. Ý bỏ sót (không bắt buộc): code/system-of-record-checklist.md ở HEAD có bảy câu, thêm 'ứng dụng nên làm gì cho người dùng' và 'tiêu chuẩn chất lượng nào quan trọng'. Dùng năm câu của bài giảng là hợp lý.",
+      "evidence": "L03 @fe2c4eb docs/vi/.../code/system-of-record-checklist.md dòng 3-11; docs/en/.../code/system-of-record-checklist.md dòng 3-11",
+      "fix": "Không cần sửa."
+    }
+  ],
+  "notes": "Vòng 2. drift --video P0-03: lhe 0 commit mới từ pin fe2c4eb (cache HEAD = origin/main = fe2c4eb, 24/11/2026), nên không có diff. Đối chiếu lại s01-s10 với L03 ở HEAD (vi và en): s09 đã sửa thành 'được mở và hợp nhất' khớp dòng 109; s04 'hơn hẳn' khớp bản en; các số liệu (50/500, 50-100 dòng, ACID, 1.500 PR, 5 tháng, 3 kỹ sư, 3,5 PR/người/ngày, 7 người, <10%) còn đúng. Không có phát hiện cao hay vừa."
+}

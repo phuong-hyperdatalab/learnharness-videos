@@ -1,0 +1,31 @@
+{
+  "role": "su-that",
+  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+  "findings": [
+    {
+      "severity": "vua",
+      "segment": "s09-tradeoff",
+      "claim": "Theo bài giảng, phần đầu tư đó được thu hồi trong khoảng ba đến bốn phiên kế tiếp.",
+      "problem": "Con số 3-4 phiên có ở nguồn nhưng nguồn không dẫn nghiên cứu hay dữ liệu đo nào; chính phần đầu script.md xếp '3–4 phiên' vào nhóm ví dụ minh họa phải nói rõ, nhưng lời đọc s09 chỉ nói 'theo bài giảng', và dòng nguồn trên hình chỉ ghi 'L06' (s01 và s08 đều ghi 'ví dụ minh họa, L06'). Đồ thị điểm cắt ở phiên 3-4 dễ bị hiểu là số đo thật.",
+      "evidence": "L06 HEAD .cache/sources/lhe/docs/vi/lectures/lecture-06-why-initialization-needs-its-own-phase/index.md dòng 141 ('được thu hồi hoàn toàn trong 3-4 phiên kế tiếp'), không có trích dẫn; dòng 133 cũng chỉ nói định tính 'thu hồi gấp nhiều lần'.",
+      "fix": "Lời đọc: 'Trong ví dụ của bài giảng, phần đầu tư đó được thu hồi sau khoảng ba đến bốn phiên kế tiếp.' Hình: đổi dòng nguồn thành 'ví dụ minh họa, L06'."
+    },
+    {
+      "severity": "thap",
+      "segment": "s10-do-it-now",
+      "claim": "`- [ ] Agent mới trả lời được: chạy thế nào?` / `- [ ] Lệnh cài đặt chạy từ đầu`",
+      "problem": "Rút gọn làm lệch ý nguồn: mục 3 của danh sách chấp nhận ở nguồn yêu cầu agent mới trả lời được cả 'chạy thế nào' và 'test thế nào' chỉ dựa vào repo; mục 1 yêu cầu lệnh cài đặt 'chạy thành công' từ đầu.",
+      "evidence": "L06 HEAD index.md dòng 117-123.",
+      "fix": "`- [ ] Lệnh cài đặt chạy thành công từ đầu`, `- [ ] Agent mới trả lời được: chạy thế nào, test thế nào?`"
+    },
+    {
+      "severity": "thap",
+      "segment": "s08-example",
+      "claim": "Bài giảng so sánh hai cách làm cho một dự án React, và đây cũng là ví dụ minh họa.",
+      "problem": "Không sai, chỉ lưu ý: nguồn đặt tên mục là 'Ví dụ thật' nhưng không dẫn dữ liệu đo (20 phút, dưới 3 phút, khoảng 60%). Gọi là ví dụ minh họa là cách xử lý đúng theo REVIEW.md; giữ nguyên, không nên đổi thành 'ví dụ thực tế'.",
+      "evidence": "L06 HEAD index.md dòng 125-133, không có link hay nghiên cứu kèm số liệu.",
+      "fix": "Giữ nguyên."
+    }
+  ],
+  "notes": "Đối chiếu từng đoạn s01-s10 với L06 ở HEAD fe2c4eb: các con số (20 phút, +10 phút, khoảng 20 phút, dưới 3 phút, khoảng 60%), Vitest/Jest, Vitest + React Testing Library, công trình Anthropic (init.sh, tệp tiến độ, danh sách tính năng, commit đầu tiên; dòng 48 và link dòng 145), OpenAI Codex (dòng 50), năm đầu ra (dòng 63-110), bốn điều kiện sẵn sàng (dòng 55, 114), hai chỉ số (dòng 58-59) đều truy được về nguồn. Không có phát hiện cao; còn một mục vừa ở s09: con số 3-4 phiên chưa được gọi là minh họa."
+}

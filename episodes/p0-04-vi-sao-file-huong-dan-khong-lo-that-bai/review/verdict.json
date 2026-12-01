@@ -1,0 +1,14 @@
+{
+ "code": "P0-04",
+ "verdict": "pass",
+ "summary": "Vong 1: 0 cao, 0 vua. Moi so lieu khop L04 @fe2c4eb (da doi chieu arXiv Lulla). Gop trung con 7 goi y thap, khong bat buoc: s01 'hai quy tac'->'vai quy tac' (nguon noi ba); s08 OpenAI/Anthropic 'phai ngan' manh hon nguon 'ngam ung ho'; s09 them 'trong cac thiet lap ho thu', 'token dau ra trung vi', chu thich hinh 'chua danh gia du tinh dung'; s03-s05 thieu cau danh doi; s07 gioi thieu 'entry file'; mo ta video ghi ten bai moi 'Bai 04. Chia huong dan ra thanh nhieu tep'.",
+ "reviewed_at": "2026-12-01T21:30:06+00:00",
+ "script_sha256": "5bdadb2c1519b0d9e94c04016781638964b893a2c71bfd4a1f89fdfe3925ce91",
+ "refs": [
+  "L04"
+ ],
+ "source_commits": {
+  "lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"
+ },
+ "open_findings": 0
+}

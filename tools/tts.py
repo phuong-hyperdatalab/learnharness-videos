@@ -1,6 +1,7 @@
 """Gọi ElevenLabs với giọng cố định của kênh (voice.json), lưu WAV/MP3 theo đoạn.
 Dùng: python tools/tts.py episodes/p0-01-vi-sao-can-harness/audio/s01-hook.mp3 "Câu cần đọc"
-      python tools/tts.py --script episodes/.../script.md   (mỗi đoạn '## id' thành audio/<id>.mp3)
+      python tools/tts.py --script episodes/.../script.md [--force]  (mỗi đoạn '## id' thành audio/<id>.mp3, bỏ qua đoạn đã có)
+      python tools/tts.py --chars episodes/*/script.md          (số ký tự còn phải lồng)
 """
 import json, os, re, sys, urllib.request
 from pathlib import Path
@@ -37,12 +38,39 @@ def tts(text, out):
     print("wrote", out)
 
 
+def script_segments(script):
+    md = Path(script).read_text(encoding="utf-8")
+    for sid, txt in re.findall(r"^## (\S+)\n(.*?)(?=^## |\Z)", md, re.S | re.M):
+        spoken = "\n".join(l for l in txt.splitlines() if not l.startswith(">")).strip()
+        if spoken:
+            yield sid, spoken
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "--script":
-        md = Path(sys.argv[2]).read_text(encoding="utf-8")
-        for sid, txt in re.findall(r"^## (\S+)\n(.*?)(?=^## |\Z)", md, re.S | re.M):
-            spoken = "\n".join(l for l in txt.splitlines() if not l.startswith(">")).strip()
-            if spoken:
-                tts(spoken, Path(sys.argv[2]).parent / "audio" / f"{sid}.mp3")
+        # Bỏ qua đoạn đã có mp3 và lời không đổi (băm lưu ở audio/.tts.json); --force để lồng lại tất cả.
+        import hashlib
+        force = "--force" in sys.argv
+        adir = Path(sys.argv[2]).parent / "audio"
+        adir.mkdir(exist_ok=True)
+        mf = adir / ".tts.json"
+        done = json.loads(mf.read_text(encoding="utf-8")) if mf.exists() else {}
+        for sid, spoken in script_segments(sys.argv[2]):
+            h = hashlib.sha256(spoken.encode("utf-8")).hexdigest()[:16]
+            out = adir / f"{sid}.mp3"
+            if not force and out.exists() and out.stat().st_size > 0 and done.get(sid, h) == h:
+                print("bỏ qua (đã có)", out)
+            else:
+                tts(spoken, out)
+            done[sid] = h
+            mf.write_text(json.dumps(done, indent=1), encoding="utf-8")
+    elif sys.argv[1] == "--chars":
+        # Số ký tự còn phải lồng cho các script (để ước lượng credit ElevenLabs)
+        tot = 0
+        for sc in sys.argv[2:]:
+            adir = Path(sc).parent / "audio"
+            n = sum(len(t) for sid, t in script_segments(sc) if not (adir / f"{sid}.mp3").exists())
+            print(sc, n); tot += n
+        print("tổng", tot)
     else:
         tts(sys.argv[2], sys.argv[1])

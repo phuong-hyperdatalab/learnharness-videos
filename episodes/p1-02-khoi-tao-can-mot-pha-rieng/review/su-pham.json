@@ -1,0 +1,20 @@
+{"role": "su-pham", "source_commits": {"lhe": "fe2c4eb"},
+ "findings": [
+  {"severity": "thap", "segment": "s05-anthropic", "claim": "Hướng dẫn của OpenAI cho Codex cũng đi cùng hướng.",
+   "problem": "Mơ hồ, người xem không biết 'cùng hướng' là gì; nguồn nói cụ thể nguyên tắc 'kho lưu trữ là bản ghi hoạt động' (nối với P0-03 'repo là nguồn sự thật').",
+   "evidence": "L06 docs/vi/lectures/lecture-06-why-initialization-needs-its-own-phase/index.md dòng 50",
+   "fix": "Hướng dẫn harness engineering của OpenAI cho Codex cũng nhấn mạnh: repo là bản ghi hoạt động, nên dựng cấu trúc vận hành rõ ngay từ lần chạy đầu, nếu không phiên nào cũng phải tự đoán quy ước."},
+  {"severity": "thap", "segment": "s03-why-mixing-fails", "claim": "Không có file tiến độ nào.",
+   "problem": "Thuật ngữ không thống nhất trong tập: s03 nói 'file tiến độ', s05 và s08 nói 'tệp tiến độ'. P1-01 (tập ngay trước) dùng 'file tiến độ'.",
+   "evidence": "script.md s03, s05, s08; episodes/p1-01-nen-hay-dat-lai-ngu-canh/script.md s09, s10",
+   "fix": "Dùng thống nhất 'file tiến độ' ở s05 ('một file tiến độ', 'cập nhật file tiến độ') và s08."},
+  {"severity": "thap", "segment": "s09-tradeoff", "claim": "Theo bài giảng, phần đầu tư đó được thu hồi trong khoảng ba đến bốn phiên kế tiếp.",
+   "problem": "Ghi chú đầu kịch bản xếp '3–4 phiên' vào nhóm số liệu minh họa không có nghiên cứu, nhưng lời s09 không nói là minh họa (khác s01, s08); đồ thị cảnh 9 với điểm cắt cụ thể dễ bị hiểu là dữ liệu đo.",
+   "evidence": "L06 index.md dòng 141 (khẳng định không kèm nguồn); script.md dòng ghi chú đầu",
+   "fix": "Theo ước tính của bài giảng, không phải số đo, phần đầu tư đó được thu hồi trong khoảng ba đến bốn phiên kế tiếp. Dòng nguồn cảnh 9 đổi thành 'ước tính minh họa, L06'."},
+  {"severity": "thap", "segment": "s10-do-it-now", "claim": "Terminal title \"READY.md\": ## Danh sách chấp nhận khởi tạo",
+   "problem": "Bài giảng phân biệt 'danh sách sẵn sàng' (tài liệu lệnh chạy/test, s06 mục ba) với 'danh sách chấp nhận khởi tạo' (checklist xác nhận). Đặt tên file READY.md cho danh sách chấp nhận dễ làm người xem lẫn hai khái niệm vừa học ở s06-s07.",
+   "evidence": "L06 index.md dòng 69-90 và 114-123",
+   "fix": "Đổi title terminal thành \"INIT-CHECK.md\" (hoặc ACCEPTANCE.md), giữ READY.md cho tài liệu sẵn sàng."}
+ ],
+ "notes": "Kịch bản bám sát L06 HEAD, không phóng đại; các số phút/60% đã gắn nhãn minh họa ở s01, s08. Không mâu thuẫn P1-01 (câu kết P1-01 dẫn đúng sang tập này) và câu kết dẫn đúng P5-01, video đăng kế tiếp trong plan.json. Chỉ còn vài điểm nhỏ về thuật ngữ và nhãn minh họa ở s09."}

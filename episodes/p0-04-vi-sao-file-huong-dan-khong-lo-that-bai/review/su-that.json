@@ -1,0 +1,39 @@
+{
+  "role": "su-that",
+  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s01-hook",
+      "claim": "Hai quy tắc phong cách code mâu thuẫn nhau, và nó chọn đại một cái.",
+      "problem": "Lệch nhẹ số lượng so với nguồn: phần mở bài nói 'ba quy tắc phong cách code mâu thuẫn'. Ví dụ cụ thể ở mục 'Tích lũy mâu thuẫn' chỉ nêu hai (strict mode / any), nên hình hai thẻ vẫn khớp.",
+      "evidence": "L04 docs/vi/lectures/lecture-04-why-one-giant-instruction-file-fails/index.md dòng 8 ('ba quy tắc phong cách code mâu thuẫn'), dòng 26 (strict mode và any)",
+      "fix": "Mấy quy tắc phong cách code mâu thuẫn nhau, và lần nào nó cũng chọn đại một cái."
+    },
+    {
+      "severity": "thap",
+      "segment": "s08-rule-lifecycle",
+      "claim": "OpenAI và Anthropic cũng nói cùng một ý: file điều khiển agent phải ngắn và súc tích.",
+      "problem": "Mạnh hơn nguồn. Bài giảng viết hai bên 'ngầm ủng hộ' cách chia nhỏ: OpenAI nói tệp đầu vào nên 'ngắn và thiên về định tuyến', còn Anthropic nói thông tin điều khiển cho long-running agent nên 'súc tích và ưu tiên cao'. Câu này gộp hai ý làm một và đổi 'nên' thành 'phải'.",
+      "evidence": "L04 index.md dòng 94",
+      "fix": "OpenAI và Anthropic cũng nghiêng về cách này: OpenAI nói file đầu vào nên ngắn và thiên về định tuyến, Anthropic nói thông tin điều khiển agent nên súc tích và ưu tiên cao."
+    },
+    {
+      "severity": "thap",
+      "segment": "s09-evidence",
+      "claim": "Hình: chú thích \"đo hiệu suất, không đo đúng sai\"; lời: \"token đầu ra giảm mười sáu phẩy năm tám phần trăm\"; \"ETH Zurich không thấy file ngữ cảnh cải thiện thành công nói chung\"",
+      "problem": "Mọi số liệu đều đúng: gpt-5.2-codex, 124 nhiệm vụ, 10 repo, 98,57 → 70,34 giây (−28,64%), 2.925 → 2.440 token (−16,58%). Tôi đã đối chiếu với nguồn và bài arXiv. Có ba chỗ nói rộng hơn nguồn. (1) Bài báo có kiểm tra thủ công 50 đầu ra, chỉ là chưa đánh giá đầy đủ tính đúng đắn, nên viết 'không đo đúng sai' là quá tay. (2) Đây là token đầu ra trung vị. (3) Kết quả của ETH chỉ đúng 'trong các thiết lập đã đánh giá'.",
+      "evidence": "L04 index.md dòng 100 (ETH: 'trong các thiết lập đã đánh giá', chi phí suy luận tăng hơn 20%), dòng 102 (Lulla Table 1, 'không đánh giá đầy đủ tính đúng đắn chức năng'). Đã mở https://arxiv.org/html/2601.20404v2: số liệu Table 1 khớp, tác giả kiểm tra thủ công 50 đầu ra nhưng để việc đánh giá tính đúng đắn cho nghiên cứu sau.",
+      "fix": "Hình: đổi chú thích thành \"đo hiệu suất, chưa đánh giá đủ tính đúng\". Lời: \"token đầu ra trung vị giảm mười sáu phẩy năm tám phần trăm\" và \"ETH Zurich, trong các thiết lập họ thử, không thấy file ngữ cảnh cải thiện thành công nói chung\"."
+    },
+    {
+      "severity": "thap",
+      "segment": "s03-context-budget",
+      "claim": "Bài giảng lấy ví dụ một cửa sổ hai trăm nghìn token, mức tiêu chuẩn của Claude. Một file hướng dẫn phình to có thể ăn mất mười đến hai mươi nghìn token.",
+      "problem": "Có nguồn và đã gắn đúng cho bài giảng. Lưu ý: chính nguồn không thống nhất, vì mục 'Phình hướng dẫn' tính 10.000–20.000 token là 8–15% của cửa sổ 128K. Kịch bản không nói tỷ lệ phần trăm nên không sai. 'Mức tiêu chuẩn của Claude' là nhận định của bài giảng tại thời điểm viết. Nên giữ cách quy cho bài giảng như hiện tại và không nói thêm.",
+      "evidence": "L04 index.md dòng 18 (200K, tiêu chuẩn của Claude, 10-20K), dòng 30 (8-15% cửa sổ 128K)",
+      "fix": "Giữ nguyên. Nếu muốn an toàn hơn, nói: \"Bài giảng lấy ví dụ một cửa sổ hai trăm nghìn token.\""
+    }
+  ],
+  "notes": "Mọi con số, tên nghiên cứu và năm đều truy được về L04 ở HEAD fe2c4eb (index.md dòng 8–102): 300/600 dòng, 200K, 10–20K, Liu et al. 2023, 50–200 dòng, ≤15 ràng buộc, 50–150 dòng, ~100 dòng của OpenAI, ETH >20%, Lulla 124/10/98,57→70,34/2.925→2.440. Số liệu Lulla đã đối chiếu với arXiv. Tình huống 600 dòng và dòng 300 được nói rõ là ví dụ giả định. Không có phát hiện mức cao, chỉ có bốn chỗ diễn đạt mạnh hơn nguồn một chút."
+}

@@ -1,0 +1,6 @@
+{
+  "role": "dsh",
+  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+  "findings": [],
+  "notes": "không áp dụng: P1-02 chỉ có ref L06 (nguồn lhe), không có ref thuộc dsh/installer/flow/map; kịch bản cũng không nhắc lệnh, gói, sự kiện hay khoá cấu hình nào của DeepSeek Harness."
+}

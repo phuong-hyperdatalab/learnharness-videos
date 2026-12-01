@@ -1,0 +1,16 @@
+{
+ "code": "P1-01",
+ "verdict": "pass",
+ "summary": "Vong 1: 0 cao, 1 vua (s07: 16% la cua W-O, khong phai ca cua so) chap nhan vi loi doc co chu 'khoang', sai lech nho, khong doi y; nen sua tuy chon khi chinh hinh. Thap gop trung: s08 hinh checkpoint thieu muc 'Khai niem ky thuat' (8 muc); s07 nguong con khoang dem B=65.536; s08 'moi lan nen' -> 'moi lan tom tat'; s03 them 'neu khong kiem soat'; s02 bo 'phinh nhanh hon cua so'; s10 'chuoi do' thieu tien ngu; tuy chon: ghi chu developer preview, chien luoc hon hop, trang thai test. drift 0 commit.",
+ "reviewed_at": "2026-12-01T21:31:02+00:00",
+ "script_sha256": "9b40a0cd8bffba3186b0a8a1f1506ef8919af9d9cbeedf876c67408da0ef6d0b",
+ "refs": [
+  "L05",
+  "DSH-COMPACTION"
+ ],
+ "source_commits": {
+  "dsh": "841f76d3c51966375ebed9b25512ebce4ac02079",
+  "lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"
+ },
+ "open_findings": 0
+}

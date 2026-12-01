@@ -1,0 +1,12 @@
+{"role": "su-pham", "source_commits": {"lhe": "fe2c4eb"},
+ "findings": [
+  {"severity": "thap", "segment": "s05-fresh-session", "claim": "Lời đọc mỗi cảnh 91-119 từ (s03 112, s04 107, s05 119, s09 109, s10 107).",
+   "problem": "Ở khoảng 150 từ/phút, nhiều cảnh dài 40-48 giây, vượt nhịp 15-35 giây/cảnh của STYLE_GUIDE mục 5. Vòng 1 trọng tài đã chấp nhận với điều kiện hình đổi theo từng hàng/thẻ mỗi 3-5 giây; cột hình hiện có đáp ứng (năm hàng s05, bốn chip s08, bộ đếm s09). Hạ xuống thấp.",
+   "evidence": "STYLE_GUIDE.md mục 5; đếm từ lời đọc script.md theo mục ##; review/verdict.json vòng 1",
+   "fix": "Giữ nguyên; khi dựng hình bảo đảm mỗi hàng/thẻ xuất hiện khớp câu đọc tương ứng."},
+  {"severity": "thap", "segment": "s03-repo-is-spec", "claim": "Bài giảng gọi vai trò này là hệ thống ghi chép. Repo nói gì thì đó là lời cuối cùng.",
+   "problem": "Câu đầu cảnh đã nói OpenAI 'coi repo là hệ thống ghi chép', câu cuối lặp lại thuật ngữ, hơi thừa. Bản sửa vòng 2 đã chuyển 'repo là spec' và 'nơi ổn định duy nhất' sang lời của bài giảng, nhất quán với cách tập này phân biệt nguồn gốc và lời bài giảng.",
+   "evidence": "L03 index.md dòng 16, 18 (docs/vi gán 'repo là spec' cho OpenAI; kịch bản chọn cách thận trọng hơn, gán cho bài giảng)",
+   "fix": "Có thể bỏ câu 'Bài giảng gọi vai trò này là hệ thống ghi chép.' hoặc giữ làm câu chốt thuật ngữ."}
+ ],
+ "notes": "Vòng 2: thuật ngữ khớp docs/vi (hệ thống ghi chép, chi phí khám phá, bài kiểm tra phiên mới, suy giảm kiến thức, khoảng cách hiển thị kiến thức, ACID, trang đích 50-100 dòng); 'AGENTS chấm md' nhất quán với đa số tập. Không phóng đại: so sánh 50/500 ghi là hình ảnh so sánh, số liệu OpenAI kèm lưu ý không đối chứng, mở đầu ghi giả định. Không mâu thuẫn P0-02/P0-04; câu kết dẫn đúng P0-04 'Vì sao một file hướng dẫn khổng lồ thất bại', video kế trong plan.json. Không có phát hiện cao hoặc vừa."}

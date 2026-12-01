@@ -1,0 +1,14 @@
+{
+ "code": "P1-02",
+ "verdict": "pass",
+ "summary": "Vong 1: khong co phat hien cao (dsh khong ap dung). 1 muc vua gop tu nguon/su-that/su-pham: s09 so 3-4 phien chua gan nhan minh hoa; chap nhan vi loi doc ghi dung 'theo bai giang' va con so con o L06 HEAD fe2c4eb dong 141; nen (khong bat buoc) doi thanh 'Theo uoc tinh minh hoa cua bai giang...' va dong nguon Canh 9 'vi du minh hoa, L06'. Muc thap tuy chon: s10 'chay va test the nao', 'chay thanh cong tu dau', ten READY.md -> INIT-CHECK.md; s05 noi ro huong OpenAI; thong nhat 'file tien do'.",
+ "reviewed_at": "2026-12-01T21:30:04+00:00",
+ "script_sha256": "2f058f1df4aa556cbf61a8828b114204837cb13ebaa51475e4ba4860bbbdded9",
+ "refs": [
+  "L06"
+ ],
+ "source_commits": {
+  "lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"
+ },
+ "open_findings": 0
+}

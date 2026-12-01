@@ -1,0 +1,39 @@
+{
+  "role": "su-that",
+  "source_commits": {"lhe": "fe2c4eb", "dsh": "841f76d3c5"},
+  "findings": [
+    {
+      "severity": "vua",
+      "segment": "s07-dsh-nen-tu-dong",
+      "claim": "giữ nguyên văn phần mới nhất, với ngân sách khoảng mười sáu phần trăm cửa sổ",
+      "problem": "Sai mẫu số: README ghi phần giữ lại là 16% của W − O (cửa sổ trừ trần đầu ra), không phải 16% của cả cửa sổ. Nhãn hình '16% gần nhất' cũng nên khớp.",
+      "evidence": "DSH-COMPACTION: .cache/sources/dsh/packages/compaction/compaction-basic/README.md dòng 64 ('Retention keeps the newest 16% of W − O verbatim') và dòng 70 (retainRatio 0.16, 'fraction of W − O')",
+      "fix": "và giữ nguyên văn phần mới nhất, khoảng mười sáu phần trăm phần cửa sổ còn lại sau khi trừ chỗ dành cho câu trả lời."
+    },
+    {
+      "severity": "thap",
+      "segment": "s07-dsh-nen-tu-dong",
+      "claim": "ngưỡng mặc định là tám mươi phần trăm cửa sổ, hoặc sớm hơn nếu cần chừa chỗ cho câu trả lời",
+      "problem": "Đúng ý nhưng đơn giản hóa: ngưỡng là floor(min(W × 0.8, W − O − B)), trong đó ngoài trần đầu ra O còn có khoảng đệm B = 65.536 token. Chấp nhận được cho lời đọc; chỉ lưu ý nếu muốn chính xác hơn.",
+      "evidence": "DSH-COMPACTION: packages/compaction/compaction-basic/README.md dòng 64, 68-69",
+      "fix": "hoặc sớm hơn nếu cần chừa chỗ cho câu trả lời và một khoảng đệm an toàn."
+    },
+    {
+      "severity": "thap",
+      "segment": "s08-dsh-checkpoint",
+      "claim": "[hình] icon_doc 'checkpoint' với 7 mục: Yêu cầu và ý định, File và code, Lỗi và cách sửa, Việc còn lại, Đang làm, Bước tiếp theo, Bối cảnh then chốt",
+      "problem": "Khung tóm tắt của dsh có 8 mục; hình liệt kê như danh sách đầy đủ nhưng thiếu 'Key Technical Concepts' (Khái niệm kỹ thuật chính, mục thứ 2). Lời đọc liệt kê không đầy đủ nhưng không tự nhận là đủ nên không sai.",
+      "evidence": "DSH-COMPACTION: packages/compaction/compaction-basic/README.md dòng 210-232",
+      "fix": "Thêm mục 'Khái niệm kỹ thuật' vào hình, ngay sau 'Yêu cầu và ý định'."
+    },
+    {
+      "severity": "thap",
+      "segment": "s08-dsh-checkpoint",
+      "claim": "và mỗi lần nén tốn thêm một lượt gọi mô hình",
+      "problem": "Hơi tuyệt đối: nếu bước cắt gọn kết quả công cụ đã đủ thì không cần gọi mô hình để tóm tắt; ngược lại các lần thử lại có thể tốn hơn một lượt.",
+      "evidence": "DSH-COMPACTION: packages/compaction/compaction-basic/README.md dòng 12 ('one extra model request'), dòng 98 (pruning makes no model call, can skip summary), dòng 244 (retries can pay more than once)",
+      "fix": "và mỗi lần tóm tắt tốn thêm một lượt gọi mô hình."
+    }
+  ],
+  "notes": "Mọi con số và trích dẫn còn lại đều truy được: 128K/200K/1M, trôi dạt, context anxiety, Sonnet 4.5 và Opus 4.5 (L05 dòng 16-20, 53-58, 136-144; đã mở URL Anthropic harness-design-long-running-apps, ngày 24/3/2026, xác nhận đúng), bốn công cụ bàn giao và ngưỡng 60% (L05 dòng 74-132), dsh bật nén mặc định, pruner và /compact có trong base (packages/bundle/base/cordis.patch.yml dòng 372, 448), nén và thử lại khi tràn, /compact chỉ chạy khi rảnh. Không có phát hiện cao; một mục vừa về mẫu số của 16%."
+}

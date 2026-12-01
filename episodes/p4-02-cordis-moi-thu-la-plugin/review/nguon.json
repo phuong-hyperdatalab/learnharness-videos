@@ -1,0 +1,39 @@
+{
+  "role": "nguon",
+  "source_commits": {"dsh": "841f76d3c51966375ebed9b25512ebce4ac02079"},
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s07-profile-bundle",
+      "claim": "Trên cùng là file patch của chính bạn. Một patch nhắm vào một dòng theo id và thay toàn bộ cấu hình của dòng đó, hoặc chèn dòng mới.",
+      "problem": "Đúng ý nhưng giản lược thứ tự lớp ở HEAD: sau các bundle của profile còn cordis.patch.yml của profile, rồi patch ở Harness home, rồi các overlay --patch. Hình đang vẽ đúng ba lớp nên không sai, chỉ thiếu.",
+      "evidence": "DSH-ARCH docs/architecture.md dòng 25 (dsh@841f76d): 'the profile's ordered bundles, its cordis.patch.yml, the home patch, then --patch overlays'",
+      "fix": "Giữ nguyên, hoặc đổi thành: 'Trên cùng là các file patch của bạn, ở profile, ở thư mục home, hoặc truyền bằng cờ patch.'"
+    },
+    {
+      "severity": "thap",
+      "segment": "s05-effect",
+      "claim": "hoặc rẽ sang thất bại nếu hàm apply ném lỗi.",
+      "problem": "Thiếu một nửa: ở HEAD, FAILED xảy ra khi apply hoặc bước kiểm tra cấu hình (schema) ném lỗi.",
+      "evidence": "DSH-CORDIS-TUT docs/cordis-tutorial/02-lifecycle-and-effects.md dòng 79 ('FAILED — apply or config validation threw'); 05-config.md dòng 68",
+      "fix": "'...hoặc rẽ sang thất bại nếu hàm apply hay bước kiểm tra cấu hình ném lỗi.'"
+    },
+    {
+      "severity": "thap",
+      "segment": "s09-danh-doi",
+      "claim": "Plugin thiếu service sẽ đứng chờ mãi mà không báo lỗi...",
+      "problem": "Ý mới hữu ích ở nguồn bị bỏ sót (không bắt buộc): ngoài PENDING im lặng, một dòng cấu hình gõ sai tên module cũng không làm sập tiến trình mà chỉ báo qua logger, lúc khởi động có thể mất. Cùng nhóm 'im lặng' với chip đánh đổi.",
+      "evidence": "DSH-CORDIS-TUT docs/cordis-tutorial/01-first-plugin.md dòng 91 (trong file gộp; mục 'Try breaking it', câu 'One caveat worth knowing early')",
+      "fix": "Tùy chọn thêm một câu: 'Gõ sai tên plugin trong file cấu hình cũng không báo lỗi to, nên plugin mới thêm mà không chạy thì kiểm tra chính tả trước.'"
+    },
+    {
+      "severity": "thap",
+      "segment": "s04-service-inject",
+      "claim": "Phụ thuộc, chứ không phải vị trí trong file, quyết định ai chạy trước.",
+      "problem": "Ý mới hữu ích ở nguồn bị bỏ sót (không bắt buộc): ví dụ thay service bằng cấu hình mà nguồn đưa ra, gỡ dòng dsh-bash-local và gắn provider shell khác thì mọi plugin inject 'shell' tự khởi động lại với bản mới. Đây là bằng chứng cụ thể cho câu 'phần nào cũng thay được bằng cấu hình' ở s02.",
+      "evidence": "DSH-CORDIS-TUT docs/cordis-tutorial/03-services.md dòng 78 (mục 'Dependencies are tracked after load')",
+      "fix": "Tùy chọn thêm vào cuối s05 hoặc s04: 'Ví dụ, gỡ plugin shell chạy cục bộ, gắn một plugin shell khác, mọi plugin cần shell sẽ tự nạp lại với bản mới.'"
+    }
+  ],
+  "notes": "drift --video P4-02: 0 commit mới từ pin ở mọi nguồn; cache dsh đã fetch 02/12/2026, HEAD = 841f76d (0.2.3-alpha.3), trùng commit kịch bản ghi, ba ref đổi lần cuối 27/11/2026. Đã đối chiếu từng đoạn s02-s10 với architecture.md, cordis-primer.md và 7 chương cordis-tutorial ở HEAD: mọi ý, lệnh 'dsh --profile web --dump-config', tên sự kiện tools/result, chuỗi fiber và ví dụ waterfall đều còn đúng; chỉ có 4 ghi chú mức thấp."
+}

@@ -1,0 +1,6 @@
+{
+  "role": "dsh",
+  "source_commits": {"lhe": "fe2c4eb"},
+  "findings": [],
+  "notes": "không áp dụng: P0-04 chỉ có ref L04 (nguồn lhe), không có ref thuộc dsh, installer, flow hay map. Kịch bản không hướng dẫn cài đặt dsh; chỉ câu kết ở s10 nhắc tên video kế (Cordis, dsh) đúng tiêu đề P4-02 trong plan.json."
+}

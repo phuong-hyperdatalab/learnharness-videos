@@ -1,0 +1,31 @@
+{
+  "role": "su-that",
+  "source_commits": {"dsh": "841f76d3c51966375ebed9b25512ebce4ac02079"},
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s01-hook",
+      "claim": "Với nhiều agent, bạn chỉ có hai lựa chọn: chờ nhà phát triển thêm tùy chọn, hoặc sửa thẳng vào mã lõi. Rồi bản mới ra, phần bạn sửa có thể không còn khớp.",
+      "problem": "Nhận định chung về các agent khác, không ref nào của P4-02 nói vậy. Màn hình có chip 'ví dụ giả định' nhưng lời đọc không nói đây là tình huống minh họa. Không có số liệu hay tên sản phẩm cụ thể nên mức thấp.",
+      "evidence": "DSH-ARCH .cache/sources/dsh/docs/architecture.md dòng 11 chỉ nói về dsh ('There is no privileged core to patch'), không nói gì về các agent khác.",
+      "fix": "Thêm một chữ để rõ là minh họa: 'Thử hình dung: với một agent đóng kín, bạn thường chỉ có hai lựa chọn: ...'"
+    },
+    {
+      "severity": "thap",
+      "segment": "s07-profile-bundle",
+      "claim": "Trên cùng là file patch của chính bạn.",
+      "problem": "Đơn giản hóa thứ tự lớp. Nguồn: bundle của profile, rồi cordis.patch.yml của profile, rồi home patch, rồi các overlay --patch. File patch của profile chưa phải lớp trên cùng; home patch và --patch còn đè lên nó. Hình 'cordis.patch.yml của bạn' ở trên cùng vẫn chấp nhận được nếu lời đọc không khẳng định là lớp cuối.",
+      "evidence": "DSH-ARCH .cache/sources/dsh/docs/architecture.md dòng 17 (profile giữ cordis.patch.yml của người dùng) và dòng 25 ('the profile's ordered bundles, its cordis.patch.yml, the home patch, then --patch overlays').",
+      "fix": "'Phía trên là file patch của chính bạn, và các patch truyền thêm khi chạy lệnh còn có thể đè lên nữa.'"
+    },
+    {
+      "severity": "thap",
+      "segment": "s05-effect",
+      "claim": "hoặc rẽ sang thất bại nếu hàm apply ném lỗi.",
+      "problem": "Thiếu một nửa: FAILED xảy ra khi apply hoặc bước kiểm tra cấu hình ném lỗi. Không sai, chỉ chưa đầy đủ.",
+      "evidence": "DSH-CORDIS-TUT .cache/sources/dsh/docs/cordis-tutorial/02-lifecycle-and-effects.md dòng 79 ('FAILED — apply or config validation threw').",
+      "fix": "'hoặc rẽ sang thất bại nếu hàm apply hay bước kiểm tra cấu hình ném lỗi.'"
+    }
+  ],
+  "notes": "Đã đối chiếu từng ý với dsh@841f76d (HEAD trùng pin). Các ý kỹ thuật đều truy được về nguồn: Cordis được vendor (cordis-primer.md:5), mọi phần là plugin, kể cả model adapter, tool registry, session log, agent loop (architecture.md:9,11), ba dạng plugin (01:55-75), inject/PENDING/đảo thứ tự (03:59,72,76), fiber và thứ tự dọn ngược (02:73-94), năm kiểu dispatch, waterfall/next, ví dụ '** BLOCKED **', agent/pre-step, approval/request (04:84-140), profile/bundle/dsh-base/patch theo id và lệnh dsh --profile web --dump-config (architecture.md:15-37), greet-tool/tool-logger/output (07), luật bắt buộc về next() và không gian tên service (04:138, 03:94). Không có phát hiện mức cao; chỉ còn ba chỗ cần thêm vài chữ cho chính xác."
+}

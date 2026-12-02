@@ -1,0 +1,14 @@
+{
+ "code": "P1-03",
+ "verdict": "pass",
+ "summary": "Vong 1: khong co phat hien cao/vua. 4 ghi chu thap (gop trung): dong Nguon ghi code/feature_list.json, pass-gate-policy.md dung luoc do passes true/false khac loi doc (nen chi ghi index.md); s04 'dung cau lenh curl' co the doi 'cau lenh curl can chay'; s07 co the them 'de script xac minh tu cap nhat'; thuat ngu feature list can thong nhat o P2-01. Khong bat buoc sua.",
+ "reviewed_at": "2026-12-02T10:13:22+00:00",
+ "script_sha256": "3db830fab0316f343f727624d016e2a6b8c9c69601d47cb841c15f2b6a966378",
+ "refs": [
+  "L08"
+ ],
+ "source_commits": {
+  "lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"
+ },
+ "open_findings": 0
+}

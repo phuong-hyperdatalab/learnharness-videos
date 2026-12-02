@@ -1,0 +1,14 @@
+{
+ "code": "P1-04",
+ "verdict": "pass",
+ "summary": "Vong 1: khong co phat hien cao/vua; 6 gop y thap (tuy chon): s06 giu 'gia dinh' do nguon tu mau thuan, giai thich 'vong phan hoi duong'; s02 dong nguon them Lehman; s03 PR co muc tieu; s05/s08 them cau danh doi. Nguon khop HEAD fe2c4eb, 0 drift.",
+ "reviewed_at": "2026-12-02T10:13:09+00:00",
+ "script_sha256": "a283f72ea7e4d2c95a5cf3cd242b3ab776a9589fe4190fd55f4d73a318bb0c91",
+ "refs": [
+  "L12"
+ ],
+ "source_commits": {
+  "lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"
+ },
+ "open_findings": 0
+}

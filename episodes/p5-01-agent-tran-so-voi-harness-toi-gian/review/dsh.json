@@ -1,0 +1,6 @@
+{
+  "role": "dsh",
+  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+  "findings": [],
+  "notes": "không áp dụng: P5-01 chỉ có ref PRJ01 (nguồn lhe), không có ref thuộc dsh, installer, flow hay map. Kịch bản không nhắc lệnh, gói hay khoá cấu hình của DeepSeek Harness; các lệnh xuất hiện (claude, npm start, npm run check/build/dev) là của ví dụ dự án Electron trong khóa học."
+}

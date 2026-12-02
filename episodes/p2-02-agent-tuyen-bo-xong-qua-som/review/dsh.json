@@ -1,0 +1,23 @@
+{
+  "role": "dsh",
+  "source_commits": {"dsh": "841f76d3c51966375ebed9b25512ebce4ac02079"},
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s08-dsh-goal",
+      "claim": "Nhãn hình: \"blocked sau 3 vòng liên tiếp\"",
+      "problem": "Nhãn dễ hiểu thành goal tự chuyển sang blocked sau 3 vòng. Thực tế 3 vòng là ngưỡng tối thiểu: runtime từ chối lệnh blocked trước khi đủ 3 vòng goal liên tiếp, còn việc trở ngại có giống nhau hay không do mô hình tự phán đoán. Lời đọc đã nói đúng (\"chỉ báo bị chặn khi ... ít nhất ba vòng liên tiếp\"), chỉ nhãn hình bị rút gọn quá.",
+      "evidence": "DSH-GOAL: .cache/sources/dsh/packages/goal/tool-goal/README.md dòng 12, 55, 116 (blockedAfterConsecutiveRounds: 3; \"a blocked call is mechanically rejected until the configured number of consecutive rounds has passed\")",
+      "fix": "Đổi nhãn thành \"báo blocked: ít nhất 3 vòng liên tiếp\"."
+    },
+    {
+      "severity": "thap",
+      "segment": "s08-dsh-goal",
+      "claim": "Gõ lệnh gạch chéo goal kèm mục tiêu, phiên giữ mục tiêu đó qua nhiều lượt, và một bộ điều phối tự chạy tiếp từng vòng, mặc định tối đa hai trăm năm mươi sáu vòng.",
+      "problem": "Đúng ở HEAD với bundle mặc định (goal, goal-round-driver, command-goal, tool-goal đều được nạp trong packages/bundle/base/cordis.patch.yml dòng 339-346, 466). Tài liệu nhấn mạnh tự chạy tiếp là gói riêng (goal-round-driver) và sau khi resume/fork phiên thì goal bị tắt chạy tiếp cho tới khi người dùng /goal resume. Không bắt buộc sửa; nếu muốn chính xác hơn có thể thêm một vế ngắn.",
+      "evidence": "DSH-GOAL: packages/goal/README.md dòng 12 (\"automatic continuation must therefore be enabled separately\"); command-goal/README.md dòng 37-40; goal/README.md dòng 12, 46 (defaultMaxGoalRounds 256); goal-round-driver/README.md dòng 53 (hết cap thì ghi blocker round-limit)",
+      "fix": "Tùy chọn: \"... mặc định tối đa hai trăm năm mươi sáu vòng; mở lại phiên thì phải gõ goal resume để nó chạy tiếp.\""
+    }
+  ],
+  "notes": "Nguồn dsh ở HEAD 841f76d trùng pin (drift 0, không có upgrade-guide mới nào chạm tới goal). Mọi lệnh và giá trị trong s08 đều có ở HEAD: /goal <mục tiêu>, /goal pause, /goal resume, bốn pha active/paused/blocked/complete, cap mặc định 256, ngưỡng blocked 3 vòng, \"No independent evaluator\" (goal/README.md dòng 159, goal-round-driver/README.md dòng 125); kịch bản có nhắc dsh là developer preview (README.md dòng 11-13). Chỉ có hai góp ý mức thấp."
+}

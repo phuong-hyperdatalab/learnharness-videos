@@ -1,0 +1,14 @@
+{
+ "code": "P5-01",
+ "verdict": "pass",
+ "summary": "4 vai: 0 cao, 0 vua; 8 thap (s03 'hai nhanh'->'hai thu muc con', s07 giu tieu de tep tien do, s01 hook dai, thuat ngu dinh nghia hoan thanh) de nghi sua tuy chon; ke ban docs/en o HEAD fe2c4eb, docs/vi va README tut sau",
+ "reviewed_at": "2026-12-02T10:12:59+00:00",
+ "script_sha256": "a0b6d07959e3bde34cc2fd498304dd122acf4fa1ff10ad9322c0fc09022417f7",
+ "refs": [
+  "PRJ01"
+ ],
+ "source_commits": {
+  "lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"
+ },
+ "open_findings": 0
+}

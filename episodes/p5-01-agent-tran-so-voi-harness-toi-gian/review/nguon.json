@@ -1,0 +1,14 @@
+{"role": "nguon", "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+ "findings": [
+  {"severity": "thap", "segment": "s07-dinh-nghia-xong",
+   "claim": "và xoá nhật ký phiên trong tệp tiến độ",
+   "problem": "thiếu chi tiết: nguồn dặn xoá nhật ký phiên nhưng giữ tiêu đề của claude-progress.md (song song với việc giữ các trường trong feature list mà kịch bản đã nói)",
+   "evidence": "PRJ01 docs/en/projects/project-01-baseline-vs-minimal-harness/index.md dòng 23 và 68: 'clear the session log in claude-progress.md (keep the title)'",
+   "fix": "và xoá nhật ký phiên trong tệp tiến độ, chỉ giữ lại tiêu đề."},
+  {"severity": "thap", "segment": "s03-repo-mau",
+   "claim": "Thư mục starter là lượt chạy harness yếu ... Trước khi chạy, hãy xoá mã nguồn, file package chấm json, các file cấu hình và thư mục scripts",
+   "problem": "nguồn ở HEAD tự mâu thuẫn nhẹ: projects/project-01/README.md mục How to Use vẫn bảo 'cd starter; npm install' (giữ mã tham chiếu) và với solution thì 'product code should already satisfy the same four features', khác giao thức docs/en (xoá mã starter, hai thư mục tách biệt, đặt lại bằng chứng). docs/vi dòng 19 còn ghi Git 'quản lý branch và so sánh', trái với docs/en dòng 43 'Do not use git branches'. Kịch bản đã chọn đúng bản mới nhất (docs/en, commit 95a50db 2026-08-05), không cần sửa lời; chỉ ghi để trọng tài biết docs/vi và README tụt sau.",
+   "evidence": "projects/project-01/README.md dòng 14-31; docs/vi/projects/project-01-baseline-vs-minimal-harness/index.md dòng 19; docs/en/.../index.md dòng 22, 42-43",
+   "fix": "Giữ nguyên. Nếu muốn, mô tả video có thể ghi giao thức theo bản tiếng Anh của trang dự án."}
+ ],
+ "notes": "drift --video P5-01: 0 commit mới từ pin (pin lhe = HEAD fe2c4eb), không có ref đổi để diff. Đối chiếu từng đoạn với docs/en, docs/vi, README, starter/task-prompt.md, solution/AGENTS.md, CLAUDE.md, init.sh, feature_list.json, claude-progress.md ở HEAD: mọi ý (bốn tính năng, cách ly hai thư mục, xoá mã starter, data đối xứng, định nghĩa xong 5 điều, đặt lại bằng chứng, 5 thước đo, bài nộp, khung thí nghiệm) đều còn đúng; không bỏ sót ý mới quan trọng, chỉ hai ghi chú mức thấp."}

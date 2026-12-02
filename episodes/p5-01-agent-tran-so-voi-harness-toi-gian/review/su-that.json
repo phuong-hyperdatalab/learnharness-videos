@@ -1,0 +1,23 @@
+{
+  "role": "su-that",
+  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s09-dien-giai",
+      "claim": "Đánh đổi là bạn phải bỏ công viết harness trước khi agent gõ dòng code đầu tiên.",
+      "problem": "Nhận xét của kịch bản, không có câu tương ứng ở PRJ01 (docs/en, docs/vi, README đều không nói về chi phí/đánh đổi). Hợp lý và không mâu thuẫn nguồn (docs/en dòng 59-68 mô tả việc chuẩn bị harness trước khi gọi agent), nên chỉ cần đọc như nhận xét, không gán cho trang dự án.",
+      "evidence": "PRJ01: .cache/sources/lhe/docs/en/projects/project-01-baseline-vs-minimal-harness/index.md dòng 59-68, 86-88; projects/project-01/README.md dòng 58-61",
+      "fix": "Giữ nguyên được; nếu muốn chặt hơn: \"Cái giá, theo cách nhìn của mình, là phải bỏ công dựng harness trước khi agent gõ dòng code đầu tiên.\""
+    },
+    {
+      "severity": "thap",
+      "segment": "s03-repo-mau",
+      "claim": "Khóa học có sẵn thư mục dự án một với hai nhánh.",
+      "problem": "Nguồn gọi starter/ và solution/ là hai thư mục (directory), không phải nhánh. Chữ \"nhánh\" dễ bị hiểu là branch Git, đúng thứ s04 dặn không được dùng để tách hai lần chạy (docs/en dòng 43).",
+      "evidence": "PRJ01: .cache/sources/lhe/projects/project-01/README.md dòng 5-10; docs/en/projects/project-01-baseline-vs-minimal-harness/index.md dòng 20-23, 43",
+      "fix": "Khóa học có sẵn thư mục dự án một, chia làm hai thư mục con."
+    }
+  ],
+  "notes": "Đối chiếu từng đoạn s01-s10 với PRJ01 ở HEAD fe2c4eb (docs/vi, docs/en, README, task-prompt, AGENTS.md, CLAUDE.md, init.sh, feature_list.json, claude-progress.md): câu prompt, bốn tính năng, Claude Code hoặc Codex, giao thức hai thư mục/không dùng branch, xoá mã tham chiếu trong starter, ba lệnh của init.sh, năm điều kiện Definition of Done, bốn tính năng đã ghi sẵn pass và cách đặt lại, năm thước đo, ghi chú 1-2 trang, khung thí nghiệm đều khớp nguồn. Kịch bản không nêu con số thời gian/tỷ lệ nào, đúng với ghi chú 'ví dụ, không phải kết quả đo' (docs/en dòng 14, docs/vi dòng 14). Không có phát hiện cao hay vừa; lưu ý docs/vi dòng 19 vẫn ghi Git 'quản lý branch' — mâu thuẫn với docs/en dòng 43, kịch bản đã theo docs/en là đúng."
+}

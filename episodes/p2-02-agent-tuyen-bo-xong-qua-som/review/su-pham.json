@@ -1,0 +1,12 @@
+{"role": "su-pham", "source_commits": {"lhe": "fe2c4eb", "dsh": "841f76d3c5"},
+ "findings": [
+  {"severity": "thap", "segment": "s06-three-layers", "claim": "Lớp ba là cấp hệ thống: test đầu cuối, mô phỏng đúng kịch bản người dùng.",
+   "problem": "Thuật ngữ chưa thống nhất: L09 (docs/vi) và tiêu đề tập P2-03 kế tiếp trong plan.json dùng 'end-to-end'; kịch bản dùng 'test đầu cuối' (s06) và 'luồng đầu cuối' (s10) mà chưa gắn với từ end-to-end lần nào.",
+   "evidence": "lhe docs/vi/lectures/lecture-09-.../index.md mục 'Pass unit test không có nghĩa...' ('chạy end-to-end'); data/plan.json P2-03 'Test end-to-end thay đổi kết quả thế nào'",
+   "fix": "Lớp ba là cấp hệ thống: test end-to-end, tức test đầu cuối, mô phỏng đúng kịch bản người dùng."},
+  {"severity": "thap", "segment": "s02-overconfidence, s05-maker-checker, s06-three-layers", "claim": "Kết các đoạn s02, s05, s06",
+   "problem": "STYLE_GUIDE.md mục 6 yêu cầu kết mỗi phần bằng một câu đánh đổi; s02 (bài học), s05 (số liệu) và s06 (luật lớp) chưa có câu đánh đổi. s05 thực ra đã có đánh đổi ngầm (rẻ và nhanh nhưng hỏng so với đắt và lâu nhưng chạy) nhưng chưa nói ra.",
+   "evidence": "STYLE_GUIDE.md mục 6",
+   "fix": "Thêm cuối s05: 'Đắt hơn hai mươi lần, lâu hơn mười tám lần, nhưng đổi lại thứ chạy được.' Thêm cuối s06: 'Mỗi lớp thêm tốn thời gian chạy, nhưng bắt được loại lỗi lớp trước không thấy.'"}
+ ],
+ "notes": "Thuật ngữ, giọng và nhịp nhất quán với P2-01 (câu kết P2-01 dẫn đúng vào tập này); câu kết s10 dẫn đúng P5-02 (Dự án 2, hai phiên, khớp PRJ02). Không thấy phóng đại vượt nguồn (L09 còn mạnh hơn: 'hầu như luôn'); mở bằng tình huống và 'hãy xem từng bước' đúng STYLE_GUIDE. Chỉ có hai góp ý mức thấp, không chặn."}

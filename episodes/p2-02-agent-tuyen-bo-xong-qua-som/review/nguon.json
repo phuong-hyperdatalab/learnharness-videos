@@ -1,0 +1,31 @@
+{
+  "role": "nguon",
+  "source_commits": {"lhe": "fe2c4eb", "dsh": "841f76d3c5"},
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s08-dsh-goal",
+      "claim": "[hình] Terminal title \"dsh\": `/goal sửa hết các test đang đỏ`, `/goal pause`, `/goal resume`; lời: \"Gõ lệnh gạch chéo goal kèm mục tiêu\"",
+      "problem": "Lệnh /goal ở HEAD là lệnh UI cần command adapter; trong các app phát hành, chỉ Web client có adapter (headless, ACP, JSON-RPC không dùng ctx.commands). Khung terminal tên \"dsh\" dễ khiến người xem tưởng gõ được trong CLI headless. Lời đọc vẫn đúng, chỉ hình gây hiểu lầm nhẹ.",
+      "evidence": "dsh@841f76d packages/goal/command-goal/README.md dòng 12, 28, 64, 130 (\"Web command adapter only in the shipped apps\")",
+      "fix": "Đổi tiêu đề khung thành \"dsh · Web\" hoặc vẽ ô soạn tin của Web client thay cho terminal; lời giữ nguyên."
+    },
+    {
+      "severity": "thap",
+      "segment": "s08-dsh-goal",
+      "claim": "Mô hình được dặn chỉ đánh dấu xong khi mục tiêu thật sự đạt, và chỉ báo bị chặn khi cùng một trở ngại kéo dài ít nhất ba vòng liên tiếp.",
+      "problem": "Đúng với HEAD, nhưng bỏ sắc thái nguồn nhấn mạnh: runtime chỉ đếm đủ 3 vòng, còn việc trở ngại có \"giống nhau\" hay không vẫn do mô hình tự phán; và sau khi resume/fork phiên, goal bị tắt tự chạy cho tới khi người dùng cho chạy tiếp. Ý đầu củng cố đúng thông điệp của video (agent vẫn tự chấm).",
+      "evidence": "dsh@841f76d packages/goal/tool-goal/README.md dòng 55, 116, 149; goal-round-driver/README.md dòng 57; goal/README.md dòng 72",
+      "fix": "Tuỳ chọn, thêm nửa câu: \"...ít nhất ba vòng liên tiếp, nhưng trở ngại có thật sự giống nhau hay không vẫn do chính mô hình phán.\""
+    },
+    {
+      "severity": "thap",
+      "segment": "s05-maker-checker",
+      "claim": "theo Anthropic, khi tự chấm công việc của mình, agent cho điểm quá hào phóng, kể cả khi người ngoài thấy rõ là chưa đạt.",
+      "problem": "Bỏ sót ý nguồn: vấn đề đặc biệt nặng với tác vụ chủ quan (thẩm mỹ thiết kế), và agent đánh giá độc lập được chỉnh để cố tình \"kén chọn\". Không sai, chỉ là ý bổ trợ có thể thêm nếu còn thời lượng.",
+      "evidence": "lhe@fe2c4eb docs/vi/lectures/lecture-09-why-agents-declare-victory-too-early/index.md dòng 62, 66",
+      "fix": "Tuỳ chọn: \"...nhất là với việc chủ quan như thẩm mỹ thiết kế. Cách sửa là tách người làm khỏi một người kiểm được chỉnh để cố tình kén chọn.\""
+    }
+  ],
+  "notes": "drift --video P2-02: 0 commit mới từ pin ở mọi nguồn; L09 (vi và en đồng bộ) ở HEAD fe2c4eb khớp kịch bản, kể cả bản sửa a9342ff (bảng 3 agent: \"gameplay cốt lõi chạy được, vật lý và màn chơi còn vấn đề\"; bỏ câu \"tiết kiệm 5-10 lần\") mà kịch bản đã theo. DSH-GOAL ở 841f76d xác nhận 256 vòng mặc định, ngưỡng 3 vòng liên tiếp, 4 phase, driver có trong bundle base, và \"No independent evaluator\"; chỉ còn 3 phát hiện mức thấp."
+}

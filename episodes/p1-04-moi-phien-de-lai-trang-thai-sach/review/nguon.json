@@ -1,0 +1,31 @@
+{
+  "role": "nguon",
+  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s06-later-never",
+      "claim": "Bài giảng đưa một ví dụ giả định cho dự án mười hai tuần.",
+      "problem": "Không sai. Lưu ý: ở HEAD, mục 'Câu chuyện thật' (vi dòng 165-173, en dòng 165-173) vẫn trình bày cùng số liệu 68%/61%/9 phút như một 'ứng dụng Electron' có nhóm đối chứng/thực nghiệm, trong khi dòng 75 ghi 'dự án 12 tuần giả định' (en: 'hypothetical'). Nguồn tự mâu thuẫn nhẹ; kịch bản đã chọn cách an toàn (nói là giả định). Giữ nguyên, không trình bày như dữ liệu thật.",
+      "evidence": "L12 docs/vi/lectures/lecture-12-why-every-session-must-leave-a-clean-state/index.md dòng 75-85 và 165-171; docs/en/... dòng 75, 169-171 (lhe@fe2c4eb)",
+      "fix": "Không cần sửa."
+    },
+    {
+      "severity": "thap",
+      "segment": "s03-openai-friday",
+      "claim": "Ba, nhận xét nào lặp lại khi review thì biến thành tài liệu, hoặc nâng hẳn thành code kiểm tra.",
+      "problem": "Đúng ý nguồn nhưng hơi hẹp: nguồn gồm cả nhận xét review, PR tái cấu trúc và lỗi người dùng thấy được; mục 2 còn nói task nền cập nhật điểm chất lượng và phần lớn PR auto-merge trong vòng một phút. Bỏ sót không làm sai.",
+      "evidence": "L12 index.md (vi) dòng 21-22",
+      "fix": "Tuỳ chọn: 'Ba, nhận xét review lặp lại hay lỗi người dùng gặp thì biến thành tài liệu, hoặc nâng hẳn thành code kiểm tra.'"
+    },
+    {
+      "severity": "thap",
+      "segment": "s10-do-it-now",
+      "claim": "(bỏ sót) mục 6 'Thông lượng cao thay đổi triết lý merge'",
+      "problem": "Ý ở HEAD mà kịch bản không nhắc: OpenAI với agent mở 3.5 PR/ngày, giảm cổng chặn merge, tiêu chí chi phí sửa bug so với chi phí chờ review. Không thiết yếu cho chủ đề trạng thái sạch; bỏ là hợp lý vì giới hạn 6,5 phút.",
+      "evidence": "L12 index.md (vi) dòng 159-163",
+      "fix": "Không cần sửa; có thể để dành cho tập khác."
+    }
+  ],
+  "notes": "drift --video P1-04: 0 commit mới từ pin (lhe HEAD = pin fe2c4eb, lần đổi L12 gần nhất a9342ff 22/10/2026). Đã đối chiếu từng đoạn s01-s10 với index.md và code/cleanup-loop.md bản vi và en ở HEAD: mọi số liệu (20 tệp, 30 phút, 20% thứ Sáu, năm tháng Codex, 68/61/60+ và 97/95/9, Opus 4.5/4.6, checklist, lệnh idempotent) còn khớp; video kế tiếp P4-03 đúng plan.json. Chỉ có góp ý mức thấp."
+}

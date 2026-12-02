@@ -1,0 +1,9 @@
+{"role": "su-pham", "source_commits": {"lhe": "fe2c4eb"},
+ "findings": [
+  {"severity": "thap", "segment": "s02-not-a-note",
+   "claim": "Nhiều người coi feature list, tức danh sách tính năng, là tờ ghi chú cho khỏi quên.",
+   "problem": "Nhất quán thuật ngữ giữa các tập: P1-02 (đăng trước) dùng 'danh sách tính năng', P1-03 chuyển sang 'feature list' có giải thích một lần (đúng ghi chú kịch bản), nhưng P2-01 (đăng sau) lại quay về 'danh sách tính năng' không nhắc 'feature list'. Không phải lỗi của P1-03; ghi lại để tập sau thống nhất.",
+   "evidence": "episodes/p1-02-khoi-tao-can-mot-pha-rieng/script.md dòng 27; episodes/p2-01-gioi-han-wip/script.md dòng 35; docs/vi L08 index.md dùng 'feature list'",
+   "fix": "Giữ nguyên P1-03. Khi review P2-01 nên dùng 'feature list' cho khớp L08 và P1-03."}
+ ],
+ "notes": "Thuật ngữ khớp bản dịch docs/vi L08 (feature list, pass-state gating, nguồn sự thật duy nhất, áp lực ngược); các khẳng định mạnh ('con đường duy nhất', 'không quay lại', 'không câu lệnh nào né được') đều có trong nguồn (index.md dòng 60, 66-68, 125). Ví dụ 10 tính năng/20 phút/3 phút được nói rõ là minh họa; nhịp câu ngắn, số đọc thành chữ; câu kết dẫn đúng P1-04 'Mỗi phiên phải để lại trạng thái sạch', không mâu thuẫn P1-02/P1-04. Pass."}

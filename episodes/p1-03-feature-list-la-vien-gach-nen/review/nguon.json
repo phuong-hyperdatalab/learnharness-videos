@@ -1,0 +1,14 @@
+{"role": "nguon", "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+ "findings": [
+  {"severity": "thap", "segment": "header (Nguồn)",
+   "claim": "Nguồn: L08 (lhe@fe2c4eb) — docs/vi/lectures/lecture-08-why-feature-lists-are-harness-primitives/index.md và code/feature_list.json, code/pass-gate-policy.md.",
+   "problem": "Ghi chú nguồn trỏ tới code/feature_list.json và code/pass-gate-policy.md, nhưng hai file này ở HEAD dùng lược đồ khác với kịch bản: mục có 'description', 'verification' là danh sách bước tay và cờ 'passes' true/false, không có bốn trạng thái not_started/active/blocked/passing hay trường 'evidence'. Mọi ý trong lời đọc (bộ ba trường, mẫu F03, máy trạng thái) thực ra lấy từ index.md. Không sai lời đọc, nhưng người dựng hình hoặc người xem mở code/ sẽ thấy lệch.",
+   "evidence": "lhe@fe2c4eb docs/vi/lectures/lecture-08-why-feature-lists-are-harness-primitives/code/feature_list.json dòng 1-15; code/pass-gate-policy.md dòng 1-8; so với index.md dòng 36, 59, 83-90",
+   "fix": "Sửa dòng nguồn thành: 'Nguồn: L08 (lhe@fe2c4eb) — docs/vi/lectures/lecture-08-why-feature-lists-are-harness-primitives/index.md (mẫu F03 dòng 83-90, máy trạng thái dòng 43-62)'; bỏ hai file code/ hoặc ghi rõ chúng dùng lược đồ passes true/false đơn giản hơn."},
+  {"severity": "thap", "segment": "s07-granularity",
+   "claim": "ghi luật chơi vào file hướng dẫn cho agent, ví dụ CLAUDE chấm md: mỗi lúc chỉ một tính năng đang làm, xác minh pass mới được đánh dấu passing, và agent không tự sửa trạng thái.",
+   "problem": "Đúng với HEAD nhưng lược mất một nửa ý của dòng luật thứ ba: bài giảng ghi 'Không tự ý sửa trạng thái feature list, script xác minh sẽ tự cập nhật', tức là harness cập nhật thay agent (khớp pass-state gating ở s05). Bản mẫu cũng có dòng chỉ ra vị trí tệp feature list. Không bắt buộc sửa.",
+   "evidence": "lhe@fe2c4eb docs/vi/lectures/lecture-08-why-feature-lists-are-harness-primitives/index.md dòng 99-105",
+   "fix": "…và agent không tự sửa trạng thái, để script xác minh tự cập nhật. (Terminal có thể thêm dòng '- Tệp feature list: /docs/features.md'.)"}
+ ],
+ "notes": "lhe HEAD = pin fe2c4eb (đã đối chiếu git ls-remote ngày 2026-12-02), drift --video P1-03 báo 0 commit mới; L08 đổi lần cuối 03f1abe (21/11, chỉ sửa link Goodreads) trước pin. Mọi ý s01-s10 (bộ ba trường, mẫu F03, 4 trạng thái và pass-state gating một chiều, so sánh ràng buộc CSDL, 4 thành phần, độ hạt, câu chuyện 10 tính năng 20 phút/3 phút, nguồn sự thật duy nhất, áp lực ngược) còn đúng với index.md ở HEAD và khớp bản en; không có ý mới quan trọng bị bỏ sót. Chỉ hai ghi chú mức thấp."}

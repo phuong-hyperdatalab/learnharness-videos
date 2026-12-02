@@ -1,0 +1,14 @@
+{"role": "su-pham", "source_commits": {"lhe": "fe2c4eb"},
+ "findings": [
+  {"severity": "thap", "segment": "s05-why-agents",
+   "claim": "Kanban có định luật Little cho chuyện này.",
+   "problem": "Định luật Little thuộc lý thuyết hàng đợi, Kanban chỉ dùng lại; câu hiện tại dễ khiến người xem hiểu đó là định luật của Kanban. Nguồn viết 'Theo ngôn ngữ Kanban: định luật Little...'.",
+   "evidence": "L07 docs/vi/lectures/lecture-07-why-agents-overreach-and-under-finish/index.md dòng 66",
+   "fix": "Kanban hay dùng định luật Little để nói chuyện này."},
+  {"severity": "thap", "segment": "s08-scope-surface",
+   "claim": "Harness còn theo dõi được tỷ lệ tác vụ đã xác minh trên tác vụ đã mở, và chặn mở việc mới khi tỷ lệ này dưới một.",
+   "problem": "Hình ghi 'VCR' nhưng lời đọc không gọi tên, và 'có thể' bị nói thành khả năng sẵn có; nên nói rõ đây là việc ta cấu hình harness để làm.",
+   "evidence": "L07 index.md mục 3 'Đưa bề mặt phạm vi ra ngoài' (dòng 93 trở đi); code/scope-tracker.ts",
+   "fix": "Harness có thể theo dõi tỷ lệ tác vụ đã xác minh trên tác vụ đã mở, và chặn mở việc mới khi tỷ lệ này còn dưới một."}
+ ],
+ "notes": "Thuật ngữ khớp bản dịch docs/vi (vượt phạm vi, dở dang, giới hạn WIP, bằng chứng hoàn thành, bề mặt phạm vi), số liệu minh họa đều được nói rõ là minh họa, không có từ phóng đại vượt nguồn ('tất yếu' có trong nguồn). Câu kết dẫn đúng P2-02 'Agent tuyên bố xong quá sớm', là tập kế tiếp trong plan.json; chỉ còn hai góp ý mức thấp."}

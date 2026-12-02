@@ -1,0 +1,16 @@
+{
+ "code": "P2-02",
+ "verdict": "pass",
+ "summary": "Vong 1: 0 cao, 0 vua; 11 muc thap (gop trung con 8) chi la chinh xac hoa cau chu, tuy chon: s08 ghi 3 vong va 256 la mac dinh, goal-round-driver la goi rieng, khung terminal nen ghi dsh Web; s01 'nua cu nua moi'; s02 trinh tu mo bai L09; s05/s06 them cau danh doi; s06 gan 'end-to-end'. Drift 0 o lhe fe2c4eb, dsh 841f76d.",
+ "reviewed_at": "2026-12-02T10:14:11+00:00",
+ "script_sha256": "0b9f79d86a593188a69c866eabd3d7d206bc250514b72d0c1845dd210a1275f1",
+ "refs": [
+  "L09",
+  "DSH-GOAL"
+ ],
+ "source_commits": {
+  "dsh": "841f76d3c51966375ebed9b25512ebce4ac02079",
+  "lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"
+ },
+ "open_findings": 0
+}

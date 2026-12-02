@@ -1,0 +1,31 @@
+{
+  "role": "su-that",
+  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s06-later-never",
+      "claim": "Bài giảng đưa một ví dụ giả định cho dự án mười hai tuần. Không dọn, đến tuần mười hai build chỉ pass sáu mươi tám phần trăm, test sáu mươi mốt phần trăm, mở phiên mới mất hơn một giờ. Có dọn đều, các con số là chín mươi bảy, chín mươi lăm, và chín phút.",
+      "problem": "Số liệu khớp nguồn, nhưng nguồn tự mâu thuẫn về tính chất: mục 'Dọn sau nghĩa là không bao giờ dọn' ghi là dự án giả định, còn mục 'Câu chuyện thật' trình bày cùng các con số như một ứng dụng Electron có thật (nhóm đối chứng / thực nghiệm). Kịch bản chọn cách gọi 'giả định' là cách an toàn, chấp nhận được; chỉ lưu ý để không ai đổi thành 'số liệu thực'.",
+      "evidence": "L12 docs/vi/lectures/lecture-12-why-every-session-must-leave-a-clean-state/index.md dòng 75-85 ('Với một dự án 12 tuần giả định') và dòng 165-171 ('Câu chuyện thật', Electron, 68%/61%/hơn 60 phút/103 và 97%/95%/9 phút/11); bản en dòng 75 'hypothetical', dòng 167 'An Electron app'.",
+      "fix": "Giữ nguyên câu hiện tại (gọi là ví dụ giả định). Không cần sửa."
+    },
+    {
+      "severity": "thap",
+      "segment": "s02-entropy",
+      "claim": "Hệ thống thay đổi liên tục sẽ phức tạp dần nếu không ai chủ động quản lý.",
+      "problem": "Đúng nguồn, nhưng bài giảng quy ý này cho định luật tiến hoá phần mềm của Lehman, trong khi dòng nguồn trên hình của cảnh 2 chỉ ghi OpenAI. Không sai nội dung lời đọc, chỉ là dòng nguồn trên hình chưa đủ.",
+      "evidence": "L12 index.md (vi) dòng 14 (Lehman) và dòng 16 (OpenAI, năm tháng thí nghiệm Codex, ví dụ cốc cà phê).",
+      "fix": "Dòng nguồn nhỏ cảnh 2: 'Lehman; OpenAI, Harness engineering (dẫn trong L12)'. Lời đọc giữ nguyên."
+    },
+    {
+      "severity": "thap",
+      "segment": "s03-openai-friday",
+      "claim": "Hai, cho các task nền chạy định kỳ, quét chỗ lệch chuẩn và mở PR tái cấu trúc nhỏ.",
+      "problem": "Nguồn nói PR tái cấu trúc 'có mục tiêu' (targeted), phần lớn review và auto-merge trong vòng một phút; 'nhỏ' là suy diễn hợp lý, không sai. Ghi nhận để chính xác hơn nếu muốn.",
+      "evidence": "L12 index.md (vi) dòng 21.",
+      "fix": "Tuỳ chọn: '...quét chỗ lệch chuẩn và mở PR tái cấu trúc có mục tiêu, phần lớn duyệt được trong một phút.'"
+    }
+  ],
+  "notes": "Đã đối chiếu mọi con số, tên và trích dẫn với L12 ở HEAD (lhe@fe2c4eb, bản vi và en): 20 tệp/30 phút, năm tháng Codex, thứ Sáu khoảng 20%, ba giải pháp OpenAI, năm điều kiện sạch, luồng thoát phiên, số liệu tuần 12, tài liệu chất lượng A/C (test flaky, vi phạm ranh giới), Opus 4.5/4.6 và evaluator, lệnh idempotent, checklist CLAUDE.md, bài tập 5 phiên đều truy được về nguồn. Không có phát hiện cao hay vừa."
+}

@@ -7,20 +7,36 @@
   "findings": [
     {
       "severity": "thap",
-      "segment": "s01-them-agent-la-bat-team",
-      "claim": "Team không sinh thêm agent nào. Nó thêm đúng một thứ: một bảng việc chung, có người nhận và có thứ tự.",
-      "problem": "Ý chính đúng (team dựng trên cây subagent, thêm bảng việc có người nhận và phụ thuộc), nhưng 'đúng một thứ' hơi tuyệt đối: gói team còn thêm chế độ Team lưu theo phiên gốc (team/mode) và một đoạn chính sách team:policy trong system prompt của mọi thành viên.",
-      "evidence": "dsh packages/team/agent-team/README.md dòng 12 (adds a durable shared task board to an existing subagent tree), dòng 28-30 (saved Team mode); packages/team/tool-agent-team/README.md dòng 12, 124-136 (team:policy section)",
-      "fix": "Nó chủ yếu thêm một thứ: một bảng việc chung, có người nhận và có thứ tự (cùng công tắc bật team và một đoạn hướng dẫn cho các thành viên)."
+      "segment": "s05-team-them-mot-bang-viec",
+      "claim": "Bạn bật nó trong menu model và suy luận của phiên gốc, ở dòng Agent teamwork, công tắc Enable agent teamwork.",
+      "problem": "Đúng với giao diện ở HEAD nhưng ref của video (agent-team README) vẫn ghi tên cũ 'Use Agent Teams'; nguồn trong dsh lệch nhau. Kịch bản đã chọn đúng nhãn UI thực tế, chỉ cần biết bằng chứng nằm ngoài ref DSH-TEAM.",
+      "evidence": "dsh packages/client/ui-agent-team/README.md dòng 28 ('select **Agent teamwork** ... then turn on **Enable agent teamwork**'); packages/client/ui-agent-team/src/client/locales.ts dòng 55, 60; ngược lại packages/team/agent-team/README.md dòng 28 ('Select **Use Agent Teams**')",
+      "fix": "Giữ nguyên câu; nếu muốn, thêm vào dòng nguồn của s05 'packages/client/ui-agent-team/README.md'."
     },
     {
       "severity": "thap",
-      "segment": "s10-con-noi-gi-code-chay-sao",
-      "claim": "Agent chính chỉ biết con làm đúng hay sai qua thứ nó đọc được, và thông báo hoàn tất chỉ chứa câu trả lời cuối của con.",
-      "problem": "Gần đúng nhưng chưa trọn: ngoài thông báo hoàn tất, con trong tiến trình còn gửi được tin nhắn cho cha qua send_message; và thông báo bỏ câu trả lời cuối nếu con vừa nhắn cha ngay trước khi xong. Điều nguồn khẳng định là các lời gọi tool nội bộ của con ở lại phiên của con.",
-      "evidence": "dsh packages/subagent/tool-subagent/README.md dòng 62 (notice includes the final answer unless the child sent that Agent a message just before finishing); packages/subagent/subagent-spawn-in-process/README.md dòng 123 (Child-authored messages arrive through send_message. Internal child tool calls remain in the child session)",
-      "fix": "Agent chính chỉ biết con làm đúng hay sai qua thứ nó đọc được: câu trả lời cuối và vài tin nhắn con gửi về, còn mọi bước làm bên trong ở lại phiên của con."
+      "segment": "s04-fork-mang-theo-lich-su",
+      "claim": "Ngoài tiến trình, dsh có backend gọi Codex, Claude Code hay giao thức ACP.",
+      "problem": "Lời đọc bỏ backend thứ tư subagent-dsh-sdk (Harness con qua TypeScript SDK), trong khi hình ở s04 và s09 đã ghi 'DSH SDK'. Không sai, chỉ lệch giữa lời và hình.",
+      "evidence": "dsh packages/subagent/README.md dòng 12, 33; packages/subagent/tool-subagent/README.md dòng 62 ('Codex, Claude Code, ACP, and DSH SDK backends do not accept follow-up messages')",
+      "fix": "Ngoài tiến trình, dsh có backend gọi Codex, Claude Code, giao thức ACP, hoặc một Harness khác qua SDK."
+    },
+    {
+      "severity": "thap",
+      "segment": "s07-bang-so-sanh-tung-dong",
+      "claim": "mỗi kết quả tool bảng việc thêm bản tóm tắt vào ngữ cảnh",
+      "problem": "Nguồn nói kết quả là 'compact task view' / JSON gọn của việc, không phải bản tóm tắt. 'Tóm tắt' dễ hiểu thành nội dung do model tóm lại.",
+      "evidence": "dsh packages/team/agent-team/README.md dòng 182 ('Each task result adds a compact task view'); packages/team/tool-agent-team/README.md dòng 154 ('Tool results add compact JSON')",
+      "fix": "và mỗi kết quả tool bảng việc thêm một bản JSON gọn của việc vào ngữ cảnh."
+    },
+    {
+      "severity": "thap",
+      "segment": "s01-them-agent-la-bat-team",
+      "claim": "Nó thêm đúng một thứ: một bảng việc chung, có người nhận và có thứ tự.",
+      "problem": "Hơi tuyệt đối: ngoài bảng việc, team còn thêm đoạn luật team trong system prompt và chế độ team lưu theo phiên gốc. Ý chính (team không sinh agent, chỉ thêm phối hợp việc) đúng.",
+      "evidence": "dsh packages/team/README.md dòng 12 ('saves each root Session's Team selection and task board'); packages/team/tool-agent-team/README.md dòng 12 ('adds four task schemas and shared-board guidance')",
+      "fix": "Thứ chính nó thêm là một bảng việc chung, có người nhận và có thứ tự, kèm luật dùng bảng đó."
     }
   ],
-  "notes": "Đối chiếu từng câu với README các gói subagent (spawn, fork, tool-subagent) và team (agent-team, tool-agent-team) ở dsh@841f76d, và PRJ04 (lhe docs/vi/projects/project-04-incremental-indexing/index.md dòng 10-20) cho đoạn kết. Mọi tên tool, mã lỗi TEAM_TASK_BLOCKED, mục menu Use Agent Teams, mặc định tắt, nhãn 'started subagent agent-1', ba backend ngoài tiến trình, giới hạn một tiến trình/một checkout/không tự nhả việc đều có nguồn; kịch bản không có con số hay ngày tháng cần kiểm. Chỉ còn hai chỗ diễn đạt hơi tuyệt đối, mức thấp."
+  "notes": "Đã truy lại ở dsh@841f76d: spawn (hội thoại trống, thừa hưởng cwd/provider/model, 'cheapest delegation', 'started subagent <name>' với agent-1: spawn README dòng 12, 54, 123; tool-subagent dòng 60, 62), fork (ảnh chụp một lần, không lượt dở, tool scope mới, không quyền cha: fork README dòng 12, 32, 36), backend ngoài tiến trình phiên mới và một việc (codex dòng 73, claude-code dòng 75, acp dòng 93), team (gốc + hậu duệ, tool subagent/subagent_fork/list_agents/send_message, 4 tool team_task_*, mặc định tắt, TEAM_TASK_BLOCKED, compare-and-set, cảnh báo write scope, một tiến trình, không worktree/khóa/gộp, không tự nhả chủ, cần sessionPersistence: agent-team dòng 12, 28, 38, 63-77, 138, 196-202; tool-agent-team dòng 12, 53, 140, 154). Ý Dự án 4 ở s10 khớp lhe docs/vi/projects/project-04-incremental-indexing/index.md dòng 10-12, 20. Không có phát hiện mức cao hay vừa."
 }

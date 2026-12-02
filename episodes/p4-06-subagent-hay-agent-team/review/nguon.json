@@ -3,37 +3,29 @@
   "source_commits": {"dsh": "841f76d3c51966375ebed9b25512ebce4ac02079"},
   "findings": [
     {
-      "severity": "vua",
-      "segment": "s07-bang-so-sanh-tung-dong",
-      "claim": "Chi phí: spawn rẻ nhất, team cần lưu phiên bền vững, và mỗi kết quả tool bảng việc thêm một bản tóm tắt việc vào ngữ cảnh. (hình: \"chi phí: ... cần lưu phiên bền + bản tóm tắt việc mỗi lần gọi\")",
-      "problem": "Thiếu ý chi phí quan trọng ở HEAD: bật team thì mọi thành viên (lead và mọi hậu duệ) gánh thêm chi phí cố định trên MỖI request: một mục system prompt team:policy và bốn schema tool bảng việc. Chi phí này lớn hơn và đều đặn hơn bản tóm tắt việc theo từng lần gọi, nên dòng chi phí của bảng so sánh đang thiếu vế chính.",
-      "evidence": "dsh@841f76d packages/team/tool-agent-team/README.md dòng 140 (\"The section is a fixed cost on every request of every Team member\"), dòng 152-154 (\"The four schemas are a fixed cost per request\"); packages/team/agent-team/README.md dòng 138 (sessionPersistence), dòng 182 (compact task view).",
-      "fix": "Chi phí: spawn rẻ nhất. Team thì mọi thành viên mang thêm một đoạn luật team và bốn schema tool trong mỗi request, cần lưu phiên bền vững, và mỗi kết quả tool bảng việc còn thêm một bản tóm tắt việc vào ngữ cảnh. (Hình: \"cố định mỗi request: luật team + 4 schema · lưu phiên bền · tóm tắt việc mỗi lần gọi\".)"
-    },
-    {
       "severity": "thap",
-      "segment": "s04-fork-mang-theo-lich-su",
-      "claim": "Cần chạy ngoài tiến trình thì dsh có backend gọi Codex, Claude Code hay giao thức ACP. (hình: \"ngoài tiến trình: Codex · Claude Code · ACP\")",
-      "problem": "Danh sách backend ngoài tiến trình ở HEAD có bốn, không phải ba: thêm subagent-dsh-sdk (một runtime Harness khác qua TypeScript SDK). Không sai, nhưng hình liệt kê như đủ bộ. Cùng áp dụng cho khối tím ở s09.",
-      "evidence": "dsh@841f76d packages/subagent/README.md dòng 12 (\"ACP, Codex, Claude Code, or another Harness runtime\") và bảng gói (subagent-dsh-sdk); packages/subagent/tool-subagent/README.md mục Managed delegation (\"Codex, Claude Code, ACP, and DSH SDK backends do not accept follow-up messages\").",
-      "fix": "Cần chạy ngoài tiến trình thì dsh có backend gọi Codex, Claude Code, giao thức ACP, hoặc một tiến trình dsh khác qua SDK. Hình: \"ngoài tiến trình: Codex · Claude Code · ACP · DSH SDK\"."
-    },
-    {
-      "severity": "thap",
-      "segment": "s10-con-noi-gi-code-chay-sao",
-      "claim": "Agent chính chỉ biết con làm đúng hay sai qua thứ nó đọc được, và thông báo hoàn tất chỉ chứa câu trả lời cuối của con.",
-      "problem": "Ở HEAD, ngoài thông báo hoàn tất, con trong tiến trình (spawn, fork) còn gửi được tin cho cha bằng send_message; và thông báo hoàn tất chỉ kèm câu trả lời cuối nếu con không vừa nhắn cha ngay trước khi xong. Ý chính (cha không thấy các lệnh tool bên trong con) vẫn đúng, nhưng 'chỉ' hơi tuyệt đối.",
-      "evidence": "dsh@841f76d packages/subagent/subagent-spawn-in-process/README.md mục What a delegation does (\"The child can also send messages through send_message\") và Model Experience (\"Internal child tool calls remain in the child session\"); packages/subagent/tool-subagent/README.md mục Managed delegation (\"The notice includes the final answer unless the child sent that Agent a message just before finishing\").",
-      "fix": "Agent chính chỉ biết con làm đúng hay sai qua thứ nó đọc được: câu trả lời cuối trong thông báo hoàn tất, hoặc tin con tự nhắn về. Các lệnh tool con đã chạy thì nằm lại trong phiên của con."
+      "segment": "s05-team-them-mot-bang-viec",
+      "claim": "Bạn bật nó trong menu model và suy luận của phiên gốc, ở dòng Agent teamwork, công tắc Enable agent teamwork.",
+      "problem": "Đúng với giao diện ở HEAD, nhưng chính nguồn tự mâu thuẫn: README gói agent-team, README bundle base và hai upgrade guide vẫn gọi mục này là \"Use Agent Teams\". Kịch bản theo nhãn UI thật (README ui-agent-team và locales.ts), nên giữ nguyên; chỉ lưu ý để người xem đọc docs không bị lẫn.",
+      "evidence": "dsh@841f76d packages/client/ui-agent-team/README.md dòng 28 (\"select **Agent teamwork** ... turn on **Enable agent teamwork**\"); packages/client/ui-agent-team/src/client/locales.ts dòng 55, 60; ngược lại packages/team/agent-team/README.md dòng 28 (\"Select **Use Agent Teams**\"), packages/bundle/base/README.md dòng 54, docs/upgrade-guide/v0.2.1-rc.3/team-mode-menu/guide.md dòng 16.",
+      "fix": "Giữ câu hiện tại. Tùy chọn thêm trên hình s05 một nhãn xám nhỏ: \"docs cũ gọi là Use Agent Teams\"."
     },
     {
       "severity": "thap",
       "segment": "s08-gioi-han-cua-team",
-      "claim": "Bảng việc không giải quyết hết. Mọi thành viên chạy trong một tiến trình và dùng chung một bản checkout...",
-      "problem": "Đúng với nguồn, nhưng dễ khiến người xem hiểu dùng chung checkout là rủi ro riêng của team. Ở HEAD, mục hướng dẫn chung của tool subagent (áp dụng cả spawn và fork, không cần team) cũng cảnh báo Bash, formatter, script ghi đè lẫn nhau và agent gộp việc phải review diff cuối. Ngoài ra HEAD nêu hai giới hạn hữu ích chưa nhắc: mặc định chỉ một cấp ủy quyền (subagent.maxDepth = 1) và tối đa 8 subagent chạy đồng thời.",
-      "evidence": "dsh@841f76d packages/subagent/tool-subagent/README.md mục Tool-guidance section (concurrency limit 8; \"Bash, formatters, code generators, and scripts can overwrite concurrent edits\"; \"The agent integrating the work must review the final diff\") và mục Managed delegation (maxDepth mặc định 1).",
-      "fix": "Thêm một vế ở s08: \"Thật ra spawn và fork cũng chung thư mục làm việc; team chỉ thêm chỗ ghi trước vùng file, chứ không cô lập.\" Tùy chọn: nhắc ở s05 rằng mặc định con không được ủy quyền tiếp (độ sâu 1), muốn cây nhiều tầng phải nâng giới hạn."
+      "claim": "Bảng việc không giải quyết hết. Mọi thành viên chạy trong một tiến trình và dùng chung một bản checkout. Không có worktree riêng, không có khóa file, không có bước gộp.",
+      "problem": "Đúng với nguồn, nhưng dễ hiểu thành rủi ro riêng của team. Hướng dẫn chung của tool subagent (áp dụng cả spawn và fork, không cần team) cũng cảnh báo Bash, formatter, script ghi đè lẫn nhau và agent gộp việc phải review diff cuối. Kịch bản vẫn bỏ sót hai giới hạn ở HEAD: độ sâu ủy quyền mặc định là 1 (con không giao tiếp cho cháu) và tối đa 8 subagent chạy đồng thời. Phát hiện này đã nêu ở lượt trước, kịch bản chưa đổi phần này.",
+      "evidence": "dsh@841f76d packages/subagent/tool-subagent/README.md dòng 64 (maxDepth \"initially 1\"), dòng 177 (\"The concurrency limit of all the subagents is 8\"), dòng 179 (\"Bash, formatters, code generators, and scripts can overwrite concurrent edits ... must review the final diff\"); packages/team/tool-agent-team/README.md dòng 131 (\"share the same working directory ... Write-scope overlap is advisory, not a lock\").",
+      "fix": "Thêm một vế ở s08: \"Thật ra spawn và fork cũng chung thư mục; team chỉ thêm chỗ ghi trước vùng file, không cô lập.\" Tùy chọn ở s05 hoặc s07: \"mặc định con không giao tiếp được nữa, và tối đa tám con chạy cùng lúc\"."
+    },
+    {
+      "severity": "thap",
+      "segment": "s06-luat-nhan-viec",
+      "claim": "Hai việc đang làm trùng vùng file thì chỉ bị cảnh báo.",
+      "problem": "Nguồn rộng hơn một chút: cả việc đang chờ cũng báo cảnh báo khi vùng file trùng với một việc đang làm; việc đã xong hoặc đã xoá thì không. Câu hiện tại không sai, chỉ hẹp.",
+      "evidence": "dsh@841f76d packages/team/agent-team/README.md dòng 77 (\"Pending and in-progress tasks report advisory warnings when their write scopes overlap another in-progress task ... Warnings never block operations\").",
+      "fix": "Việc nào ghi vùng file trùng với một việc đang làm thì chỉ bị cảnh báo, không bị chặn."
     }
   ],
-  "notes": "drift --video P4-06 báo 0 commit mới; pin dsh 841f76d trùng HEAD, không có ref bị đổi. Đã đối chiếu README nhóm subagent và team cùng spawn, fork, tool-subagent, tool-subagent-control, agent-team, tool-agent-team ở HEAD: mọi ý chính (hội thoại trống/ảnh chụp lượt đã xong, trả tên ngay, bốn tool team_task_*, Use Agent Teams mặc định tắt, TEAM_TASK_BLOCKED, so khớp phiên bản, write scope chỉ cảnh báo, không worktree/khóa/gộp, không tự nhả việc, 'plain subagents suffice') đều còn đúng. Chỉ còn thiếu sót: chi phí cố định mỗi request của team (vừa), backend DSH SDK, và vài sắc thái (thấp)."
+  "notes": "drift --video P4-06 báo 0 commit mới; pin dsh 841f76d trùng HEAD, không ref nào đổi nên không có diff. Đã đối chiếu script.md hiện tại với README nhóm subagent, team, spawn, fork, tool-subagent, agent-team, tool-agent-team và ui-agent-team ở HEAD: hai phát hiện lượt trước ở s04 (thêm DSH SDK trên hình) và s10 (tin con chủ động gửi) đã được sửa; mọi ý chính còn đúng, chỉ còn ba sắc thái mức thấp."
 }

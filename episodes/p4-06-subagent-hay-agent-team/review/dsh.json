@@ -1,19 +1,15 @@
-{"role": "dsh", "source_commits": {"dsh": "841f76d3c51966375ebed9b25512ebce4ac02079"},
- "findings": [
-  {"severity": "vua", "segment": "s04-fork-mang-theo-lich-su",
-   "claim": "> ... Dưới cột, nhóm đứt nét xám nhỏ \"ngoài tiến trình: Codex · Claude Code · ACP\" ... / Cần chạy ngoài tiến trình thì dsh có backend gọi Codex, Claude Code hay giao thức ACP.",
-   "problem": "Hình đặt nhóm backend ngoài tiến trình dưới cột fork, dễ hiểu là các con này mang theo lịch sử hội thoại. Ở HEAD, Codex và Claude Code chạy một phiên mới tinh với một nhiệm vụ văn bản tự đứng được (gần spawn hơn fork). s09 lại vẽ đúng nhánh này từ spawn, nên s04 và s09 không khớp nhau. Nguồn còn liệt kê thêm backend DSH SDK, kịch bản bỏ qua (chấp nhận được, nhưng nhãn nên ghi 'ví dụ').",
-   "evidence": "dsh@841f76d packages/subagent/subagent-codex/README.md:12 ('fresh isolated Codex thread for one self-contained text task'); packages/subagent/subagent-claude-code/README.md:12,138 ('fresh, unattended Claude Code session', 'standalone text task as one fresh SDK query'); packages/subagent/README.md:17,38 (ACP, Codex, Claude Code, hoặc runtime Harness khác qua subagent-dsh-sdk); packages/subagent/tool-subagent/README.md:62",
-   "fix": "Dời nhóm 'ngoài tiến trình' ra khỏi cột fork (đặt dưới cả hai cột họ subagent hoặc nối từ cột spawn như s09) và thêm nhãn 'bắt đầu mới tinh'. Lời: 'Cần chạy ngoài tiến trình thì dsh có backend gọi Codex, Claude Code hay giao thức ACP. Con kiểu này bắt đầu mới tinh như spawn, làm đúng một việc rồi trả lời, không nhận tin nhắn tiếp.'"},
-  {"severity": "thap", "segment": "s10-con-noi-gi-code-chay-sao",
-   "claim": "và thông báo hoàn tất chỉ chứa câu trả lời cuối của con.",
-   "problem": "Gần đúng nhưng hơi tuyệt đối: thông báo hoàn tất kèm câu trả lời cuối trừ khi con vừa nhắn cha ngay trước khi xong; con trong tiến trình còn có thể gửi send_message cho cha trong lúc làm. Với Codex/Claude Code, nguồn nói rõ suy luận, lượt tool, stderr và diff không vào phiên cha, ủng hộ ý chính của câu.",
-   "evidence": "dsh@841f76d packages/subagent/tool-subagent/README.md:62; packages/subagent/subagent-spawn-in-process/README.md:51 ('The child can also send messages through send_message'); packages/subagent/subagent-claude-code/README.md:12",
-   "fix": "'...và thông báo hoàn tất thường chỉ mang câu trả lời cuối của con, không kèm log hay các bước con đã chạy.'"},
-  {"severity": "thap", "segment": "s07-bang-so-sanh-tung-dong",
-   "claim": "Chi phí: spawn rẻ nhất, team cần lưu phiên bền vững, và mỗi kết quả tool bảng việc thêm một bản tóm tắt việc vào ngữ cảnh.",
-   "problem": "Đúng nhưng thiếu khoản chi phí cố định lớn hơn của team: mỗi request của mọi thành viên đều mang thêm đoạn system prompt team:policy và bốn schema tool bảng việc.",
-   "evidence": "dsh@841f76d packages/team/tool-agent-team/README.md:451 ('fixed cost on every request of every Team member'), :465 ('The four schemas are a fixed cost per request'); packages/team/agent-team/README.md:232,276",
-   "fix": "'Chi phí: spawn rẻ nhất; team cần lưu phiên bền vững, mỗi request của mọi thành viên mang thêm phần luật team và bốn tool bảng việc, và mỗi kết quả tool thêm một bản tóm tắt việc vào ngữ cảnh.' (ô hình tương ứng: 'phiên bền + luật team & 4 tool mỗi request + tóm tắt việc')."}
- ],
- "notes": "Pin dsh = HEAD 841f76d (drift 0 commit), không có upgrade-guide mới cần đối chiếu. Mọi tên gói, tool (subagent, subagent_fork, list_agents, send_message, team_task_create/list/get/update), mã lỗi TEAM_TASK_BLOCKED, chuỗi 'started subagent agent-1', mục menu 'Use Agent Teams' và mặc định tắt Team mode đều có ở HEAD. Không có cao; một vua về chỗ đặt backend ngoài tiến trình dưới cột fork. Kịch bản không hướng dẫn cài đặt nên không bắt buộc nhắc developer preview."}
+{
+  "role": "dsh",
+  "source_commits": {"dsh": "841f76d3c51966375ebed9b25512ebce4ac02079"},
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s05-team-them-mot-bang-viec",
+      "claim": "Bạn bật nó trong menu model và suy luận của phiên gốc, ở dòng Agent teamwork, công tắc Enable agent teamwork.",
+      "problem": "Đúng với giao diện ở HEAD, nhưng chính README gói team (nguồn DSH-TEAM con agent-team) vẫn ghi tên cũ 'Use Agent Teams'; người xem mở README sẽ thấy tên khác trên màn hình. Mục menu là chi tiết UI của bản developer preview 0.2.3-alpha.3, có thể đổi tiếp.",
+      "evidence": ".cache/sources/dsh/packages/client/ui-agent-team/README.md:28 ('select **Agent teamwork** ... turn on **Enable agent teamwork**'); packages/client/ui-agent-team/src/client/locales.ts:55,60; trái với packages/team/agent-team/README.md:28 và packages/bundle/base/README.md:54 ('Use Agent Teams'); package.json:3 version 0.2.3-alpha.3",
+      "fix": "Giữ câu hiện tại; có thể thêm vào hình s05 nhãn nhỏ 'dsh 0.2.3-alpha.3 (developer preview), tên mục có thể đổi'. Không bắt buộc."
+    }
+  ],
+  "notes": "Pin = HEAD (841f76d), drift 0 commit nên không có upgrade-guide mới cần đọc. Mọi tên tool (subagent, subagent_fork, list_agents, send_message, team_task_create/list/get/update), mã lỗi TEAM_TASK_BLOCKED, chuỗi 'started subagent agent-1', provider spawn/fork, backend Codex/Claude Code/ACP/DSH SDK (một lần, không nhận tin nhắn tiếp), mặc định tắt Team mode, luật bảng việc và giới hạn (một checkout, không worktree/khóa/gộp, write scope chỉ gợi ý, không tự nhả chủ) đều có ở HEAD; kịch bản không hướng dẫn cài đặt nên không bắt buộc nhắc developer preview."
+}

@@ -1,9 +1,14 @@
 {"role": "su-pham", "source_commits": {"dsh": "841f76d3c5"},
  "findings": [
-  {"severity": "thap", "segment": "s07-bang-so-sanh-tung-dong",
-   "claim": "Nhắn thêm việc khi con đang chạy: con trong tiến trình nhận được, backend ngoài tiến trình thì không.",
-   "problem": "Hình ghi dòng 'nhắn thêm việc: được · được · được (ngoài tiến trình: không)' nhưng lời không nêu theo từng cột như các dòng khác; người xem có thể không thấy ba ô đều 'được'. Không sai nguồn, chỉ là nhịp bảng.",
-   "evidence": "packages/subagent/subagent/README.md:266 (External children execute once ... accept no follow-up input)",
-   "fix": "Nhắn thêm việc khi con đang chạy: cả ba cột đều được nếu con chạy trong tiến trình; backend ngoài tiến trình thì không."}
+  {"severity": "thap", "segment": "s10-con-noi-gi-code-chay-sao",
+   "claim": "Chọn nhánh nào thì một điều vẫn không đổi. ... lần sau có log và ràng buộc kiến trúc.",
+   "problem": "Cảnh báo lint (không phải lỗi): đoạn 10 có 95 từ đọc, vượt khung 40–90. Lint ok=true, errors=[].",
+   "evidence": "data/review/P4-06-lint.json, warnings[0]; metrics.words_per_segment[9]=95",
+   "fix": "Rút gọn câu đầu, ví dụ: 'Chọn nhánh nào thì agent chính cũng chỉ thấy câu trả lời cuối và tin con chủ động gửi, không thấy các bước con đã chạy.'"},
+  {"severity": "thap", "segment": "s05-team-them-mot-bang-viec",
+   "claim": "Bạn bật nó trong menu model và suy luận của phiên gốc, ở dòng Agent teamwork, công tắc Enable agent teamwork.",
+   "problem": "Tên mục menu khác cách README gói team gọi ('Use Agent Teams'). Nhãn mới khớp UI web ở HEAD (apps/web/tests/agent-team-panel.e2e.ts dòng 34, 210) nên không sai, nhưng người xem đọc README sẽ gặp tên khác.",
+   "evidence": "dsh@841f76d packages/team/agent-team/README.md:28 ('Select **Use Agent Teams**'); apps/web/tests/agent-team-panel.e2e.ts:34,191,210",
+   "fix": "Giữ nhãn UI, có thể thêm trên hình nhãn phụ nhỏ 'README gọi: Use Agent Teams'; lời đọc không cần đổi."}
  ],
- "notes": "Đúng F9 (câu hỏi chọn, ba cột cùng bố cục, bảng dựng từng dòng, cây quyết định), mở H6 và kết E6 nối đúng P5-04 là tập đăng kế tiếp theo schedule (11/02/2027); khác kiểu kết E1 của P4-05 liền trước. Lint sạch (0 lỗi, 882 từ). Thuật ngữ spawn/fork/team, 'rẻ nhất', 'subagent thường đủ', 'mặc định tắt' khớp README ở HEAD; không phóng đại, không mâu thuẫn P4-05."}
+ "notes": "Đúng F9 (ba cột cùng bố cục spawn/fork/team, bảng dựng từng dòng, cây quyết định), mở H6 (niềm tin 'bật agent team' rồi lật lại), kết E6 nối P5-04 bằng câu hỏi; P5-04 đúng là tập đăng kế tiếp (12/02/2027) sau P4-06 (10/02/2027) theo data/schedule.json. Lint 0 lỗi, 1 cảnh báo độ dài s10 (891 từ, 'đánh đổi' 1 lần); thuật ngữ nhất quán, không phóng đại, không mâu thuẫn P4-05."}

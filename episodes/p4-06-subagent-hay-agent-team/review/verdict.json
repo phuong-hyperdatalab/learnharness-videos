@@ -1,9 +1,9 @@
 {
  "code": "P4-06",
  "verdict": "pass",
- "summary": "Vong 1: 0 cao, 2 vua chap nhan, 6 thap. Vua s07 (thieu chi phi co dinh moi request cua team: luat team + 4 schema) chap nhan: dong chi phi van dung, chi chua du ve; vua s04 (nhom ngoai tien trinh dat duoi cot fork) chap nhan: loi khong noi backend mang lich su, s09 ve dung nhanh tu spawn. Thap (s01 'dung mot thu', s10 'chi chua cau tra loi cuoi' bo qua send_message, s04 thieu DSH SDK, s08 checkout chung ca spawn/fork, s07 nhip dong nhan them viec) de tuy chon.",
- "reviewed_at": "2026-12-02T16:30:02+00:00",
- "script_sha256": "6c221d1cef4f3c1839d22ae6261eff2e5ee51019a422acb0b180695698ea48b3",
+ "summary": "Lượt 2: 0 cao, 0 vừa; mục cao lượt trước (s05 nhãn menu) đã sửa theo UI HEAD 841f76d (Agent teamwork / Enable agent teamwork). Còn 8 mục thấp sau gộp trùng, không bắt buộc: s05 docs cũ gọi 'Use Agent Teams' (4 reviewer cùng nêu, có thể thêm nhãn phụ trên hình); s04 lời đọc thiếu backend DSH SDK; s07 'bản tóm tắt' nên là 'JSON gọn'; s01 'đúng một thứ' hơi tuyệt đối; s06 cảnh báo áp cả việc đang chờ; s08 spawn/fork cũng chung thư mục, có thể nhắc maxDepth 1 và tối đa 8 subagent; s10 95 từ (cảnh báo lint, không phải lỗi). Lint 0 lỗi, drift 0. Chưa đăng YouTube.",
+ "reviewed_at": "2026-12-02T16:46:01+00:00",
+ "script_sha256": "73210eec9a6f9d8f13689336ab2be2aaf68f624868699058528dbeadcd66fe08",
  "refs": [
   "DSH-SUBAGENT",
   "DSH-TEAM"

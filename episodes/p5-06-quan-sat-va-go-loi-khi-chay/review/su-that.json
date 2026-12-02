@@ -3,37 +3,37 @@
   "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
   "findings": [
     {
-      "severity": "vua",
-      "segment": "s08-diem-a-van-lot",
-      "claim": "Nhưng script đo hiệu năng chạy trên tài liệu mẫu và không có bước xoá nào, nên đường đi gây sự cố chưa từng được chạy.",
-      "problem": "Phóng đại so với nguồn: benchmark.sh đúng là không có bước xoá, nhưng feature_list.json có tính năng 'Document Detail with Delete' ở trạng thái pass (nút Delete có hộp xác nhận). Thao tác xoá đã được kiểm; thứ chưa ai kiểm là chuỗi 'xoá rồi hỏi lại' và việc dọn chỉ mục sau khi xoá.",
-      "evidence": "lhe@fe2c4eb projects/project-06/solution/feature_list.json:30-35 (id document-detail, status pass); solution/scripts/benchmark.sh:21-134 (4 task: Import, Indexing, Query, Verify, không có xoá)",
-      "fix": "Nhưng script đo hiệu năng chỉ nhập, đánh chỉ mục, hỏi và kiểm trên tài liệu mẫu. Nút xoá có được đánh dấu pass, nhưng chưa bước nào thử xoá một tài liệu rồi hỏi lại, nên đường đi gây sự cố chưa từng được chạy."
-    },
-    {
       "severity": "thap",
-      "segment": "s03-cau-tra-loi-khong-ten",
-      "claim": "[hình] ô hỏi vàng \"Cuộc họp đã chốt gì?\" và ô trả lời có hai dòng trích dẫn",
-      "problem": "Với mã thật, câu hỏi tiếng Việt này không khớp đoạn nào: qa-service chấm điểm bằng cách tìm từng từ (>2 ký tự) của câu hỏi trong nội dung đoạn tiếng Anh và chỉ giữ đoạn có score > 0, nên sẽ không có trích dẫn nào. Tình huống 'dựng trên mã thật' cần câu hỏi chứa từ khoá tiếng Anh có trong meeting-summary.txt.",
-      "evidence": "lhe@fe2c4eb projects/project-06/solution/src/services/qa-service.ts:83-99 (split, includes, filter score>0, slice(0,2)); solution/data/sample-documents/meeting-summary.txt (tiếng Anh)",
-      "fix": "Đổi ô hỏi thành câu tiếng Anh, ví dụ \"What did the meeting decide?\", kèm phụ đề tiếng Việt nhỏ \"Cuộc họp đã chốt gì?\"."
+      "segment": "s08-diem-a-van-lot",
+      "claim": "Mười lăm trên mười lăm tính năng pass, rubric tự chấm năm trên năm, máy quét báo sạch.",
+      "problem": "Chữ 'tự chấm' là diễn giải của kênh: evaluator-rubric.md ghi người chấm là 'Automated + Manual Review', không nói đây là bản tự đánh giá. Các con số 15/15 và 5.0/5 đều đúng.",
+      "evidence": "lhe@fe2c4eb projects/project-06/solution/evaluator-rubric.md:6 (Evaluator: Automated + Manual Review), :29 (Overall: 5.0 / 5); solution/quality-document.md:58-59,61",
+      "fix": "Mười lăm trên mười lăm tính năng pass, rubric đánh giá năm trên năm, máy quét báo sạch. (Hình: đổi 'rubric tự chấm 5.0/5' thành 'rubric 5.0/5'.)"
     },
     {
       "severity": "thap",
       "segment": "s02-hai-thu-muc-mot-san-pham",
       "claim": "[hình] starter/ có bốn ô trống gạch đỏ \"feature_list.json\", \"session-handoff.md\", \"clean-state-checklist.md\", \"scripts/\"",
-      "problem": "starter có thư mục scripts/ (chứa dev.js); thứ starter thiếu là benchmark.sh và cleanup-scanner.sh. Gạch đỏ cả 'scripts/' là sai chi tiết.",
-      "evidence": "lhe@fe2c4eb projects/project-06/starter/scripts/dev.js (tồn tại); projects/project-06/README.md:9,18,53 ('No benchmark or cleanup scripts')",
+      "problem": "starter có thư mục scripts/ (chứa dev.js); thứ starter thiếu là benchmark.sh và cleanup-scanner.sh. Gạch đỏ cả 'scripts/' sai chi tiết. Lỗi này đã nêu ở lượt review trước, kịch bản chưa sửa.",
+      "evidence": "lhe@fe2c4eb projects/project-06/starter/scripts/dev.js (tồn tại); projects/project-06/README.md:53 ('No benchmark or cleanup scripts'); starter/AGENTS.md:14-17",
       "fix": "Đổi ô thứ tư thành \"benchmark.sh · cleanup-scanner.sh\" thay cho \"scripts/\"."
     },
     {
       "severity": "thap",
+      "segment": "s02-hai-thu-muc-mot-san-pham",
+      "claim": "Thư mục solution có thêm ... cùng hai script đo hiệu năng và quét dữ liệu cũ.",
+      "problem": "Không sai nhưng thiếu: solution/scripts có ba script harness (benchmark.sh, cleanup-scanner.sh, check-architecture.sh) cùng CLAUDE.md và init.sh. 'hai script' có thể bị hiểu là chỉ có hai.",
+      "evidence": "lhe@fe2c4eb projects/project-06/README.md:53; projects/project-06/solution/scripts/ (benchmark.sh, check-architecture.sh, cleanup-scanner.sh, dev.js)",
+      "fix": "... cùng các script đo hiệu năng, quét dữ liệu cũ và kiểm kiến trúc. (Hoặc giữ nguyên: 'trong đó có hai script đo hiệu năng và quét dữ liệu cũ'.)"
+    },
+    {
+      "severity": "thap",
       "segment": "s10-ba-nhanh-khi-bao-dong",
-      "claim": "Ứng dụng chạy mà dữ liệu sai thì đọc log theo mã tài liệu, chạy máy quét, rồi mới sửa.",
-      "problem": "Nhánh ba là tổng hợp của kênh: RELIABILITY.md chỉ nói 'If verify fails: run scripts/cleanup-scanner.sh' và AGENTS.md bảo chạy scanner rồi Reset; thứ tự 'đọc log theo documentId → máy quét' không có nguyên văn trong nguồn. Dòng nguồn trên hình ghi 'README + docs/RELIABILITY.md' dễ khiến người xem hiểu cả ba nhánh đều từ nguồn.",
-      "evidence": "lhe@fe2c4eb projects/project-06/solution/docs/RELIABILITY.md:'Interpreting Results' (If verify fails: run scripts/cleanup-scanner.sh); solution/AGENTS.md:101-104",
-      "fix": "Giữ lời, nhưng đổi dòng nguồn trên hình thành \"README + docs/RELIABILITY.md · nhánh 3 do kênh tổng hợp\"."
+      "claim": "[hình] Dòng nguồn góc dưới trái: \"README + docs/RELIABILITY.md · Dự án 06\" cho cả ba nhánh",
+      "problem": "Nhánh ba (đọc log theo documentId → máy quét → sửa) là tổng hợp của kênh: RELIABILITY.md chỉ nói 'If verify fails: run scripts/cleanup-scanner.sh', AGENTS.md bảo chạy scanner rồi Reset. Dòng nguồn hiện tại khiến người xem hiểu cả ba nhánh đều nguyên văn từ nguồn. Đã nêu ở lượt trước, chưa sửa.",
+      "evidence": "lhe@fe2c4eb projects/project-06/solution/docs/RELIABILITY.md:144; solution/AGENTS.md:98-104; README.md:33-39 (nhánh 1-2)",
+      "fix": "Đổi dòng nguồn trên hình thành \"README + docs/RELIABILITY.md · nhánh 3 do kênh tổng hợp\"."
     }
   ],
-  "notes": "Đã đối chiếu mọi con số và tên ở HEAD fe2c4eb: câu trích README:45-46, logger mặc định DEBUG/LOG_LEVEL, log Document deleted/Citation matched/Answer generated, deleteDocument không đụng index-meta và chunks, top-2 và 'Unknown Document', năm phép kiểm của cleanup-scanner (Check 1 và 5 báo, Check 2 im, tổng ISSUES FOUND (2) khớp), Reset xoá cả thư mục dữ liệu, 15/15 pass, rubric 5.0/5, 'No stale artifacts', ablation ở trang vi, nhánh 1-2 ở README:33-39 đều đúng. Còn một ý phóng đại mức vừa ở s08 (nút xoá đã được đánh dấu pass) và ba lỗi chi tiết hình/nguồn mức thấp."
+  "notes": "Đã đối chiếu ở HEAD fe2c4eb: câu trích README:45-46; logger JSON 5 trường, mặc định DEBUG, đổi bằng LOG_LEVEL; log Document deleted (remainingDocuments), Citation matched (documentId), Answer generated (citationCount); deleteDocument không đụng index-meta.json và chunks/; getAllChunks, top-2, 'Unknown Document'; mô phỏng chunking với câu hỏi 'What was discussed in the meeting?' (benchmark.sh:94) cho đoạn meeting-summary điểm 2 đứng đầu, nên citationCount 2 với một nguồn Unknown Document là khớp; năm phép kiểm của cleanup-scanner (Check 1, 5 báo, Check 2 im, ISSUES FOUND (2)) và ba bước khuyến nghị; Reset rmSync cả thư mục dữ liệu; 15/15 pass, 5.0/5, 'No stale artifacts'; benchmark 4 task không có xoá; feature document-detail chỉ ghi nút Delete + hộp xác nhận; checklist có cleanup-scanner và kết phiên; ablation ở trang vi. Không còn phát hiện cao hay vừa; bốn mục thấp về chi tiết hình và cách gọi tên."
 }

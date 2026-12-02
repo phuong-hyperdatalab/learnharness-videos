@@ -1,19 +1,23 @@
-{"role": "nguon", "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
- "findings": [
-  {"severity": "thap", "segment": "s02-hai-thu-muc-mot-san-pham",
-   "claim": "[Cảnh 2] Trái \"starter/\": một icon_doc \"AGENTS.md\" và bốn ô trống gạch đỏ \"feature_list.json\", \"session-handoff.md\", \"clean-state-checklist.md\", \"scripts/\".",
-   "problem": "Hình chưa khớp HEAD: starter/ có thư mục scripts/ (chứa dev.js), chỉ thiếu benchmark.sh và cleanup-scanner.sh. Starter cũng có quality-document.md ban đầu. Lời đọc vẫn đúng, chỉ ô gạch đỏ \"scripts/\" gây hiểu sai.",
-   "evidence": "lhe@fe2c4eb projects/project-06/starter/scripts/dev.js (ls); projects/project-06/README.md bảng Exact Task Contract: 'Benchmarking | No benchmark or cleanup scripts', 'Quality tracking | Initial quality-document.md only'",
-   "fix": "Đổi ô gạch đỏ \"scripts/\" thành \"benchmark.sh · cleanup-scanner.sh\"."},
-  {"severity": "thap", "segment": "s05-xoa-mot-nua",
-   "claim": "Hàm xoá tài liệu của bản solution gỡ tài liệu khỏi file metadata và ghi rỗng file nội dung.",
-   "problem": "Thiếu một bước: deleteDocument còn gọi persistence.deleteFromDocuments(filename), xoá bản sao gốc trong thư mục documents/. Câu không sai nhưng có thể khiến người xem nghĩ file gốc vẫn còn. Phần quan trọng (không đụng index-meta.json và chunks/) vẫn đúng ở HEAD.",
-   "evidence": "lhe@fe2c4eb projects/project-06/solution/src/services/document-service.ts:114-138 (dòng 122 deleteFromDocuments, 126 writeText rỗng, 130 writeJson metadata); persistence-service.ts:87-93 (unlinkSync file trong documentsDir)",
-   "fix": "Hàm xoá tài liệu của bản solution xoá file gốc, gỡ tài liệu khỏi file metadata và ghi rỗng file nội dung."},
-  {"severity": "thap", "segment": "s09-go-tung-thanh-phan",
-   "claim": "Trang dự án còn gợi ý thí nghiệm ablation: gỡ từng thành phần harness để xem cái nào thật sự quan trọng.",
-   "problem": "Ý chính của trang dự án ở HEAD bị nói lướt: nhiệm vụ capstone là chạy cùng bộ tác vụ với harness yếu (ghi nhận thủ công), rồi harness mạnh (benchmark.sh + cleanup-scanner.sh), dọn dẹp, chạy lại và so điểm trong quality-document.md, sau đó mới ablation. Kịch bản chỉ ngầm nhắc qua s08 (starter quan sát bằng mắt). Không bắt buộc với flow F8, ghi lại để biên tập cân nhắc.",
-   "evidence": "lhe@fe2c4eb docs/vi/projects/project-06-runtime-observability-and-debugging/index.md:12; projects/project-06/README.md mục How to Use và 'Do not expect the starter to contain the benchmark commands...'",
-   "fix": "Có thể thêm một câu ở s09: Trang dự án yêu cầu chạy cùng bộ tác vụ hai lần, harness yếu rồi harness đầy đủ, so điểm trong hồ sơ chất lượng, rồi mới gỡ từng thành phần để xem cái nào thật sự quan trọng."}
- ],
- "notes": "drift --video P5-06: 0 commit mới từ pin ở mọi nguồn; lhe HEAD = pin fe2c4eb, không cần diff. Đã đối chiếu từng ý với HEAD: câu README 'The gap is the operating system around the code', deleteDocument không đụng index-meta/chunks, getAllChunks, slice(0,2), 'Unknown Document', log 'Citation matched'/'Answer generated', LOG_LEVEL mặc định DEBUG, năm phép kiểm và ba bước khuyến nghị của cleanup-scanner.sh, nút Reset xoá cả lịch sử hỏi đáp và phản hồi (App.tsx:58), 15/15 pass (feature_list.json), rubric 5.0/5, benchmark không có bước xoá, cây quyết định từ README/RELIABILITY.md đều còn đúng; chỉ có 3 phát hiện mức thấp."}
+{
+  "role": "nguon",
+  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s02-hai-thu-muc-mot-san-pham",
+      "claim": "[hình] Thư mục starter/ có bốn ô trống gạch đỏ \"feature_list.json\", \"session-handoff.md\", \"clean-state-checklist.md\", \"scripts/\"; lời: \"harness cố ý để yếu, chỉ một file AGENTS cơ bản\"",
+      "problem": "Ở HEAD starter vẫn có thư mục scripts/ (chứa dev.js) và một quality-document.md ban đầu; cái starter thiếu là benchmark.sh, cleanup-scanner.sh, check-architecture.sh (cùng CLAUDE.md, init.sh), không phải cả thư mục scripts/. Ô gạch \"scripts/\" dễ hiểu sai.",
+      "evidence": "PRJ06: .cache/sources/lhe/projects/project-06/starter/ (AGENTS.md, data, package.json, quality-document.md, scripts/dev.js, src); solution/scripts/ có benchmark.sh, check-architecture.sh, cleanup-scanner.sh, dev.js",
+      "fix": "Đổi nhãn ô gạch đỏ thứ tư thành \"benchmark.sh · cleanup-scanner.sh\" (có thể thêm ô \"CLAUDE.md, init.sh\"); lời đọc giữ nguyên hoặc nói \"chỉ một file AGENTS cơ bản và một hồ sơ chất lượng ban đầu\"."
+    },
+    {
+      "severity": "thap",
+      "segment": "s05-xoa-mot-nua",
+      "claim": "Hàm xoá tài liệu của bản solution gỡ tài liệu khỏi file metadata và ghi rỗng file nội dung.",
+      "problem": "Đúng ở HEAD nhưng thiếu một bước: deleteDocument còn gọi persistence.deleteFromDocuments(doc.filename), xoá bản sao file gốc trong documents/. Không làm sai câu chuyện (index-meta.json và chunks/ vẫn không bị đụng), chỉ là hình bốn file chưa đủ.",
+      "evidence": "PRJ06: projects/project-06/solution/src/services/document-service.ts dòng 114-138 (dòng 122 deleteFromDocuments, 124-127 ghi rỗng content, 129-130 ghi lại documents-meta)",
+      "fix": "Tuỳ chọn: thêm vào hình một icon \"documents/<file>\" nhãn xanh lá \"đã xoá\" cạnh documents-meta.json; lời đọc giữ nguyên."
+    }
+  ],
+  "notes": "drift --video P5-06: 0 commit mới từ pin (lhe HEAD = pin fe2c4eb), không có ref đổi cần diff. Đã đối chiếu lại với HEAD cả phần mới sửa: câu hỏi mẫu 'What was discussed in the meeting?' có trong solution/scripts/benchmark.sh dòng 94; feature 'Document Detail with Delete' pass với evidence chỉ nêu nút Delete + hộp xác nhận (feature_list.json dòng 29-36); quality-document 15/15 và 5.0/5 (dòng 58-59); câu trích README dòng 45-46; qa-service (slice 0,2; 'Unknown Document'; log Citation matched/Answer generated citationCount); logger mặc định DEBUG, LOG_LEVEL; cleanup-scanner năm Check, Result ISSUES FOUND, ba bước khuyến nghị; ablation có ở trang dự án vi/en dòng 12. Chỉ còn hai điểm thấp về hình."
+}

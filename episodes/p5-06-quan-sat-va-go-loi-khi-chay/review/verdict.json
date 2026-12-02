@@ -1,9 +1,9 @@
 {
  "code": "P5-06",
  "verdict": "pass",
- "summary": "Vong 1: 0 cao, 1 vua, 6 thap (sau gop trung 5). Chap nhan muc vua s08 (benchmark khong co buoc xoa): cau dung ve duong di xoa-roi-hoi-lai chua tung chay; nut Delete pass trong feature_list chi kiem thao tac xoa, khong kiem don chi muc, nen khong lam sai y chinh. Goi y bien tap (khong bat buoc): s08 them y nut xoa da pass nhung chua thu xoa roi hoi lai; s02 hinh doi o gach do scripts/ thanh benchmark.sh · cleanup-scanner.sh; s03 cau hoi tieng Anh kem phu de; s05 them xoa file goc; s09 chuoi harness yeu/manh truoc ablation va bot tuyet doi cau go may quet; s10 dong nguon ghi nhanh 3 do kenh tong hop.",
- "reviewed_at": "2026-12-02T16:31:38+00:00",
- "script_sha256": "42e2dc7558a8091a61e77748fc9c6bd0b01053ba004ded4a9afc9bef127741d1",
+ "summary": "Không còn phát hiện cao/vừa; 5 mục thấp về chi tiết hình và cách gọi (ô gạch scripts/ ở s02 nên là benchmark.sh·cleanup-scanner.sh, 'hai script', 'rubric tự chấm' s08, dòng nguồn nhánh 3 s10, icon documents/ s05) chấp nhận, nên sửa khi dựng hình; dsh không áp dụng; sư phạm sạch",
+ "reviewed_at": "2026-12-02T16:46:35+00:00",
+ "script_sha256": "7510d738dd7127fc1b315d74963783917a0bed8df349d18fde0f5b5a17935c75",
  "refs": [
   "PRJ06"
  ],

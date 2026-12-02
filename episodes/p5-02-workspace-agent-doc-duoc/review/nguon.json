@@ -1,0 +1,9 @@
+{"role": "nguon", "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+ "findings": [
+  {"severity": "thap", "segment": "s10-lam-ngay",
+   "claim": "tạo file session handoff chấm md ở gốc repo với bốn mục, đã xác minh, đã thay đổi, còn hỏng hoặc chưa kiểm chứng, và bước tiếp theo",
+   "problem": "thiếu so với nguồn HEAD: mẫu bàn giao của khóa học (docs/vi/resources/templates/session-handoff.md) có mục thứ năm 'Lệnh' (khởi động, xác minh, debug tập trung). Trang dự án chỉ liệt kê bốn ý nên s07 vẫn đúng; riêng lời khuyên làm ngay ở s10 bỏ mất mục giúp phiên sau đỡ phải đi tìm lệnh build, đúng loại tìm lại mà s01 nêu.",
+   "evidence": "lhe@fe2c4eb docs/vi/resources/templates/session-handoff.md dòng 'Bước Tốt nhất Tiếp theo' rồi '## Lệnh' (Khởi động / Xác minh / Lệnh debug tập trung); docs/vi/projects/project-02-agent-readable-workspace/index.md dòng 64 chỉ nêu bốn ý",
+   "fix": "Tùy chọn: '...và bước tiếp theo; mẫu của khóa học còn thêm một mục ghi các lệnh khởi động và kiểm tra.' Không bắt buộc."}
+ ],
+ "notes": "drift --video P5-02: 0 commit mới từ pin ở mọi nguồn; lhe HEAD = fe2c4eb trùng commit kịch bản ghi. Đã đối chiếu s01-s10 với docs/vi và docs/en trang PRJ02, projects/project-02/README.md, starter/AGENTS.md, solution/AGENTS.md (năm mục Startup Rules, Docs Hierarchy, cập nhật docs, Definition of Done có evidence, Session Handoff) và mẫu bàn giao: mọi ý còn đúng ở HEAD, không có phần bị xoá hay số liệu đổi. Chỉ một gợi ý mức thấp."}

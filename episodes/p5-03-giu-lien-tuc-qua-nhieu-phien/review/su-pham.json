@@ -1,0 +1,9 @@
+{"role": "su-pham", "source_commits": {"lhe": "fe2c4eb"},
+ "findings": [
+  {"severity": "vua", "segment": "s10-lam-ngay",
+   "claim": "tạo file session handoff chấm md với bốn mục, đã làm, còn lại, vướng mắc và quyết định, file đã sửa",
+   "problem": "Không nhất quán với tập trước: P5-02 (s10-lam-ngay) đã dặn người xem tạo session-handoff.md với bốn mục khác (đã xác minh, đã thay đổi, còn hỏng hoặc chưa kiểm chứng, bước tiếp theo). Hai tập liền nhau đưa hai mẫu bốn mục khác nhau cho cùng một file mà không nói vì sao, người xem dễ bối rối. Mẫu ở P5-03 đúng theo solution/AGENTS.md của project-03 (dòng 86 trở đi), còn bản solution/session-handoff.md thực tế có thêm Blockers và Next Steps.",
+   "evidence": "episodes/p5-02-workspace-agent-doc-duoc/script.md s10-lam-ngay; lhe@fe2c4eb projects/project-03/solution/AGENTS.md:86; projects/project-03/solution/session-handoff.md:5,33,37,44,62,66",
+   "fix": "Nối với tập trước, ví dụ: 'Nếu bạn đã tạo file session handoff từ dự án hai, hãy mở rộng nó theo mẫu của dự án ba: đã làm, còn lại, vướng mắc và quyết định, file đã sửa, và giữ mục bước tiếp theo.' Đồng bộ dòng terminal ở cột hình."}
+ ],
+ "notes": "Thuật ngữ khớp bản docs/vi (bàn giao phiên, nhật ký tiến độ, một tính năng một lần, chạy hai lần không ràng buộc / thực thi nghiêm ngặt); không phóng đại, câu 'nguyên nhân phổ biến nhất' đúng solution/AGENTS.md:26. Mở bằng tình huống giả định + 'hãy xem từng bước', s09 có câu đánh đổi; câu kết dẫn đúng P3-01 (đăng kế tiếp trong plan.json). Chỉ còn một điểm vừa: mẫu bốn mục session-handoff lệch với lời khuyên ở P5-02."}

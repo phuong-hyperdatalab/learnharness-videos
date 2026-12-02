@@ -1,0 +1,23 @@
+{
+  "role": "su-that",
+  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+  "findings": [
+    {
+      "severity": "vua",
+      "segment": "s09-anthropic-daw",
+      "claim": "Báo cáo tháng ba năm hai nghìn không trăm hai mươi sáu của Anthropic dựng một phần mềm làm nhạc DAW chạy trên trình duyệt, với Opus 4.6. [...] Mỗi vòng QA chỉ khoảng ba đến bốn đô, và evaluator bấm thử ứng dụng thật qua Playwright. [...] Nhưng evaluator ban đầu hay thấy lỗi rồi tự cho qua.",
+      "problem": "Gộp hai phiên bản thí nghiệm. Bảng số liệu (Planner 4.7 phút ... tổng $124.70) là bản cập nhật chạy trên Opus 4.6, nhưng L11 ghi rõ mô tả vai (evaluator dùng Playwright MCP, chấm từng sprint) ứng với bản đầu xây cho Opus 4.5; bản cập nhật bỏ cấu trúc sprint. Đặt câu Playwright ngay sau số QA của bản Opus 4.6 khiến người xem hiểu đó là chi tiết của chính lần chạy này, điều L11 không khẳng định. Câu 'evaluator ban đầu hay thấy lỗi rồi tự cho qua' cũng thuộc phần mô tả chung về phiên bản đầu của evaluator, không gắn với bảng 4.6. Mọi con số khác trong đoạn đều khớp nguồn.",
+      "evidence": "L11 docs/vi/lectures/lecture-11-why-observability-belongs-inside-the-harness/index.md dòng 125 (bản đầu Opus 4.5 theo sprint; bản cập nhật Opus 4.6 bỏ sprint; bảng là bản cập nhật), dòng 127-136 (bảng), dòng 138 ('Các mô tả vai dưới đây ứng với bản đầu tiên'), dòng 144 (Playwright MCP), dòng 148 ('Phiên bản đầu có thể phát hiện vấn đề hợp lý, rồi tự thuyết phục mình...'). Bản en cùng commit dòng 125, 138, 144 nói giống hệt.",
+      "fix": "Tách câu Playwright ra khỏi số liệu 4.6, ví dụ: 'Mỗi vòng QA chỉ khoảng ba đến bốn đô. Trong thí nghiệm này, evaluator dùng Playwright để bấm thử ứng dụng thật như người dùng.' (hoặc nói rõ 'ở bản đầu của thí nghiệm'). Câu sau sửa thành: 'Nhưng phiên bản evaluator đầu tiên hay thấy lỗi rồi tự thuyết phục mình cho qua.'"
+    },
+    {
+      "severity": "thap",
+      "segment": "s02-guessing",
+      "claim": "Cả OpenAI lẫn Anthropic đều xem độ tin cậy là bài toán bằng chứng.",
+      "problem": "Truy được về L11 nhưng L11 không dẫn link nguồn cho phần OpenAI ở câu này; lời đọc nói như sự thật độc lập. Hình đã ghi 'dẫn trong L11', chỉ nên giữ cho lời đọc cũng mang tính dẫn lại.",
+      "evidence": "L11 index.md dòng 12 (không kèm link cho OpenAI; link Anthropic duy nhất gần đó ở dòng 24 là bài effective-harnesses, nói về bàn giao phiên).",
+      "fix": "'Theo bài giảng, cả OpenAI lẫn Anthropic đều xem độ tin cậy là bài toán bằng chứng.'"
+    }
+  ],
+  "notes": "Đối chiếu L11 ở lhe@fe2c4eb (trùng commit ghi trong script.md). Tình huống 20 phút, ví dụ dark mode (3-4 vòng ~45 phút, 1 vòng ~15 phút, 2.1:1 so với WCAG AA 4.5:1) đều khớp dòng 8, 30, 32 và đã được nói rõ là minh họa; bảng DAW, Opus 4.6, tháng 3/2026, OpenTelemetry/Jaeger/Zipkin, rubric A-D, sprint contract khớp nguồn. Chỉ còn một chỗ gộp chi tiết bản đầu (Opus 4.5) vào số liệu bản 4.6 ở s09; không có phát hiện cao."
+}

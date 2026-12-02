@@ -1,0 +1,31 @@
+{
+  "role": "nguon",
+  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s10-do-it-now",
+      "claim": "`- Mức 3: end-to-end (khi sửa xuyên component)`",
+      "problem": "Rút gọn mất chữ 'bắt buộc pass': ở HEAD, mức 3 là điều kiện bắt buộc để hoàn thành khi có thay đổi xuyên component, không chỉ là 'chạy khi sửa'. Dòng cuối 'Bỏ mức bắt buộc nào = chưa hoàn thành' vì vậy không áp vào mức 3 trên màn hình.",
+      "evidence": "L10 HEAD: docs/vi/lectures/lecture-10-why-end-to-end-testing-changes-results/index.md dòng 84-91 ('Mức 3: End-to-end test (bắt buộc pass khi có thay đổi xuyên component)')",
+      "fix": "Đổi dòng hình thành `- Mức 3: end-to-end (bắt buộc pass khi sửa xuyên component)`."
+    },
+    {
+      "severity": "thap",
+      "segment": "s05-behavior-change",
+      "claim": "Nó tôn trọng ranh giới kiến trúc hơn.",
+      "problem": "Nguồn đặt điều kiện: chỉ 'trong hệ thống có ràng buộc kiến trúc' thì test toàn quy trình mới ép agent tuân thủ ranh giới. Câu kịch bản nói chung chung; s06 có nói điều kiện tiên quyết nên không sai, chỉ hơi tuyệt đối.",
+      "evidence": "L10 HEAD: index.md dòng 29",
+      "fix": "Ở hệ thống đã có ràng buộc kiến trúc, nó tôn trọng ranh giới hơn."
+    },
+    {
+      "severity": "thap",
+      "segment": "s06-architecture-first",
+      "claim": "Họ chia mỗi domain thành các lớp cố định, phụ thuộc chỉ chảy một chiều, và mọi phụ thuộc khác bị chặn bằng lint tự viết.",
+      "problem": "Bỏ sót ý ở HEAD: mối quan tâm xuyên domain đi vào qua các interface Provider tường minh. Không sai, nhưng 'mọi phụ thuộc khác bị chặn' nghe như không có lối hợp lệ nào giữa các domain.",
+      "evidence": "L10 HEAD: index.md dòng 76",
+      "fix": "Tùy chọn: thêm 'việc xuyên domain phải đi qua interface Provider rõ ràng' trước vế lint."
+    }
+  ],
+  "notes": "drift --video P2-03: 0 commit mới từ pin; kịch bản ghi lhe@fe2c4eb đúng HEAD. Thay đổi gần nhất của L10 (a9342ff, 22/10/2026) bỏ số '2 giây lên 15 giây', kịch bản s09 đã theo câu mới ('chậm hơn nhưng rẻ hơn năm lỗi biên ra bản phát hành'). Năm khiếm khuyết, câu chuyện Electron, kiến trúc phân lớp của OpenAI, lệnh grep, thông báo lỗi ba phần và thăng cấp phản hồi review đều khớp HEAD; chỉ còn ba ý nhỏ mức thấp."
+}

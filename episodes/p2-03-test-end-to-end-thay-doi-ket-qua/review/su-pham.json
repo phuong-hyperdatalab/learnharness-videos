@@ -1,0 +1,19 @@
+{"role": "su-pham", "source_commits": {"lhe": "fe2c4eb"},
+ "findings": [
+  {"severity": "thap", "segment": "s03-five-defects",
+   "claim": "Khi chạy test đầu cuối, tức là đi hết đường từ cú bấm nút tới tệp nằm trên đĩa, lộ ra năm khiếm khuyết.",
+   "problem": "Thuật ngữ: tiêu đề, bảng hình (cột 'end-to-end') và tháp ở s04 dùng 'end-to-end', lời đọc dùng 'test đầu cuối' (nhất quán với P2-02) nhưng chưa lần nào nối hai cách gọi; bản vi của L10 dùng 'test toàn bộ quy trình' / 'end-to-end test'. Người xem có thể không nhận ra nhãn trên hình và lời đọc là cùng một khái niệm.",
+   "evidence": "L10 docs/vi/lectures/lecture-10-why-end-to-end-testing-changes-results/index.md dòng 10, 26, 123; episodes/p2-02-agent-tuyen-bo-xong-qua-som/script.md dùng 'test đầu cuối'",
+   "fix": "Khi chạy test đầu cuối, còn gọi là end-to-end, tức là đi hết đường từ cú bấm nút tới tệp nằm trên đĩa, lộ ra năm khiếm khuyết."},
+  {"severity": "thap", "segment": "s02-three-components",
+   "claim": "Khi viết unit test, mỗi lớp đều giả lập hai lớp còn lại, gọi là mock.",
+   "problem": "Hơi lệch nguồn: bài giảng nói mỗi test mock thứ nó phụ thuộc (thao tác tệp, filesystem, nguồn dữ liệu), không phải đúng 'hai lớp còn lại'.",
+   "evidence": "L10 index.md dòng 14 và 121",
+   "fix": "Khi viết unit test, mỗi lớp giả lập những thứ nó phụ thuộc, như thao tác tệp hay nguồn dữ liệu, gọi là mock."},
+  {"severity": "thap", "segment": "s10-do-it-now",
+   "claim": "> `- Mức 3: end-to-end (khi sửa xuyên component)`",
+   "problem": "Cột hình bỏ chữ 'bắt buộc pass' ở mức 3 trong khi dòng sau nói 'Bỏ mức bắt buộc nào = chưa hoàn thành'; người xem dễ hiểu mức 3 là tùy chọn, khác nguồn.",
+   "evidence": "L10 index.md dòng 87-91",
+   "fix": "`- Mức 3: end-to-end (bắt buộc pass khi sửa xuyên component)`"}
+ ],
+ "notes": "Mạch sư phạm tốt: hook câu chuyện thật, ba lớp, bảng năm lỗi, bậc thang, đổi hành vi, kiến trúc trước, quy tắc chạy được, thông báo ba phần, thăng cấp review, việc làm ngay. Không phóng đại; s08 tham chiếu đúng P2-02 và đi sâu hơn, không mâu thuẫn. Câu kết dẫn đúng P2-04 'Khả năng quan sát phải nằm trong harness' (tập đăng kế tiếp trong plan.json). Chỉ có góp ý mức thấp."}

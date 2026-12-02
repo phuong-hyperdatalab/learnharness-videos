@@ -1,0 +1,39 @@
+{
+  "role": "nguon",
+  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s08-autoresearch",
+      "claim": "Khoảng mười hai thí nghiệm mỗi giờ. Vòng đầu trên nanochat giảm thời gian huấn luyện từ hai phẩy không hai giờ xuống một phẩy tám mươi giờ, khoảng mười phẩy chín phần trăm.",
+      "problem": "Đặt liền hai câu dễ hiểu là kết quả nanochat đến từ chính vòng 12 thí nghiệm/giờ qua đêm. Bản HEAD (sau commit a9342ff sửa số liệu) nói rõ 12/giờ là ước tính của README, còn kết quả nanochat là từ một phiên bản riêng của autoresearch Karpathy chạy tự chủ khoảng hai ngày. Số liệu trong kịch bản đã đúng bản mới (không còn ~700 thí nghiệm, ~20 cải thiện, 11%), chỉ thiếu ngữ cảnh này.",
+      "evidence": "L13 HEAD fe2c4eb, docs/vi/lectures/lecture-13-loop-engineering/index.md dòng 346 và 378; docs/en cùng đường dẫn dòng 346",
+      "fix": "README ước tính khoảng mười hai thí nghiệm mỗi giờ. Còn Karpathy chạy một phiên bản riêng khoảng hai ngày trên nanochat, giảm thời gian huấn luyện từ hai phẩy không hai giờ xuống một phẩy tám mươi giờ, khoảng mười phẩy chín phần trăm."
+    },
+    {
+      "severity": "thap",
+      "segment": "s05-outside-loop",
+      "claim": "Boris Cherny, người phụ trách Claude Code, kể rằng trong hơn ba mươi ngày anh merge hai trăm năm mươi chín PR, mọi dòng do Claude Code viết.",
+      "problem": "Bản HEAD đã viết lại đoạn này: bỏ khung 'ba người cùng một tuần tháng 6/2026', ghi rõ đây là báo cáo cá nhân ngày 27-12-2025 và mọi dòng do 'Claude Code + Opus 4.5' viết. Lời đọc đặt ngay sau mốc 7/6/2026 mà không nêu thời điểm nên dễ hiểu là cùng lúc; thiếu 'Opus 4.5'.",
+      "evidence": "L13 HEAD fe2c4eb, docs/vi/lectures/lecture-13-loop-engineering/index.md dòng 87-101 (tiêu đề mới 'Những Ngày Khác Nhau, Cùng Một Hướng'), dòng 99; git show a9342ff",
+      "fix": "Trước đó, trong báo cáo cá nhân cuối tháng mười hai năm hai nghìn không trăm hai mươi lăm, Boris Cherny, người phụ trách Claude Code, kể rằng trong hơn ba mươi ngày anh merge hai trăm năm mươi chín PR, mọi dòng do Claude Code với Opus bốn phẩy năm viết."
+    },
+    {
+      "severity": "thap",
+      "segment": "s04-goal-vs-loop",
+      "claim": "Đừng nhầm goal với loop. ... Chỉ cần theo dõi mãi thì dùng loop.",
+      "problem": "Ý quan trọng ở nguồn bị bỏ sót: bài giảng phân bốn loại vòng lặp theo cách kích hoạt và dừng (theo lượt, theo mục tiêu, theo thời gian, theo sự kiện như Routines/GitHub webhook), và nói loop engineering là thiết kế hệ thống gồm tất cả các loại, không phải một lệnh. Kịch bản chỉ nói goal và loop nên khối 'kích hoạt' ở s05 thiếu nền. Không bắt buộc, có thể thêm một câu.",
+      "evidence": "L13 HEAD fe2c4eb, docs/vi/lectures/lecture-13-loop-engineering/index.md dòng 51-62 và 83",
+      "fix": "Thêm sau câu chọn goal/loop: Ngoài ra còn vòng lặp kích hoạt bởi sự kiện, như PR mới hay CI đỏ. Loop engineering là thiết kế hệ thống ghép các loại đó lại, không phải một lệnh."
+    },
+    {
+      "severity": "thap",
+      "segment": "s10-do-it-now",
+      "claim": "Ghi chú đầu script: Câu \"hầu hết các đội đang ở giữa cấp 2 và cấp 3\" là nhận định của bài giảng, không có số đo.",
+      "problem": "Ghi chú nói tới câu này nhưng lời đọc không có câu nào về thang trưởng thành 5 cấp (nguồn dòng 446-456). Hoặc bỏ ghi chú, hoặc thêm một câu ngắn về thang (cấp 1 /goal là đường nhanh nhất để thấy lợi ích) vì đây là ý mới đáng giữ ở nguồn.",
+      "evidence": "L13 HEAD fe2c4eb, docs/vi/lectures/lecture-13-loop-engineering/index.md dòng 446-456",
+      "fix": "Thêm vào s10 trước câu dẫn video kế: Bài giảng xếp việc áp dụng thành năm cấp, từ một lệnh goal đến cả hạm đội vòng lặp; cấp một là đường nhanh nhất để thấy lợi ích."
+    }
+  ],
+  "notes": "drift --video P3-01: 0 commit mới từ pin; lhe HEAD = fe2c4eb, trùng commit kịch bản ghi. Kịch bản đã viết theo bản sau đợt sửa số liệu a9342ff (Cherny 27/12/2025, nanochat ~10,9%, bỏ ~700 thí nghiệm/80%/76%/66.000 sao/Stripe 1.300 PR); mọi ý còn đúng với HEAD. Chỉ còn 4 mục thấp về ngữ cảnh và ý bỏ sót, không có mục cao."
+}

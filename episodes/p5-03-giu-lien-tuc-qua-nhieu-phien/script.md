@@ -1,0 +1,48 @@
+# P5-03 · Dự án 3: giữ liên tục qua nhiều phiên
+
+Kịch bản 2 cột: dòng bắt đầu bằng `>` là cột **hình ảnh** (không đọc), phần còn lại là **lời đọc**.
+`python tools/tts.py --script episodes/p5-03-giu-lien-tuc-qua-nhieu-phien/script.md` tạo `audio/<id>.mp3` cho từng đoạn.
+Độ dài mục tiêu khoảng 6,5 phút (khoảng 1.000 từ đọc). Lời và hình tự soạn, diễn đạt lại ý của trang dự án và thư mục projects/project-03, không dịch nguyên văn. Nguồn không đưa số đo kết quả nào, nên lời đọc không nêu tỷ lệ hay thời gian. Tình huống mở đầu là tình huống giả định. Các mốc giờ trong claude-progress.md của bản solution chỉ là nhật ký mẫu, lời đọc không nhắc.
+Bản docs/vi nói "chạy hai lần: lần đầu không ràng buộc, lần hai thực thi nghiêm ngặt"; bản docs/en cùng commit nói so sánh starter với solution, còn README dự án dặn chạy ít nhất hai phiên và dừng giữa chừng một lần. Kịch bản gộp ba ý này ở s04. Thứ tự phụ thuộc tính năng (s06) lấy từ solution/AGENTS.md.
+
+Nguồn: PRJ03 (lhe@fe2c4eb) — docs/vi/projects/project-03-multi-session-continuity/index.md, docs/en/projects/project-03-multi-session-continuity/index.md, projects/project-03/README.md, starter/AGENTS.md, starter/feature_list.json, solution/AGENTS.md, solution/feature_list.json, solution/init.sh, solution/session-handoff.md, solution/claude-progress.md, solution/clean-state-checklist.md.
+
+## s01-hook
+> [Manim · Cảnh 1] Terminal title "phiên 1": `$ claude "Làm tiếp phần indexing"`, dòng xám `# ... hết ngữ cảnh, phiên dừng`. Terminal thứ hai title "phiên 2": `$ claude "Làm tiếp đi"`. Bên phải `icon_agent` cyan chạm cùng lúc ba khối đỏ tint "chunking (làm lại)", "status bar", "Q&A". Dưới cùng thẻ vàng `"status": "pass"` cạnh ô `"evidence": ""` gạch đỏ. Dòng nguồn nhỏ: "tình huống giả định".
+Bạn giao cho agent phần indexing của một ứng dụng hỏi đáp tài liệu. Làm được nửa chừng thì phiên dừng vì hết ngữ cảnh. Bạn mở phiên mới và gõ: làm tiếp đi. Agent không biết phiên trước đã làm tới đâu. Nó viết lại phần chia đoạn, sửa luôn thanh trạng thái và phần hỏi đáp trong cùng một lượt, rồi đánh dấu tất cả là xong mà không có bằng chứng nào. Dự án thực hành thứ ba xử lý đúng chỗ đứt gãy này. Hãy xem từng bước.
+
+## s02-de-bai
+> [Manim · Cảnh 2] Header phần: "Đề bài". Khung ứng dụng (xanh dương) "kho tri thức từ Dự án 2". Bốn chip hiện lần lượt: 1 "Chia đoạn (~500 ký tự)", 2 "Trích metadata", 3 "Trạng thái indexing", 4 "Hỏi đáp có trích dẫn". Dưới cùng khối tím tint "Cơ chế harness: nhật ký tiến độ + bàn giao phiên + một tính năng một lần".
+Sản phẩm nối tiếp ứng dụng kho tri thức chạy bằng Electron của dự án hai. Lần này có bốn tính năng mới. Một, chia tài liệu thành các đoạn khoảng năm trăm ký tự, cắt theo ranh giới đoạn văn. Hai, trích metadata như số từ, số dòng, số đoạn. Ba, thanh trạng thái hiển thị tiến độ đánh chỉ mục. Bốn, hỏi đáp có trích dẫn, mỗi câu trả lời chỉ ra đoạn tài liệu làm căn cứ. Nhưng trọng tâm không phải sản phẩm. Cơ chế harness cần luyện là nhật ký tiến độ, bàn giao giữa các phiên, và làm từng tính năng một.
+
+## s03-repo-mau
+> [Manim · Cảnh 3] Nhóm viền đứt nét "projects/project-03". Cột trái "starter/" (đỏ tint): `icon_doc` "AGENTS.md", "feature_list.json" (vàng) với chip "7 pass" xanh lá và "4 not-started" xám; bốn ô trống gạch chéo "init.sh", "session-handoff.md", "claude-progress.md", "clean-state-checklist.md". Cột phải "solution/" (tím tint): bốn `icon_doc` đó hiện đủ, chip "11 pass".
+Khóa học có sẵn thư mục dự án ba với hai phần. Thư mục starter là code của dự án hai, kèm một feature list ban đầu: bảy tính năng cũ đã pass, bốn tính năng mới chưa bắt đầu. Cái starter thiếu là bộ file để làm lại sau khi khởi động lại phiên. Thư mục solution có đủ bộ đó: script init chấm sh, file bàn giao session handoff, nhật ký claude progress, và một checklist trạng thái sạch. Ở đó cả mười một tính năng đều đã pass kèm bằng chứng.
+
+## s04-cach-chay
+> [Manim · Cảnh 4] Dòng thời gian ngang: khối cyan "phiên 1" → vạch đỏ "dừng giữa chừng" → khối cyan "phiên 2" đọc ngược mũi tên nét đứt về `icon_doc` "trạng thái trong repo". Bên dưới hai khối: "Lần 1: không ràng buộc" (đỏ tint), "Lần 2: thực thi nghiêm ngặt" (tím tint). Hai câu hỏi hiện bên phải: "trôi giữa các tính năng?", "mất trạng thái sau restart?".
+Cách chạy như sau. Bạn cho agent làm qua ít nhất hai phiên, và cố ý dừng một lần khi tác vụ đang dở. Phiên sau phải tiếp tục chỉ từ những gì nằm trong repo. Làm hai lần: lần đầu không có ràng buộc, lần hai thực thi nghiêm ngặt các luật trong harness. Rồi đối chiếu với bản solution. Có hai câu hỏi cần quan sát. Agent có trôi sang nhiều tính năng cùng lúc không? Và sau khi khởi động lại, nó có mất trạng thái không?
+
+## s05-mot-tinh-nang
+> [Manim · Cảnh 5] Header phần: "Một tính năng một lần". Sáu chip đánh số nối nhau thành vòng (`icon_loop`): 1 "chọn 1 not-started", 2 "chỉ sửa phạm vi đó", 3 "npm run check + thử", 4 "pass + evidence" (vàng), 5 "commit kèm ID", 6 "tính năng kế". Chip 2 viền cyan; nhánh đỏ có dấu X: "sửa code ngoài phạm vi".
+Trái tim của dự án là luật một tính năng một lần, ghi trong file AGENTS chấm md của bản solution. Quy trình có sáu bước. Chọn đúng một tính năng còn ở trạng thái chưa bắt đầu. Chỉ làm tính năng đó, không đụng code không liên quan. Kiểm chứng bằng lệnh npm run check và thử hành vi thật. Cập nhật feature list thành pass, kèm bằng chứng. Commit với thông điệp nhắc mã tính năng. Chỉ sau đó mới sang tính năng kế. Bản solution ghi thẳng: làm nhiều tính năng trong một lượt, hay sửa file ngoài phạm vi, là nguyên nhân phổ biến nhất gây lỗi và hồi quy trong dự án này.
+
+## s06-thu-tu
+> [Manim · Cảnh 6] Đồ thị bốn khối tint nối mũi tên trắng: "metadata-extraction" → "document-chunking" → "indexing-status-ui"; nhánh từ "document-chunking" xuống "grounded-qa". Nhãn nhỏ trên từng mũi tên: "chunk cần metadata", "status theo dõi chunk", "Q&A cần chunk đã index". Hai khối cuối viền cyan, nhãn "thứ tự nào cũng được".
+Làm từng cái một thì làm cái nào trước? File AGENTS của solution vẽ sẵn thứ tự phụ thuộc. Trích metadata phải xong trước chia đoạn, vì mỗi đoạn cần metadata. Chia đoạn phải xong trước thanh trạng thái, vì thanh trạng thái đếm các đoạn. Chia đoạn cũng phải xong trước hỏi đáp, vì hỏi đáp cần các đoạn đã được đánh chỉ mục. Sau đó, thanh trạng thái và hỏi đáp làm theo thứ tự nào cũng được. Ghi thứ tự này vào repo giúp phiên mới không phải đoán, và không bắt đầu từ chỗ còn thiếu nền.
+
+## s07-ban-giao
+> [Manim · Cảnh 7] Header phần: "Bàn giao giữa các phiên". `icon_doc` vàng lớn "session-handoff.md" với bốn dòng hiện lần lượt: "đã làm gì", "còn lại gì", "vướng mắc và quyết định", "file đã sửa". Bên phải `icon_doc` vàng "claude-progress.md" với ba dòng cho mỗi tính năng: "thay đổi gì", "kiểm chứng ra sao", "đã cập nhật feature list". Dưới cùng terminal title "init.sh": `$ npm install`, `$ npm run check`, `$ npm run build`.
+Phần liên tục nằm ở hai file. File session handoff là thư bàn giao. Khi bắt đầu, agent đọc nó để biết phiên trước để lại gì. Khi kết thúc, agent cập nhật bốn mục: đã làm được gì, còn lại gì, vướng mắc hay quyết định nào đã chốt, và những file đã sửa. File claude progress là nhật ký chi tiết hơn: với mỗi tính năng, đã thay đổi gì, kiểm chứng ra sao, và đã cập nhật feature list. Còn script init chấm sh chạy khi clone hoặc khi làm tiếp: cài dependency, kiểm tra kiểu, rồi build.
+
+## s08-bang-chung
+> [Manim · Cảnh 8] Hai thẻ feature cạnh nhau. Trái "window-launch": `"evidence": "Carried over from P2 -- verified working"`. Phải "grounded-qa" (xanh lá): `"evidence": "QaService.ask() ... top 2 ... citations"`. Bên dưới `icon_doc` "clean-state-checklist.md" với năm nhóm chip: "Build", "Tính năng", "Kiểm soát phạm vi" (cyan), "Chất lượng code", "Tài liệu".
+Bằng chứng trông thế nào? Trong feature list của solution, mỗi tính năng mới có một câu mô tả cụ thể đã làm gì. Ví dụ hỏi đáp có trích dẫn ghi rõ: lấy các đoạn qua dịch vụ đánh chỉ mục, chấm điểm theo từ khóa trùng, trả về hai đoạn đứng đầu làm trích dẫn. Trước khi tuyên bố cả dự án hoàn thành, agent còn phải đi hết checklist trạng thái sạch, gồm năm nhóm: build, tính năng, kiểm soát phạm vi, chất lượng code, và tài liệu. Nhóm kiểm soát phạm vi đòi không còn tính năng nào ở trạng thái thất bại hay chưa bắt đầu, và mỗi tính năng đều có bằng chứng.
+
+## s09-thieu-file
+> [Manim · Cảnh 9] `icon_agent` cyan đứng trước ô trống gạch đỏ "session-handoff.md". Bốn mũi tên cyan từ agent tới bốn `icon_doc`: "feature_list.json" (vàng), "docs/ARCHITECTURE.md", "docs/PRODUCT.md", "git diff". Nhãn cam: "dựng lại trạng thái". Cuối cảnh cán cân: trái "công ghi chép mỗi phiên", phải "phiên sau không phải đoán".
+Còn khi chưa có thư bàn giao thì sao? File AGENTS của starter đã tính tới trường hợp đó. Nếu thiếu file session handoff, agent phải tự dựng lại trạng thái từ feature list, hai tài liệu kiến trúc và sản phẩm, cùng git diff hiện tại. Làm được, nhưng chậm và dễ sót. Đó chính là khoảng cách bạn đo được giữa hai lần chạy. Đánh đổi ở đây rất rõ: mỗi phiên tốn thêm công ghi chép và kiểm chứng, đổi lại phiên sau bắt tay vào việc mà không phải đoán.
+
+## s10-lam-ngay
+> [Manim · Cảnh 10] Terminal title "repo của bạn": `$ cat session-handoff.md`, `## Đã làm`, `## Còn lại`, `## Vướng mắc và quyết định`, `## File đã sửa`. Bên cạnh `icon_doc` "AGENTS.md" với dòng cyan "đầu phiên: đọc · cuối phiên: cập nhật". Cuối cảnh thẻ video kế: "Loop engineering: vòng lặp maker và checker".
+Việc bạn làm được ngay trong repo của mình: tạo file session handoff chấm md với bốn mục, đã làm, còn lại, vướng mắc và quyết định, file đã sửa. Rồi thêm vào AGENTS chấm md hai câu: đầu phiên đọc file này, cuối phiên cập nhật nó. Lần tới phiên bị ngắt giữa chừng, hãy xem agent mới nhặt việc lên nhanh đến đâu. Video tiếp theo mở sang phần ba: loop engineering, vòng lặp maker và checker.

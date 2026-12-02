@@ -1,0 +1,14 @@
+{
+ "code": "P5-02",
+ "verdict": "pass",
+ "summary": "Vong 1 pass: 0 cao, 0 vua; 7 ghi chu thap tuy chon (mau ban giao co them muc Lenh o s07/s10, 'dai hon o nam cho' s06, 'mong'->'toi gian' s05, 'co the doc' s04, hinh s10 them dong cap nhat handoff, cau danh doi cuoi s07)",
+ "reviewed_at": "2026-12-02T10:19:18+00:00",
+ "script_sha256": "0539b04ff9db4bed2c4a873ab35115ee9bb64ad0e0de5e5f53e76240fc0344e5",
+ "refs": [
+  "PRJ02"
+ ],
+ "source_commits": {
+  "lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"
+ },
+ "open_findings": 0
+}

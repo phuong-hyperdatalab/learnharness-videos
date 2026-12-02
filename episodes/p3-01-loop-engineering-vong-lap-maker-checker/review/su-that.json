@@ -1,0 +1,23 @@
+{
+  "role": "su-that",
+  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s08-autoresearch",
+      "claim": "Vòng đầu trên nanochat giảm thời gian huấn luyện từ hai phẩy không hai giờ xuống một phẩy tám mươi giờ, khoảng mười phẩy chín phần trăm.",
+      "problem": "Số liệu đúng (2,02 → 1,80 giờ, 8×H100, ~10,9%; tự tính (2,02−1,80)/2,02 = 10,89%). Nhưng câu đặt ngay sau mô tả vòng 5 phút dễ khiến người nghe hiểu kết quả đến từ đúng repo autoresearch công khai; nguồn nói Karpathy chạy một phiên bản riêng của autoresearch khoảng hai ngày cho vòng nanochat này.",
+      "evidence": "L13 docs/vi/lectures/lecture-13-loop-engineering/index.md dòng 346 (phiên bản riêng, khoảng hai ngày) và dòng 378 (2,02 → 1,80 giờ, ~10,9%); bản en cùng dòng 346, 378",
+      "fix": "Karpathy chạy một phiên bản riêng của vòng lặp này khoảng hai ngày trên nanochat: thời gian huấn luyện giảm từ hai phẩy không hai giờ xuống một phẩy tám mươi giờ, khoảng mười phẩy chín phần trăm."
+    },
+    {
+      "severity": "thap",
+      "segment": "s05-outside-loop",
+      "claim": "Boris Cherny, người phụ trách Claude Code, kể rằng trong hơn ba mươi ngày anh merge hai trăm năm mươi chín PR, mọi dòng do Claude Code viết.",
+      "problem": "Đúng ý nguồn, nhưng nguồn ghi mọi dòng do 'Claude Code + Opus 4.5' viết, và bản gốc tiếng Anh là 'over 30 days' (trong khoảng 30 ngày), bản vi dịch thành 'hơn 30 ngày'. Không sai, chỉ nên khớp sát hơn.",
+      "evidence": "L13 docs/vi/.../index.md dòng 99 và 270; docs/en/.../index.md dòng 99 ('over 30 days he landed 259 PRs ... Claude Code + Opus 4.5'), báo cáo ngày 27/12/2025",
+      "fix": "Boris Cherny, người phụ trách Claude Code, kể rằng trong ba mươi ngày anh merge hai trăm năm mươi chín PR, mọi dòng do Claude Code chạy Opus 4.5 viết."
+    }
+  ],
+  "notes": "Đã đối chiếu mọi con số, ngày tháng, tên người và lệnh trong lời đọc và cột hình với L13 ở HEAD fe2c4eb (bản vi và en): /goal đầu 2026 (dòng 18, 49, 58: Codex cần bật thủ công), /loop 15m và /loop 10m (dòng 77, 198), Osmani 7/6/2026 Google Chrome (dòng 95), sáu nguyên thủy (dòng 150-245), ba cách tách maker/checker (dòng 284-288), autoresearch 03/2026, ~630 dòng, 5 phút, ~12 thí nghiệm/giờ (dòng 296, 305, 346), 2,02 → 1,80 giờ ~10,9% (dòng 378), bốn chi phí thầm lặng (dòng 392-406), 'ít nhất hai lần một tuần' (dòng 414). Không có phát hiện cao hay vừa; hai phát hiện thấp chỉ là làm câu sát nguồn hơn."
+}

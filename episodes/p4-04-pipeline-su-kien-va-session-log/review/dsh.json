@@ -1,0 +1,39 @@
+{
+  "role": "dsh",
+  "source_commits": {"dsh": "841f76d3c51966375ebed9b25512ebce4ac02079"},
+  "findings": [
+    {
+      "severity": "vua",
+      "segment": "s06-pipeline-tool",
+      "claim": "Cuối cùng chỉ một kết quả được ghi vào log, và đó là thứ duy nhất mô hình thấy.",
+      "problem": "Phóng đại. tool/result là outcome duy nhất mô hình thấy CỦA LỜI GỌI ĐÓ, nhưng phần 'thêm ngữ cảnh' của tools/post-execute (additionalContexts) được chèn thành user/message riêng sau các tool/result của lô, nên mô hình còn thấy thêm thứ khác. Câu hiện tại lại mâu thuẫn với chính câu trước ('waterfall hậu kỳ có thể ... thêm ngữ cảnh').",
+      "evidence": "dsh@841f76d docs/tool-execution-pipeline.md:26 ('Active-batch additionalContexts FIFO / injected user/message after recorded tool results'), :27 ('tool/result ... single model-facing outcome'), :61",
+      "fix": "Cuối cùng chỉ một kết quả của lời gọi đó được ghi vào log, và mô hình chỉ thấy kết quả này. Phần ngữ cảnh thêm vào được ghi thành tin nhắn riêng, ngay sau các kết quả tool."
+    },
+    {
+      "severity": "thap",
+      "segment": "s06-pipeline-tool",
+      "claim": "Sau đó là ba waterfall nối nhau. ... Tiếp theo là các guard, rồi waterfall bọc quanh lần chạy",
+      "problem": "'ba waterfall nối nhau' không khớp: giữa tools/pre-execute và tools/execute còn có các guard (không phải waterfall); câu sau tự nói điều này nên câu đầu gây hiểu nhầm.",
+      "evidence": "dsh@841f76d docs/tool-execution-pipeline.md:6 ('The tools/pre-execute waterfall runs first, monotonic guards run next, and the tools/execute and tools/post-execute waterfalls follow')",
+      "fix": "Sau đó lời gọi đi qua ba waterfall, xen giữa là một lớp guard."
+    },
+    {
+      "severity": "thap",
+      "segment": "s05-waterfall",
+      "claim": "Bảng sinh tự động, ở commit tôi đọc có 112 sự kiện.",
+      "problem": "Số 112 đúng nhưng chỉ đếm bảng sự kiện harness đã khai báo; file còn bảng thứ hai gồm 18 chuỗi sự kiện chưa khai báo/ngoài harness (tổng 130 dòng). Nên nói rõ để người xem tự đếm không ra số khác.",
+      "evidence": "dsh@841f76d docs/event-producer-consumer.md:10-125 (112 dòng sự kiện giữa BEGIN/END GENERATED events), :127-150 (bảng undeclared, 18 dòng)",
+      "fix": "Bảng sinh tự động, ở commit tôi đọc có 112 sự kiện được khai báo. (Chip hình: \"112 sự kiện khai báo · đếm tại dsh@841f76d\".)"
+    },
+    {
+      "severity": "thap",
+      "segment": "s08-mot-log-nhieu-cong-dung",
+      "claim": "Khi nâng định dạng, dsh ghi một file mới bên cạnh và không bao giờ đổi tên hay xóa file cũ.",
+      "problem": "Đúng ý chính nhưng thiếu điều kiện: chỉ khi mở phiên để ghi (write open) mới xuất bản file thế hệ mới; mở để đọc thì migrate trong bộ nhớ, không ghi file. Đây là hành vi của bộ lưu JSONL mặc định (session-persistence-jsonl trong dsh-base), backend khác có thể khác.",
+      "evidence": "dsh@841f76d docs/architecture.md:134 ('A read open uses that in-memory result without publishing a successor; a write open first encodes, verifies, and exclusively publishes the final version-named successor beside the unchanged source'); packages/bundle/base/cordis.patch.yml:142-143",
+      "fix": "Khi phiên cũ được mở để ghi tiếp, bộ lưu JSONL mặc định ghi một file định dạng mới bên cạnh, và không bao giờ đổi tên hay xóa file cũ."
+    }
+  ],
+  "notes": "HEAD của dsh trùng commit pin 841f76d nên không có thay đổi phá vỡ trong docs/upgrade-guide cần đối chiếu. Mọi tên sự kiện, gói và API nhắc trong kịch bản (turn/start, step/start, system/message, user/message, request/header, assistant/message, assistant/attempt, tool/call, tool/result, agent/pre-step, agent/turn-stopping, tools/pre-execute|execute|post-execute, agent/assistant-stream, deriveMessages(), agent.inject(), dsh-compaction-basic, session.jsonl, session.v1.jsonl) đều tồn tại ở HEAD; kịch bản không hướng dẫn cài đặt và đã nhắc developer preview ở s05. Chỉ có một lỗi mức vừa (s06 phóng đại 'thứ duy nhất mô hình thấy') và ba góp ý nhỏ."
+}

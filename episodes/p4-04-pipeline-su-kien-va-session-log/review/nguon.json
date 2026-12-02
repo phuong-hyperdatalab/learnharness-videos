@@ -1,0 +1,31 @@
+{
+  "role": "nguon",
+  "source_commits": {"dsh": "841f76d3c51966375ebed9b25512ebce4ac02079"},
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s06-pipeline-tool",
+      "claim": "Cuối cùng chỉ một kết quả được ghi vào log, và đó là thứ duy nhất mô hình thấy.",
+      "problem": "Hơi quá so với nguồn: tool/result là kết quả duy nhất của lời gọi đó mà mô hình thấy, nhưng ngữ cảnh mà tools/post-execute thêm vào (additionalContexts) cũng được chèn thành user/message sau các tool/result, nên mô hình còn thấy thêm phần đó.",
+      "evidence": "DSH-TOOLPIPE docs/tool-execution-pipeline.md dòng 26-27 (additionalContexts FIFO: injected user/message after recorded tool results; tool/result: single model-facing outcome) @841f76d",
+      "fix": "Cuối cùng lời gọi chỉ có một kết quả được ghi vào log, và đó là kết quả duy nhất của lời gọi mà mô hình thấy; ngữ cảnh thêm vào thì được ghi thành tin nhắn riêng ngay sau."
+    },
+    {
+      "severity": "thap",
+      "segment": "s09-danh-doi",
+      "claim": "nếu tiến trình chết đột ngột trước khi một lần gọi mô hình kết thúc, lần thử dở đó không để lại dấu vết.",
+      "problem": "Nguồn nói cụ thể hơn: chỉ luồng stream của lần thử dở là không được lưu (no durable attempt stream); các sự kiện đã ghi trước request (turn/start, step/start, user/message, request/header) vẫn còn trong log. 'Không để lại dấu vết' có thể bị hiểu là cả bước biến mất.",
+      "evidence": "DSH-ARCH docs/architecture.md dòng 132; DSH-LIFECYCLE docs/agent-lifecycle.md dòng 84 @841f76d",
+      "fix": "nếu tiến trình chết đột ngột trước khi một lần gọi mô hình kết thúc, luồng stream của lần thử dở đó không được lưu lại."
+    },
+    {
+      "severity": "thap",
+      "segment": "s08-mot-log-nhieu-cong-dung",
+      "claim": "Khi nâng định dạng, dsh ghi một file mới bên cạnh và không bao giờ đổi tên hay xóa file cũ.",
+      "problem": "Đúng ý chính nhưng thiếu điều kiện: chỉ khi mở phiên để ghi dsh mới phát hành file thế hệ mới; mở để đọc thì chuyển đổi trong bộ nhớ, không ghi file. Nguồn còn nói file đã commit không bao giờ bị thay thế (replaced). Không bắt buộc sửa.",
+      "evidence": "DSH-ARCH docs/architecture.md dòng 134 @841f76d",
+      "fix": "Khi nâng định dạng, lúc mở phiên để ghi, dsh ghi một file mới bên cạnh; file cũ không bao giờ bị đổi tên, ghi đè hay xóa."
+    }
+  ],
+  "notes": "sources.py drift --video P4-04: dsh 0 commit mới từ pin, HEAD = 841f76d (28/11/2026) trùng commit kịch bản ghi; không ref nào đổi nên không cần diff. Đối chiếu từng đoạn với 4 ref ở HEAD: định nghĩa step/turn, ba loại sự kiện, thứ tự ghi log trước khi dựng request, waterfall/next() và agent/turn-stopping serial, compaction-basic dùng agent/pre-step đo áp lực, pipeline tool (ask không trả lời được thì deny), luật Model-visible means logged, assistant/message và assistant/attempt, tên file session.jsonl/session.vN.jsonl đều còn đúng; bảng event-producer-consumer có đúng 112 sự kiện. Chỉ có 3 điểm diễn đạt mức thấp, không thấy ý mới quan trọng ở nguồn bị bỏ sót."
+}

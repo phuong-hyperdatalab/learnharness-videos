@@ -1,0 +1,23 @@
+{
+  "role": "nguon",
+  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+  "findings": [
+    {
+      "severity": "vua",
+      "segment": "s04-cach-chay",
+      "claim": "Làm hai lần: lần đầu không có ràng buộc, lần hai thực thi nghiêm ngặt các luật trong harness. Rồi đối chiếu với bản solution.",
+      "problem": "đã cũ: câu 'chạy hai lần' bị bản gốc docs/en xoá ở commit bb0f248 (2026-05-20, 'Align project docs with checked-in code') và thay bằng 'so sánh starter với solution'. docs/vi ở HEAD (sửa lần cuối d6feddb) chỉ cập nhật bảng, còn sót câu cũ, nên đây là bản dịch chậm chứ không phải hướng dẫn hiện hành. Kịch bản đã ghi chú việc gộp, nhưng lời đọc và hình (hai khối 'Lần 1 / Lần 2') vẫn trình bày 'làm hai lần' như yêu cầu của khóa học.",
+      "evidence": "lhe@fe2c4eb docs/en/projects/project-03-multi-session-continuity/index.md:12-14 ('You compare the checked-in starter and solution...'); git show bb0f248 xoá dòng 'You run it twice: first without constraints, second with strict enforcement.'; docs/vi/projects/project-03-multi-session-continuity/index.md:12 còn câu cũ; projects/project-03/README.md:18-19 ('Run at least two agent sessions. Stop once mid-task, then resume from repo state.')",
+      "fix": "Cách chạy như sau. Bắt đầu từ thư mục starter, cho agent làm qua ít nhất hai phiên, và cố ý dừng một lần khi tác vụ đang dở. Phiên sau phải tiếp tục chỉ từ những gì nằm trong repo. Sau đó đối chiếu với bản solution, nơi có thêm các file bàn giao và luật chặt hơn quanh cùng feature list đó. (Nếu muốn giữ ý chạy hai lần, nói rõ đó là gợi ý của bản tiếng Việt, hoặc bỏ. Hình: đổi hai khối 'Lần 1 / Lần 2' thành 'starter' và 'solution'.)"
+    },
+    {
+      "severity": "thap",
+      "segment": "s10-lam-ngay",
+      "claim": "tạo file session handoff chấm md với bốn mục, đã làm, còn lại, vướng mắc và quyết định, file đã sửa.",
+      "problem": "bỏ sót: trang dự án dẫn tới thư mục templates/ của khóa học, trong đó mẫu session-handoff.md có cấu trúc khác và kỹ hơn (đã kiểm chứng gì, thay đổi gì, cái gì hỏng hoặc chưa kiểm chứng, bước tiếp theo và tiêu chí pass, lệnh khởi động/kiểm chứng). Bốn mục trong kịch bản lấy từ solution/AGENTS.md nên không sai, chỉ thiếu chỉ dẫn tới mẫu chính thức.",
+      "evidence": "lhe@fe2c4eb docs/vi/projects/project-03-multi-session-continuity/index.md:4 (link 'Tệp mẫu: templates/'); docs/en/resources/templates/session-handoff.md:1-30; projects/project-03/solution/AGENTS.md:84-91",
+      "fix": "Thêm một câu: 'Khóa học cũng có sẵn một mẫu session handoff chi tiết hơn trong thư mục templates, có cả mục bước tiếp theo và lệnh kiểm chứng.' (tùy chọn, có thể đưa vào mô tả video)."
+    }
+  ],
+  "notes": "drift --video P5-03: 0 commit mới so với pin (lhe pin = HEAD fe2c4eb). Đã đối chiếu từng đoạn s01-s10 với docs/vi, docs/en, README, starter/solution AGENTS.md, feature_list.json (7 pass + 4 not-started / 11 pass), init.sh, session-handoff.md, claude-progress.md, clean-state-checklist.md: mọi ý còn đúng ở HEAD, chỉ s04 dùng câu 'chạy hai lần' mà bản docs/en đã xoá từ 2026-05-20."
+}

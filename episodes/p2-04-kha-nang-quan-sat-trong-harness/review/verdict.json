@@ -1,0 +1,14 @@
+{
+ "code": "P2-04",
+ "verdict": "pass",
+ "summary": "Vong 1 pass: khong co phat hien cao. Chap nhan 1 muc vua (nguon+su-that trung): s09 gop chi tiet Playwright/evaluator ban dau (Opus 4.5) vao so lieu ban Opus 4.6; moi con so dung nguon L11@fe2c4eb, chi lech gan chi tiet vai, nen sua tuy chon: tach cau Playwright thanh 'O ban dau cua thi nghiem, evaluator dung Playwright...' va 'phien ban evaluator dau tien hay thay loi roi tu thuyet phuc minh cho qua'. 4 muc thap tuy chon (s02 'Theo bai giang', s01/s04 nhan 'vi du gia dinh', s08 menh de phu, s09 vi du QA vong 1). dsh khong ap dung.",
+ "reviewed_at": "2026-12-02T10:19:39+00:00",
+ "script_sha256": "c1c4221662972a5fe082c3f5bb327c46c23219e446ec59702e21a9e7cb5e53df",
+ "refs": [
+  "L11"
+ ],
+ "source_commits": {
+  "lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"
+ },
+ "open_findings": 0
+}

@@ -1,0 +1,14 @@
+{
+ "code": "P2-03",
+ "verdict": "pass",
+ "summary": "Vong 1: 0 cao. 1 vua (s02: 'moi lop gia lap hai lop con lai' lech chi tiet nguon L10 dong 14,121) chap nhan vi hinh chip mock dung va luan diem khong doi; khuyen nghi sua tuy chon truoc long tieng: 'moi lop gia lap nhung gi no goi toi (thao tac tep, he thong tep, nguon du lieu), goi la mock'. Thap: s10 muc 3 them 'bat buoc pass'; s03 noi 'test dau cuoi' voi 'end-to-end'; s05/s06/s07 sac thai nho. Nguon khop HEAD fe2c4eb, drift 0.",
+ "reviewed_at": "2026-12-02T10:19:24+00:00",
+ "script_sha256": "62938ea7530e48d5a5cdcac9eba0ed793f03b81646cf6d30ef380dd80d60cb96",
+ "refs": [
+  "L10"
+ ],
+ "source_commits": {
+  "lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"
+ },
+ "open_findings": 0
+}

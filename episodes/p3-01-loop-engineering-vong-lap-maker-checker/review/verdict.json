@@ -1,0 +1,14 @@
+{
+ "code": "P3-01",
+ "verdict": "pass",
+ "summary": "Vong 1: 0 cao. 1 vua (su-pham s09: 'hieu biet muc dan'/'buong tay nhan thuc' lech ten docs/vi 'thoi rua hieu biet'/'dau hang nhan thuc') chap nhan: khong sai nghia, chi la cach goi khi doc, moi ten deu kem dinh nghia ngay sau; nen can chinh khi tien sua. 6 thap (nanochat la ban rieng ~2 ngay, Cherny 27/12/2025 + Opus 4.5, 4 loai vong lap, thang 5 cap, cau danh doi cuoi phan, 'gan nhu luon') la tuy chon.",
+ "reviewed_at": "2026-12-02T10:20:19+00:00",
+ "script_sha256": "acd2d28645832216cfb71314f74cb94c4fb3d59558b3fc560ac2535e67235598",
+ "refs": [
+  "L13"
+ ],
+ "source_commits": {
+  "lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"
+ },
+ "open_findings": 0
+}

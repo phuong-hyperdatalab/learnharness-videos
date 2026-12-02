@@ -1,0 +1,39 @@
+{
+  "role": "su-that",
+  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+  "findings": [
+    {
+      "severity": "vua",
+      "segment": "s02-three-components",
+      "claim": "Khi viết unit test, mỗi lớp đều giả lập hai lớp còn lại, gọi là mock.",
+      "problem": "sai chi tiết so với nguồn: câu chuyện thật nói renderer mock thao tác tệp, preload mock filesystem, service mock nguồn dữ liệu; không phải mỗi lớp mock hai lớp còn lại trong bộ ba. Hình (chip 'mock' bám từng khối) vẫn đúng.",
+      "evidence": "L10 docs/vi/lectures/lecture-10-why-end-to-end-testing-changes-results/index.md dòng 121 (Giai đoạn unit test), dòng 14",
+      "fix": "Khi viết unit test, mỗi lớp đều giả lập những gì nó gọi tới: giao diện giả lập thao tác tệp, lớp cầu nối giả lập hệ thống tệp, lớp xử lý giả lập nguồn dữ liệu. Phần giả lập đó gọi là mock."
+    },
+    {
+      "severity": "thap",
+      "segment": "s06-architecture-first",
+      "claim": "vì agent sao chép mọi pattern nó thấy trong repo, kể cả pattern tệ",
+      "problem": "phóng đại nhẹ: nguồn nói agent sao chép các pattern đang có, kể cả khi không nhất quán hoặc chưa tối ưu; không nói 'mọi' và 'tệ'.",
+      "evidence": "L10 index.md dòng 74",
+      "fix": "vì agent sao chép các pattern đang có trong repo, kể cả pattern không nhất quán hay chưa tối ưu."
+    },
+    {
+      "severity": "thap",
+      "segment": "s07-executable-rule",
+      "claim": "bắt dữ liệu phải được kiểm tra tại ranh giới, nhưng không ép dùng thư viện nào",
+      "problem": "nguồn ghi 'dữ liệu được parse tại ranh giới'; 'kiểm tra' gần nghĩa nhưng không trùng (parse = phân tích và chuẩn hoá kiểu).",
+      "evidence": "L10 index.md dòng 78",
+      "fix": "bắt dữ liệu phải được phân tích và chuẩn hoá ngay tại ranh giới, nhưng không ép dùng thư viện nào."
+    },
+    {
+      "severity": "thap",
+      "segment": "s03-five-defects",
+      "claim": "Khi ứng dụng đã đóng gói, quyền truy cập khác với lúc phát triển.",
+      "problem": "nguồn chỉ ghi 'Quyền khác nhau trong môi trường đã đóng gói'; 'khác với lúc phát triển' là suy diễn hợp lý, chấp nhận được.",
+      "evidence": "L10 index.md dòng 130",
+      "fix": "Có thể giữ, hoặc: Khi ứng dụng đã đóng gói, quyền truy cập lại khác."
+    }
+  ],
+  "notes": "Đối chiếu từng câu với L10 ở HEAD fe2c4eb: câu chuyện Electron, bảng 5 khiếm khuyết (dòng 125-133), gradient (dòng 63), ba thay đổi hành vi (dòng 26-30), kiến trúc phân lớp Types→UI và trích OpenAI (dòng 74-80), lệnh grep (dòng 100), thông báo lỗi ba phần (dòng 107-111), thứ bậc xác minh (dòng 87-91), thăng cấp phản hồi review (dòng 52-55, 115, 141) đều truy được; tháp kiểm thử dẫn 'How Google Tests Software' đúng như nguồn (dòng 10, 145). Không có số liệu không nguồn; không có phát hiện cao, một mục vừa ở s02 về cách mô tả mock."
+}

@@ -1,0 +1,47 @@
+# P2-04 · Khả năng quan sát phải nằm trong harness
+
+Kịch bản 2 cột: dòng bắt đầu bằng `>` là cột **hình ảnh** (không đọc), phần còn lại là **lời đọc**.
+`python tools/tts.py --script episodes/p2-04-kha-nang-quan-sat-trong-harness/script.md` tạo `audio/<id>.mp3` cho từng đoạn.
+Độ dài mục tiêu khoảng 6,5 phút (khoảng 950 từ đọc). Lời và hình tự soạn, diễn đạt lại ý của bài giảng, không dịch nguyên văn. Tình huống mở đầu (agent chạy 20 phút, hai test fail) và kịch bản dark mode (3–4 vòng, khoảng 45 phút so với một vòng, khoảng 15 phút; độ tương phản đo được 2.1:1 so với chuẩn WCAG AA 4.5:1) là ví dụ bài giảng dựng ra ("hãy hình dung"), không kèm dữ liệu công bố, nên lời đọc nói rõ là ví dụ minh họa. Bảng thời lượng và chi phí ứng dụng DAW (Planner 4.7 phút, 0,46 đô; Build vòng 1: 2 giờ 7 phút, 71,08 đô; mỗi vòng QA 3,09–4,06 đô; tổng 3 giờ 50 phút, 124,70 đô; Opus 4.6) là số liệu bài giảng dẫn từ báo cáo tháng 3/2026 của Anthropic "Harness design for long-running application development".
+
+Nguồn: L11 (lhe@fe2c4eb) — docs/vi/lectures/lecture-11-why-observability-belongs-inside-the-harness/index.md, code/sprint-contract.md, code/evaluator-rubric.md, code/runtime-logger.ts.
+
+## s01-hook
+> [Manim · Cảnh 1] Terminal title "agent": `$ triển khai tính năng mới`, đồng hồ cyan chạy tới "20 phút", các dòng `# sửa hàng loạt tệp...`, rồi dòng đỏ `Xong, nhưng 2 test đang fail`. Bên dưới hai bong bóng hỏi đáp: "Vì sao fail?" (vàng) → "Không chắc, có khi do timing" (cyan); "Đã đổi đường đi nào?" (vàng) → "Để tôi xem lại code..." (cyan). Dòng nguồn nhỏ: "ví dụ minh họa, L11".
+Bạn giao cho coding agent một tính năng. Nó chạy hai mươi phút, sửa cả loạt tệp, rồi báo: xong rồi, nhưng có hai test đang fail. Bạn hỏi vì sao fail. Nó trả lời: không chắc, có khi do timing. Bạn hỏi nó đã đổi những đường đi quan trọng nào. Nó bảo: để tôi xem lại code. Đây là tình huống minh họa trong bài giảng, nhưng chắc bạn từng gặp. Hãy xem vì sao, và harness sửa chuyện này thế nào.
+
+## s02-guessing
+> [Manim · Cảnh 2] `icon_agent` (cyan) đứng giữa sương mù xám, ba mũi tên dấu hỏi tỏa ra. Chữ "năng lực mô hình" bị gạch đỏ, thay bằng khối tím "harness thiếu khả năng quan sát". Cuối cảnh nhãn trắng "độ tin cậy = bài toán bằng chứng", dòng nguồn nhỏ: "OpenAI, Anthropic (dẫn trong L11)".
+Bài giảng mười một của khóa Learn Harness Engineering nói thẳng: lỗi ở đây không nằm ở năng lực agent. Lỗi nằm ở chỗ harness không cho agent nhìn thấy runtime, tức là trạng thái thật của chương trình khi chạy. Không nhìn thấy, mỗi quyết định của agent chỉ là một phỏng đoán. Cả OpenAI lẫn Anthropic đều xem độ tin cậy là bài toán bằng chứng. Harness phải bày ra hành vi lúc chạy và tín hiệu đánh giá, đủ rõ để dẫn đường cho bước tiếp theo.
+
+## s03-four-costs
+> [Manim · Cảnh 3] Bốn thẻ đỏ hiện lần lượt theo lưới 2x2: "đúng hay chỉ trông có vẻ đúng", "đánh giá cảm tính", "thử lại mù", "đứt mạch khi bàn giao phiên". Thẻ thứ nhất có hai nhãn nhỏ: "code review: đã viết gì", "runtime trace: đã chạy gì".
+Thiếu khả năng quan sát, bốn loại vấn đề lặp đi lặp lại. Một, không phân biệt được đúng với trông có vẻ đúng. Code review cho biết đã viết gì, còn trace lúc chạy mới cho biết thật sự đã chạy gì, và cần cả hai. Hai, đánh giá thành cảm tính: không có tiêu chí, hai người chấm có thể kết luận ngược nhau. Ba, thử lại thành đoán mò: không biết vì sao hỏng, agent sửa loanh quanh chỗ không liên quan, đốt token và thời gian. Bốn, khi bàn giao, phiên sau phải chẩn đoán lại mọi thứ từ đầu.
+
+## s04-dark-mode
+> [Manim · Cảnh 4] Hai làn ngang, mỗi làn ba khối "planner" (tím), "generator" (cyan), "evaluator" (cam). Làn trên: mũi tên vòng đỏ lặp 3–4 lần, chip "khoảng 45 phút", bong bóng evaluator "cảm giác không ổn" (đỏ). Làn dưới: khối "sprint contract" (vàng) đứng trước generator, một vòng duy nhất, chip xanh lá "khoảng 15 phút", bong bóng evaluator "tương phản nút: 2.1:1, chuẩn WCAG AA 4.5:1". Dòng nguồn nhỏ: "ví dụ minh họa, L11".
+Bài giảng dựng một ví dụ minh họa: ba vai planner, generator và evaluator cùng làm dark mode cho ứng dụng. Không có khả năng quan sát, planner mô tả mơ hồ, generator đoán ý, evaluator từ chối mà chỉ nói được là cảm giác không ổn. Vòng lặp chạy ba bốn lần, khoảng bốn mươi lăm phút. Có khả năng quan sát, planner ghi rõ phạm vi và tiêu chí đạt, harness ghi lại cách từng component tải style, còn evaluator chỉ ra lỗi cụ thể: độ tương phản của nút đo được hai phẩy một trên một, dưới chuẩn bốn phẩy năm. Một vòng, khoảng mười lăm phút.
+
+## s05-two-layers
+> [Manim · Cảnh 5] Sơ đồ vòng theo mermaid của bài: "ghi rõ tác vụ trước" (vàng) → "generator" (cyan) → "thu thập khi chạy: log, trace, health check" (tím) → "đối chiếu từng mục" (cam) → "chỉ ra mục fail" (đỏ) → quay về generator. Hai ngoặc nhãn: "quan sát runtime: hệ thống đã làm gì", "quan sát quá trình: vì sao nên chấp nhận".
+Khả năng quan sát không chỉ là thêm vài dòng log. Bài giảng chia nó làm hai lớp. Lớp thứ nhất là quan sát runtime: log, trace, sự kiện tiến trình, health check. Nó trả lời câu hỏi hệ thống đã làm gì. Lớp thứ hai là quan sát quá trình: kế hoạch, tiêu chí chấp nhận, bảng chấm điểm. Nó trả lời câu hỏi vì sao thay đổi này nên được chấp nhận. Ghép lại, ta có một vòng: ghi rõ việc trước, chạy và thu tín hiệu, đối chiếu từng mục, rồi trả về đúng mục còn hỏng.
+
+## s06-why-not-agent
+> [Manim · Cảnh 6] Bong bóng vàng "để agent tự in log?" Ba thẻ đỏ hiện lần lượt: "không biết mình thiếu gì", "mỗi phiên một định dạng", "contract và rubric không phải print". Cuối cảnh khối tím "harness thu thập" thay chỗ ba thẻ.
+Sao không bảo agent tự in log? Có ba lý do. Agent không biết nó không biết gì, nên sẽ không ghi những tín hiệu nó không nhận ra là cần. Mỗi phiên lại in theo một kiểu, nên không phân tích có hệ thống được. Và lớp quá trình, tức hợp đồng và bảng chấm điểm, là tài liệu có cấu trúc, vài câu print không thay được. Vì thế việc thu thập phải nằm trong harness.
+
+## s07-runtime-signals
+> [Manim · Cảnh 7] Năm chip tím xếp dọc: "vòng đời: startup, ready, running, shutdown", "đường đi tính năng: vào, kiểm tra, thoát", "luồng dữ liệu giữa component", "tài nguyên bất thường", "lỗi kèm đủ ngữ cảnh". Bên phải cây trace: thanh dài "trace: một phiên harness" (cyan), dưới là "span: tác vụ", dưới nữa ba "sub-span: bước xác minh". Nhãn nhỏ "OpenTelemetry → Jaeger, Zipkin".
+Harness nên tự thu năm nhóm tín hiệu. Vòng đời ứng dụng, từ lúc khởi động đến khi sẵn sàng, đang chạy và tắt. Đường đi của tính năng quan trọng, gồm điểm vào, điểm kiểm tra và điểm thoát. Dữ liệu chảy giữa các component. Mức dùng tài nguyên bất thường, như bộ nhớ cứ tăng mãi. Và lỗi kèm đủ ngữ cảnh, không chỉ một dòng thông báo. Để dữ liệu dùng được với công cụ chuẩn, bài giảng gợi ý OpenTelemetry: mỗi phiên harness là một trace, mỗi tác vụ là một span, mỗi bước xác minh là một span con.
+
+## s08-contract-rubric
+> [Manim · Cảnh 8] Trái: `icon_doc` "sprint-contract.md" (vàng), ba mục "Phạm vi", "Tiêu chuẩn xác minh", "Ngoại lệ: không xử lý print styles". Phải: bảng rubric 3 hàng "tính đúng đắn", "tuân thủ kiến trúc", "phạm vi test" × 4 cột A, B, C, D; hàng đầu sáng cột A "tất cả test pass" (xanh lá), cột D "build fail" (đỏ).
+Lớp quá trình có hai công cụ. Thứ nhất là sprint contract: trước khi viết code, generator và evaluator thống nhất phạm vi, tiêu chuẩn xác minh và những gì không làm, ví dụ không đụng tới style khi in. Hai vai này có thể chỉ là hai lần gọi khác nhau của cùng một agent. Thứ hai là rubric chấm điểm: mỗi chiều như tính đúng đắn, tuân thủ kiến trúc, độ phủ test có các mức từ A đến D. Contract đẩy việc thống nhất lên đầu, còn rubric giúp hai người chấm cho điểm gần như nhau.
+
+## s09-anthropic-daw
+> [Manim · Cảnh 9] Bảng dọc 7 hàng: "Planner 4.7 phút · $0.46", "Build vòng 1 · 2 giờ 7 phút · $71.08" (cyan), "QA vòng 1 · 8.8 phút · $3.24" (cam), "Build vòng 2 · 1 giờ 2 phút · $36.89", "QA vòng 2 · 6.8 phút · $3.09", "Build vòng 3 · 10.9 phút · $5.88", "QA vòng 3 · 9.6 phút · $4.06"; hàng tổng "3 giờ 50 phút · $124.70". Sau đó `icon_doc` "log evaluator" với mũi tên tới "sửa prompt QA". Dòng nguồn nhỏ: "Anthropic, 03/2026 (dẫn trong L11)".
+Còn đây là số liệu thật. Báo cáo tháng ba năm hai nghìn không trăm hai mươi sáu của Anthropic dựng một phần mềm làm nhạc DAW chạy trên trình duyệt, với Opus 4.6. Planner mất chưa tới năm phút. Vòng build đầu dài hơn hai tiếng, hơn bảy mươi mốt đô. Mỗi vòng QA chỉ khoảng ba đến bốn đô, và evaluator bấm thử ứng dụng thật qua Playwright. Tổng cộng ba giờ năm mươi phút, khoảng một trăm hai mươi lăm đô. Nhưng evaluator ban đầu hay thấy lỗi rồi tự cho qua. Cách sửa là đọc log của chính evaluator, tìm chỗ nó lệch với người, rồi chỉnh prompt. Đánh đổi là thêm vòng kiểm tra, đổi lại là lỗi có tên, có chỗ, sửa được.
+
+## s10-do-it-now
+> [Manim · Cảnh 10] Terminal title "sprint-contract.md": `# Sprint Contract: <tác vụ>`, `## Phạm vi`, `## Tiêu chuẩn xác minh`, `## Ngoại lệ`, `# agent đọc trước khi code`. Cuối cảnh thẻ video kế: "Pipeline sự kiện và session log: model thấy gì thì phải ghi lại".
+Việc bạn làm được ngay: trong repo của mình, tạo một tệp sprint contract chấm md cho tác vụ sắp giao. Ghi ba mục: phạm vi, tiêu chuẩn xác minh bằng đúng lệnh test của dự án, và những gì không làm. Dặn agent đọc nó trước khi viết code và đối chiếu từng mục khi báo xong. Lần sau agent nói không chắc vì sao fail, bạn sẽ có chỗ để chỉ vào. Video tiếp theo, ta mở DeepSeek Harness xem pipeline sự kiện và session log: mô hình thấy gì thì harness phải ghi lại.

@@ -1,0 +1,47 @@
+{
+  "role": "su-that",
+  "source_commits": {"dsh": "841f76d3c51966375ebed9b25512ebce4ac02079"},
+  "findings": [
+    {
+      "severity": "vua",
+      "segment": "s05-waterfall",
+      "claim": "Muốn biết ai phát và ai nghe sự kiện nào, mở bảng producer và consumer trong thư mục docs. Bảng sinh tự động, ở commit tôi đọc có 112 sự kiện.",
+      "problem": "Con số 112 đúng (đếm 112 dòng trong khối BEGIN/END GENERATED event-producer-consumer:events), nhưng bảng chỉ liệt kê sự kiện Cordis do harness khai báo (agent/*, tools/*, fs/*, session/event...). Các sự kiện session vừa kể ở s04 (turn/start, step/start, user/message, tool/call, tool/result...) không có dòng riêng trong bảng, nên 'ai phát và ai nghe sự kiện nào' + '112 sự kiện' dễ khiến người xem tưởng bảng gồm cả chúng.",
+      "evidence": "DSH-EVENTS .cache/sources/dsh/docs/event-producer-consumer.md dòng 1-2 (generated), dòng 10-125 (112 dòng sự kiện), dòng 152; grep '`turn/start`', '`tool/call`', '`user/message`' không có trong file; session events đi qua `session/event` dòng 88.",
+      "fix": "Muốn biết ai phát và ai nghe từng sự kiện agent và năng lực, mở bảng producer và consumer trong thư mục docs. Bảng sinh tự động, ở commit tôi đọc có 112 sự kiện; các sự kiện session thì đi chung qua một kênh tên session/event."
+    },
+    {
+      "severity": "thap",
+      "segment": "s06-pipeline-tool",
+      "claim": "Sau đó là ba waterfall nối nhau. ... Tiếp theo là các guard, rồi waterfall bọc quanh lần chạy",
+      "problem": "'Nối nhau' mâu thuẫn nhẹ với câu sau: nguồn đặt guard đơn điệu giữa waterfall pre-execute và execute, nên ba waterfall không liền nhau.",
+      "evidence": "DSH-TOOLPIPE .cache/sources/dsh/docs/tool-execution-pipeline.md dòng 6 ('The tools/pre-execute waterfall runs first, monotonic guards run next, and the tools/execute and tools/post-execute waterfalls follow'), dòng 14, 34-35.",
+      "fix": "Sau đó lời gọi đi qua ba waterfall, xen giữa là các guard."
+    },
+    {
+      "severity": "thap",
+      "segment": "s06-pipeline-tool",
+      "claim": "Cuối cùng chỉ một kết quả được ghi vào log, và đó là thứ duy nhất mô hình thấy.",
+      "problem": "Nguồn nói tool/result là 'single model-facing outcome' của lời gọi; nhưng ngữ cảnh do post-execute thêm vào cũng tới mô hình dưới dạng user/message sau kết quả. 'Thứ duy nhất mô hình thấy' rộng hơn nguồn và lệch với câu ngay trước ('thêm ngữ cảnh').",
+      "evidence": "DSH-TOOLPIPE tool-execution-pipeline.md dòng 26 (additionalContexts injected user/message after recorded tool results), dòng 27 ('single model-facing outcome').",
+      "fix": "Cuối cùng chỉ một kết quả được ghi vào log, và đó là kết quả duy nhất của lời gọi mà mô hình thấy."
+    },
+    {
+      "severity": "thap",
+      "segment": "s03-ba-loai-su-kien",
+      "claim": "Mọi thứ trong dsh đi qua sự kiện, và sự kiện chia ba loại.",
+      "problem": "Nguồn không nói 'mọi thứ đi qua sự kiện'; nguồn nói mọi phần là plugin (dòng 9) và sự kiện cung cấp điểm mở rộng trong ba miền (dòng 71). Còn có service trên ctx (ctx.tools, ctx.llm...). Phóng đại nhẹ.",
+      "evidence": "DSH-ARCH .cache/sources/dsh/docs/architecture.md dòng 9, 71-75, bảng dòng 154-175.",
+      "fix": "Điểm mở rộng của dsh là sự kiện, và sự kiện chia ba loại."
+    },
+    {
+      "severity": "thap",
+      "segment": "s09-danh-doi",
+      "claim": "nếu tiến trình chết đột ngột trước khi một lần gọi mô hình kết thúc, lần thử dở đó không để lại dấu vết.",
+      "problem": "Nguồn nói chính xác hơn: không còn luồng stream bền của lần thử (no durable attempt stream). Các sự kiện ghi trước đó (turn/start, step/start, user/message, request/header) vẫn còn trong log, nên 'không để lại dấu vết' hơi mạnh.",
+      "evidence": "DSH-ARCH architecture.md dòng 132; DSH-LIFECYCLE .cache/sources/dsh/docs/agent-lifecycle.md dòng 84.",
+      "fix": "nếu tiến trình chết đột ngột trước khi một lần gọi mô hình kết thúc, luồng stream của lần thử dở đó không được lưu lại."
+    }
+  ],
+  "notes": "Đã đối chiếu từng ý với 4 ref ở dsh@841f76d (HEAD): định nghĩa step/turn (architecture.md:87), ba miền sự kiện (:73-75), thứ tự ghi log trong lượt (:90-111, agent-lifecycle.md:24-80), waterfall/next()/turn-stopping serial (:112), compaction-basic dùng agent/pre-step (agent-lifecycle.md:86), pipeline tool và mặc định từ chối (tool-execution-pipeline.md:11-27), luật Model-visible means logged (:136), fork/resume/transcript/telemetry/persistence và JSONL không đổi tên/xóa (:132-134), lời dặn SDK (agent-lifecycle.md:90), số 112 sự kiện (đếm được). Không có phát hiện cao; ví dụ mở đầu đã gắn chip 'ví dụ giả định'; câu kết dẫn đúng P5-03."
+}

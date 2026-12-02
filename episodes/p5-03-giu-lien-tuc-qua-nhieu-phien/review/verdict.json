@@ -1,0 +1,14 @@
+{
+ "code": "P5-03",
+ "verdict": "pass",
+ "summary": "Vong 1: khong co phat hien cao. Chap nhan 2 muc vua: s04 'chay hai lan' van co trong docs/vi o HEAD fe2c4eb (docs/en da doi sang so sanh starter/solution, ban dich cham) - truy duoc nguon, khong sai; s10 bon muc handoff dung solution/AGENTS.md:86-91 cua PRJ03, chi lech mau voi P5-02. 3 muc thap (s04 dien dat, s09 'cham va de sot', s10 thieu tro toi templates/) la tuy chon. dsh: khong ap dung.",
+ "reviewed_at": "2026-12-02T10:19:27+00:00",
+ "script_sha256": "742578504df5607258285f8bc97af06f4e41e022d1239c583dfb7388c5b9be4e",
+ "refs": [
+  "PRJ03"
+ ],
+ "source_commits": {
+  "lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"
+ },
+ "open_findings": 0
+}

@@ -1,0 +1,17 @@
+{
+ "code": "P4-04",
+ "verdict": "pass",
+ "summary": "Vong 1: 0 cao, 2 vua chap nhan: s06 'thu duy nhat mo hinh thay' (3 reviewer cung neu) dung o muc ket qua cua loi goi, nguon goi tool/result la single model-facing outcome; s05 so 112 dung (dem duoc), chi la pham vi bang. Khuyen nghi tuy chon khi long tieng: s06 doi thanh 'ket qua duy nhat cua loi goi ma mo hinh thay; ngu canh them vao ghi thanh tin nhan rieng ngay sau'; s05 them 'duoc khai bao'; s09 'luong stream cua lan thu do khong duoc luu'. Con lai muc thap.",
+ "reviewed_at": "2026-12-02T10:20:09+00:00",
+ "script_sha256": "58488a61aabb4915c31b4ea12443b75809399b34e2e4f2516a0d05421b3f45bd",
+ "refs": [
+  "DSH-ARCH",
+  "DSH-EVENTS",
+  "DSH-TOOLPIPE",
+  "DSH-LIFECYCLE"
+ ],
+ "source_commits": {
+  "dsh": "841f76d3c51966375ebed9b25512ebce4ac02079"
+ },
+ "open_findings": 0
+}

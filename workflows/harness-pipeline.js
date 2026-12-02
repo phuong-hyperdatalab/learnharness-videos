@@ -48,7 +48,9 @@ const ROLES = [
   ['su-pham', 'Sư phạm và nhất quán'],
 ]
 
-const codes = Array.isArray(args) ? args : []
+// args: ["P0-03", ...] chạy đủ 6 trạm; hoặc {codes: [...], until: "Review"} chỉ chạy Kịch bản + Review (khi chưa lồng tiếng được).
+const codes = Array.isArray(args) ? args : (args && Array.isArray(args.codes) ? args.codes : [])
+const UNTIL = (!Array.isArray(args) && args && args.until) || ''
 if (!codes.length) throw new Error('args phải là danh sách mã video, ví dụ ["P0-01"]')
 
 const stop = (r, code, stage) => {
@@ -102,6 +104,7 @@ Chi tiết ở ${prev.folder}/review/*.json.`,
     return { ok: true, folder: prev.folder, notes: v.notes }
   },
 
+  ...(UNTIL === 'Review' ? [] : [
   // 3. Lồng tiếng (sau cổng review)
   async (prev, code) => stop(await agent(`${COMMON}
 NHIỆM VỤ: lồng tiếng video ${code}, thư mục ${prev.folder}.
@@ -141,8 +144,9 @@ NHIỆM VỤ: kiểm tra chất lượng và cập nhật kanban cho video ${cod
 - Nếu đạt: python tools/tracker.py stage ${SLUG}:${code} "Thumbnail và SEO" "<tóm tắt>" ; rồi upload final.mp4 (render), subs/vi.srt (subtitle), thumbnail.png (thumbnail), script.md (script), review/verdict.json (review) bằng python tools/tracker.py upload ...
 - Không chuyển sang "Đã đăng", không tải lên YouTube (điều phối viên làm sau khi xem bản dựng).`,
     { label: `QA ${code}`, phase: 'QA', schema: RESULT }), code, 'QA'),
+  ]),
 )
 
 const done = results.filter(Boolean)
-log(`${done.length}/${codes.length} video qua đủ 6 trạm`)
+log(`${done.length}/${codes.length} video qua đủ ${UNTIL === "Review" ? "trạm Kịch bản + Review" : "6 trạm"}`)
 return codes.map((c, i) => ({ code: c, ok: !!results[i], notes: results[i] ? results[i].notes : 'dừng giữa chừng, xem log' }))

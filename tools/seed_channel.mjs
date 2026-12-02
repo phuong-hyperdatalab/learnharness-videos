@@ -50,7 +50,7 @@ const have = DRY ? [] : (await call('GET', `/videos?channel=${ch.slug}`)).data.m
 const sched = JSON.parse(fs.readFileSync(new URL('../data/schedule.json', import.meta.url), 'utf8')); // python tools/schedule.py
 let made = 0;
 for (const [i, [code, part, title, refs]] of plan.videos.entries()) {
-  if (have.includes(code)) { await call('PATCH', `/videos/${ch.slug}:${code}`, { papers: refs }); continue; }
+  if (have.includes(code)) { await call('PATCH', `/videos/${ch.slug}:${code}`, { papers: refs, due: sched[code].slice(0, 10), meta: { schedule: { publish_at: sched[code] } } }); continue; } // cập nhật lịch khi plan.json đổi
   const due = sched[code].slice(0, 10);
   await call('POST', '/videos', { channel: ch.slug, code, part, n: Number(code.split('-')[1]), seq: i + 1, title, due, kind: 'long', papers: refs, meta: { schedule: { publish_at: sched[code] } } });
   made++;

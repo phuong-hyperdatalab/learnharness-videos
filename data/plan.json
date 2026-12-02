@@ -5,7 +5,7 @@
     "youtube_channel_id": "UClmtoL_ZPSOOg0lFWq9iOsQ",
   "language": "vi",
   "color": "#22B8CF",
-  "description": "Kênh tiếng Việt về Harness Engineering và DeepSeek Harness, theo khóa học trên learnharness.org. 32 video: ra mắt 15h ngày 01/12/2026, P0-02 20h 01/12, P4-01 20h 02/12; tạm dừng chờ credit lồng tiếng, từ 25/12/2026 cách ngày 1 video lúc 20h.",
+  "description": "Kênh tiếng Việt về Harness Engineering và DeepSeek Harness, theo khóa học trên learnharness.org. 32 video: ra mắt 15h ngày 01/12/2026, P0-02 20h 01/12, P4-01 20h 02/12; tạm dừng chờ credit lồng tiếng, từ 25/12/2026 cách ngày 1 video lúc 20h (từ P5-03 lùi thêm 1 ngày, sau ngày reset credit 24/01).",
   "stages": [
    "Kế hoạch",
    "Đối chiếu nguồn",
@@ -318,6 +318,7 @@
   ],
   "launch": 1,
   "same_day_after_launch": true,
+  "extra_days": {"P5-03": 1},
   "resume": {"from": "P0-03", "date": "2026-12-25", "step_days": 2, "reason": "ElevenLabs hết credit đến 24/12/2026 13:48; Harness dùng tối đa 65.000 ký tự/chu kỳ nên đăng cách ngày"},
   "launch_time": "15:00:00+07:00"
  }

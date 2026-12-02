@@ -9,5 +9,12 @@
     "use_speaker_boost": true,
     "speed": 1
   },
-  "lexicon": {}
+  "lexicon": {},
+  "budget": {
+    "chars_per_cycle": 65000,
+    "reset_day": 24,
+    "reset_time": "13:48",
+    "tz": "+07:00",
+    "note": "ElevenLabs Creator 131.000 ký tự/chu kỳ dùng chung với SWD/FL; Harness tối đa 65.000 (Lam chọn 02/12/2026)"
+  }
 }

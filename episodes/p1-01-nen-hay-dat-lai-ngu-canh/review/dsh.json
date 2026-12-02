@@ -4,36 +4,12 @@
   "findings": [
     {
       "severity": "thap",
-      "segment": "s07-dsh-nen-tu-dong",
-      "claim": "Theo tài liệu của gói, ngưỡng mặc định là tám mươi phần trăm cửa sổ, hoặc sớm hơn nếu cần chừa chỗ cho câu trả lời.",
-      "problem": "Đúng ý nhưng thiếu. Công thức floor(min(W × 0.8, W − O − B)) chừa cả phần đầu ra O lẫn một khoảng dự phòng cố định B = 65.536 token. Với cửa sổ dưới khoảng 330K token (ví dụ 128K, 200K), chính khoảng dự phòng này quyết định ngưỡng, nên nén chạy sớm hơn 80% khá nhiều. Cột hình (vạch cyan cố định ở 80%) vì vậy chỉ đúng với cửa sổ lớn.",
-      "evidence": "DSH-COMPACTION: packages/compaction/compaction-basic/README.md dòng 64 (công thức, B = 65,536) và dòng 68-69 (thresholdRatio 0.8, headroomTokens 65536).",
-      "fix": "Lời đọc: \"ngưỡng mặc định là tám mươi phần trăm cửa sổ, hoặc sớm hơn nếu cần chừa chỗ cho câu trả lời và một khoảng dự phòng.\" Hình: ghi nhãn vạch là \"tối đa 80%\" thay vì \"80%\"."
-    },
-    {
-      "severity": "thap",
-      "segment": "s07-dsh-nen-tu-dong",
-      "claim": "> [Manim · Cảnh 7] ... Terminal nhỏ: `> /compact`.",
-      "problem": "/compact là lệnh gõ trong ô chat của giao diện có command adapter (Web client của dsh), không phải lệnh terminal; ACP và các bề mặt tự động hóa không có command adapter nên chỉ có nén tự động. Hình terminal dễ khiến người xem gõ /compact vào shell.",
-      "evidence": "DSH-COMPACTION: packages/compaction/command-compact/README.md dòng 28 ('Type `/compact` in a chat UI') và dòng 65 ('the Web client provides the command adapter. Automation surfaces that compose no command adapter keep automatic condensation only'); packages/interaction/commands/README.md dòng 28.",
-      "fix": "Đổi \"Terminal nhỏ\" thành \"Ô chat nhỏ\" với nội dung `/compact`; lời đọc giữ nguyên (\"gõ lệnh gạch chéo compact\")."
-    },
-    {
-      "severity": "thap",
-      "segment": "s08-dsh-checkpoint",
-      "claim": "> [Manim · Cảnh 8] ... các mục hiện dần: \"Yêu cầu và ý định\", \"File và code\", \"Lỗi và cách sửa\", \"Việc còn lại\", \"Đang làm\", \"Bước tiếp theo\", \"Bối cảnh then chốt\".",
-      "problem": "Cột hình liệt kê khung checkpoint nhưng thiếu mục 'Key Technical Concepts'. Khung ở HEAD có 8 mục theo thứ tự cố định và lệnh nén buộc giữ đủ mọi mục. Lời đọc không liệt kê hết nên không sai, nhưng hình nên đủ 8 mục.",
-      "evidence": "DSH-COMPACTION: packages/compaction/compaction-basic/README.md dòng 208-232 (Primary Request and Intent, Key Technical Concepts, Files and Code, Errors and Fixes, Pending Jobs, Current Work, Next Step, Critical Context).",
-      "fix": "Thêm mục \"Khái niệm kỹ thuật\" vào cảnh 8, đặt giữa \"Yêu cầu và ý định\" và \"File và code\"."
-    },
-    {
-      "severity": "thap",
-      "segment": "s07-dsh-nen-tu-dong",
-      "claim": "DeepSeek Harness, gọi tắt là dsh, bật sẵn tính năng nén.",
-      "problem": "Kịch bản không hướng dẫn cài đặt nên chưa bắt buộc nhắc developer preview. Tuy vậy, các giá trị mặc định (0,8; 0,16) thuộc bản 0.2.3-alpha.3 và dev note của gói ghi rõ hai tỉ lệ này chưa được chốt. Nên thêm một câu ngắn nói đây là bản preview, con số có thể đổi.",
-      "evidence": "data/sources.json nguồn dsh (note 'Developer preview 0.2.3-alpha.3'); packages/compaction/compaction-basic/package.json version 0.2.3-alpha.3; packages/compaction/compaction-basic/README.md dòng 274 ('Default ratios, undecided').",
-      "fix": "Thêm sau câu đầu s07: \"dsh đang ở bản developer preview, nên các con số dưới đây có thể đổi theo phiên bản.\""
+      "segment": "s04-cat-gon-ket-qua",
+      "claim": "> [Manim · Cảnh 4] ... Kéo cắt chạy qua khối \"kết quả công cụ\" to, khối co lại còn một phần ba.",
+      "problem": "Hình không khớp cơ chế (chỉ cột hình, lời đọc đúng). Bộ cắt không cắt theo tỉ lệ: kết quả dài hơn 8.192 ký tự được thay bằng 4.096 ký tự đầu, một dấu \"middle pruned\" và 1.024 ký tự cuối, tức cắt phần giữa. Một khối khổng lồ vì vậy co lại nhỏ hơn một phần ba rất nhiều. Bản dsh dựng sẵn dùng đúng các giá trị này.",
+      "evidence": "DSH-COMPACTION: packages/compaction/compaction-tool-result-pruner/README.md dòng 44 và 48-54 (head + marker 'middle pruned' + tail; mặc định 8192/4096/1024); packages/bundle/base/cordis.patch.yml dòng 445-452 (tool-result-pruner với thresholdChars 8192, headChars 4096, tailChars 1024).",
+      "fix": "Hình: khối to bị cắt phần giữa, chỉ còn đầu và đuôi nối bằng dải \"[... lược giữa ...]\"; nhãn nhỏ \"giữ đầu + đuôi\" (hoặc \"4.096 ký tự đầu + 1.024 ký tự cuối\")."
     }
   ],
-  "notes": "HEAD dsh = pin 841f76d (drift 0 commit), không có upgrade-guide mới sau pin và không guide nào (kể cả v0.2.1-alpha.4/model-switch-compaction) làm sai ý trong kịch bản. Đã kiểm ở HEAD: dsh-compaction-basic, dsh-command-compact và tool-result-pruner đều nạp sẵn trong packages/bundle/base/cordis.patch.yml (dòng 368, 373, 448); giữ 16% của W − O; nén rồi thử lại khi tràn; /compact chỉ chạy khi agent rảnh; tốn thêm một lượt gọi mô hình; không giảm được system prompt và công cụ. Không có phát hiện cao hay vừa."
+  "notes": "HEAD dsh = pin 841f76d (0.2.3-alpha.3, drift 0), không có upgrade-guide mới sau pin (mới nhất v0.2.3-alpha.2). Đã kiểm ở HEAD: gói dsh-compaction-basic, dsh-command-compact, dsh-compaction-tool-result-pruner có trong packages/bundle/base/cordis.patch.yml; công thức floor(min(W × 0,8, W − O − B)) với B = 65.536, giữ 16% của W − O, đo áp lực ở agent/pre-step, cắt gọn không gọi mô hình và có thể bỏ qua tóm tắt, giữ trọn cặp lời gọi/kết quả công cụ, một lượt gọi mô hình thêm, khung checkpoint 8 mục theo thứ tự, gộp checkpoint cũ, giới hạn không nén được system prompt/công cụ/lời gọi khổng lồ, và lời khuyên cửa sổ nhỏ (headroom riêng; hạ thresholdRatio để nén sớm) đều khớp compaction-basic/README.md dòng 12, 28, 64-80, 98, 123, 205-239. Hai phát hiện vòng trước (s01 '16% cửa sổ', s09 trộn headroom với thresholdRatio) đã được sửa; kịch bản nhắc developer preview ở s09. Không có phát hiện cao hay vừa."
 }

@@ -1,20 +1,14 @@
 {"role": "su-pham", "source_commits": {"lhe": "fe2c4eb"},
  "findings": [
-  {"severity": "thap", "segment": "s05-anthropic", "claim": "Hướng dẫn của OpenAI cho Codex cũng đi cùng hướng.",
-   "problem": "Mơ hồ, người xem không biết 'cùng hướng' là gì; nguồn nói cụ thể nguyên tắc 'kho lưu trữ là bản ghi hoạt động' (nối với P0-03 'repo là nguồn sự thật').",
-   "evidence": "L06 docs/vi/lectures/lecture-06-why-initialization-needs-its-own-phase/index.md dòng 50",
-   "fix": "Hướng dẫn harness engineering của OpenAI cho Codex cũng nhấn mạnh: repo là bản ghi hoạt động, nên dựng cấu trúc vận hành rõ ngay từ lần chạy đầu, nếu không phiên nào cũng phải tự đoán quy ước."},
-  {"severity": "thap", "segment": "s03-why-mixing-fails", "claim": "Không có file tiến độ nào.",
-   "problem": "Thuật ngữ không thống nhất trong tập: s03 nói 'file tiến độ', s05 và s08 nói 'tệp tiến độ'. P1-01 (tập ngay trước) dùng 'file tiến độ'.",
-   "evidence": "script.md s03, s05, s08; episodes/p1-01-nen-hay-dat-lai-ngu-canh/script.md s09, s10",
-   "fix": "Dùng thống nhất 'file tiến độ' ở s05 ('một file tiến độ', 'cập nhật file tiến độ') và s08."},
-  {"severity": "thap", "segment": "s09-tradeoff", "claim": "Theo bài giảng, phần đầu tư đó được thu hồi trong khoảng ba đến bốn phiên kế tiếp.",
-   "problem": "Ghi chú đầu kịch bản xếp '3–4 phiên' vào nhóm số liệu minh họa không có nghiên cứu, nhưng lời s09 không nói là minh họa (khác s01, s08); đồ thị cảnh 9 với điểm cắt cụ thể dễ bị hiểu là dữ liệu đo.",
-   "evidence": "L06 index.md dòng 141 (khẳng định không kèm nguồn); script.md dòng ghi chú đầu",
-   "fix": "Theo ước tính của bài giảng, không phải số đo, phần đầu tư đó được thu hồi trong khoảng ba đến bốn phiên kế tiếp. Dòng nguồn cảnh 9 đổi thành 'ước tính minh họa, L06'."},
-  {"severity": "thap", "segment": "s10-do-it-now", "claim": "Terminal title \"READY.md\": ## Danh sách chấp nhận khởi tạo",
-   "problem": "Bài giảng phân biệt 'danh sách sẵn sàng' (tài liệu lệnh chạy/test, s06 mục ba) với 'danh sách chấp nhận khởi tạo' (checklist xác nhận). Đặt tên file READY.md cho danh sách chấp nhận dễ làm người xem lẫn hai khái niệm vừa học ở s06-s07.",
-   "evidence": "L06 index.md dòng 69-90 và 114-123",
-   "fix": "Đổi title terminal thành \"INIT-CHECK.md\" (hoặc ACCEPTANCE.md), giữ READY.md cho tài liệu sẵn sàng."}
+  {"severity": "thap", "segment": "s08-nam-dau-ra-khoi-tao",
+   "claim": "Ba, danh sách sẵn sàng ghi lệnh cài, chạy, test và trạng thái hiện tại.",
+   "problem": "Thuật ngữ khái niệm trong docs/vi L06 là 'Danh sách kiểm tra sẵn sàng (Startup Readiness Checklist)'; kịch bản chỉ dùng dạng rút gọn 'danh sách sẵn sàng' (thân bài L06 cũng dùng dạng này nên không sai). Nên nói đủ tên một lần ở lần nhắc đầu để khớp thuật ngữ các tập sau.",
+   "evidence": "docs/vi/lectures/lecture-06-why-initialization-needs-its-own-phase/index.md dòng 55, 69, 71 (lhe@fe2c4eb)",
+   "fix": "Ba, danh sách kiểm tra sẵn sàng, ghi lệnh cài, chạy, test và trạng thái hiện tại."},
+  {"severity": "thap", "segment": "s10-hai-cach-cho-du-an-react",
+   "claim": "Lint cảnh báo: đoạn 10 có 105 từ đọc, khung 40–90.",
+   "problem": "Chỉ là cảnh báo lint (ok=true, errors rỗng), không phải lỗi `vua`; đoạn dài hơn các đoạn khác, có thể làm cảnh đồ thị dồn nhịp.",
+   "evidence": "data/review/P1-02-lint.json warnings[0]",
+   "fix": "Tùy chọn: rút câu 'Bài gọi đây là ví dụ thật nhưng không dẫn phép đo nào, nên hãy coi các con số dưới đây là minh họa.' thành 'Bài không dẫn phép đo nào, nên coi các con số dưới đây là minh họa.'"}
  ],
- "notes": "Kịch bản bám sát L06 HEAD, không phóng đại; các số phút/60% đã gắn nhãn minh họa ở s01, s08. Không mâu thuẫn P1-01 (câu kết P1-01 dẫn đúng sang tập này) và câu kết dẫn đúng P5-01, video đăng kế tiếp trong plan.json. Chỉ còn vài điểm nhỏ về thuật ngữ và nhãn minh họa ở s09."}
+ "notes": "Đúng flow F1, mở H6 (niềm tin phổ biến, s01), kết E6 (câu hỏi nối nội dung tập sau) như ghi ở đầu kịch bản và lint metrics. Lint ok, 1000 từ, 12 đoạn, không lỗi, chỉ một cảnh báo độ dài s10. Thuật ngữ khớp docs/vi L06 (khởi tạo/triển khai, luôn sẵn sàng bàn giao, bốn điều kiện, danh sách chấp nhận khởi tạo, hai chỉ số đo). Không phóng đại: 'Ví dụ thật' của L06 được nói rõ là không kèm phép đo, các số 20 phút/10 phút/dưới 3 phút/60%/3–4 phiên đều gắn nhãn minh họa ở lời và hình. Câu hỏi kết (agent trần vs harness tối giản) khớp tập đăng kế tiếp P5-01 theo data/schedule.json (P1-02 ngày 29/12, P5-01 ngày 30/12); không mâu thuẫn P1-01."}

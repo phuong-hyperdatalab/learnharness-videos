@@ -1,55 +1,39 @@
 {
   "role": "su-that",
-  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8", "dsh": "841f76d3c51966375ebed9b25512ebce4ac02079"},
+  "source_commits": {"lhe": "fe2c4eb", "dsh": "841f76d3c5"},
   "findings": [
     {
       "severity": "thap",
-      "segment": "s07-dsh-nen-tu-dong",
-      "claim": "ngưỡng mặc định là tám mươi phần trăm cửa sổ, hoặc sớm hơn nếu cần chừa chỗ cho câu trả lời",
-      "problem": "Đúng ý nhưng đơn giản hóa: ngưỡng là floor(min(W × 0.8, W − O − B)); ngoài trần đầu ra O còn khoảng đệm B = 65.536 token. Với cửa sổ mặc định 1M của adapter DeepSeek thì ngưỡng xấp xỉ 80% nên chấp nhận được; với cửa sổ nhỏ (vd. 128K) khoảng đệm mới là yếu tố quyết định.",
-      "evidence": "DSH-COMPACTION: .cache/sources/dsh/packages/compaction/compaction-basic/README.md dòng 64, 68-69; packages/llm/llm-deepseek/README.md dòng 61 (defaultContextWindow 1,000,000)",
-      "fix": "ngưỡng mặc định là tám mươi phần trăm cửa sổ, hoặc sớm hơn nếu cần chừa chỗ cho câu trả lời và một khoảng đệm an toàn."
+      "segment": "s04-cat-gon-ket-qua",
+      "claim": "Bản dsh dựng sẵn có gắn bộ cắt gọn, nên nó cắt ngắn những kết quả công cụ quá khổ trước.",
+      "problem": "Đúng ở HEAD, nhưng bằng chứng nằm ngoài các ref của video. README trong DSH-COMPACTION chỉ nói base bật tính năng nén mặc định và pruner chạy 'when the pruner is mounted'; việc base có mount pruner chỉ thấy trong packages/bundle/base/cordis.patch.yml.",
+      "evidence": "dsh@841f76d packages/bundle/base/cordis.patch.yml:445-452 (id tool-result-pruner, thresholdChars 8192); DSH-COMPACTION packages/compaction/compaction-basic/README.md:32 ('when the pruner is mounted'), :98; packages/compaction/README.md:12",
+      "fix": "Giữ câu như hiện tại (sự thật đúng). Có thể thêm cordis.patch.yml của bundle/base vào dòng nguồn ở đầu kịch bản, hoặc nói 'khi có gắn bộ cắt gọn, như bản dsh dựng sẵn'."
     },
     {
       "severity": "thap",
-      "segment": "s08-dsh-checkpoint",
-      "claim": "[hình] icon_doc 'checkpoint' với 7 mục: Yêu cầu và ý định, File và code, Lỗi và cách sửa, Việc còn lại, Đang làm, Bước tiếp theo, Bối cảnh then chốt",
-      "problem": "Khung tóm tắt của dsh có 8 mục; hình trình bày như danh sách đầy đủ nhưng thiếu 'Key Technical Concepts' (mục thứ 2). Lời đọc liệt kê không đầy đủ nhưng không tự nhận là đủ nên không sai.",
-      "evidence": "DSH-COMPACTION: packages/compaction/compaction-basic/README.md dòng 208-232",
-      "fix": "Thêm mục 'Khái niệm kỹ thuật' vào hình, ngay sau 'Yêu cầu và ý định'."
+      "segment": "s04-cat-gon-ket-qua",
+      "claim": "[Hình] Kéo cắt chạy qua khối \"kết quả công cụ\" to, khối co lại còn một phần ba.",
+      "problem": "Tỉ lệ 'một phần ba' không có nguồn. Mặc định pruner cắt mọi kết quả dài hơn 8.192 ký tự xuống còn 4.096 ký tự đầu, 1.024 ký tự cuối và một dấu đánh dấu, tức là co về cỡ cố định chứ không theo tỉ lệ. Với khối 'khổng lồ' thì khối còn lại nhỏ hơn một phần ba rất nhiều.",
+      "evidence": "DSH-COMPACTION packages/compaction/compaction-tool-result-pruner/README.md:48, :52-54",
+      "fix": "Cho khối co về một kích thước nhỏ cố định, nhãn nhỏ 'giữ 4.096 ký tự đầu + 1.024 ký tự cuối', hoặc bỏ tỉ lệ."
     },
     {
       "severity": "thap",
-      "segment": "s08-dsh-checkpoint",
-      "claim": "và mỗi lần nén tốn thêm một lượt gọi mô hình",
-      "problem": "Hơi tuyệt đối: nếu bước cắt gọn kết quả công cụ đã đủ thì không cần gọi mô hình; ngược lại các lần thử lại có thể tốn hơn một lượt.",
-      "evidence": "DSH-COMPACTION: packages/compaction/compaction-basic/README.md dòng 12 ('one extra model request'), dòng 98 (trimming makes no model call, can skip the summary), dòng 244 (retries can pay more than once)",
-      "fix": "và mỗi lần tóm tắt tốn thêm một lượt gọi mô hình."
+      "segment": "s01-muoi-sau-phan-tram",
+      "claim": "[Hình] Toàn bộ phần bên trái co lại thành một thẻ vàng nhỏ \"tóm tắt\".",
+      "problem": "Nén chỉ thay đoạn cân bằng cũ nhất. Lời nhắc hệ thống ban đầu luôn nằm ngoài vùng nén, nên không phải 'toàn bộ' phần trước đuôi co lại. s05 mô tả đúng chuyện này, chỉ có hình ở s01 hơi phóng đại.",
+      "evidence": "DSH-COMPACTION packages/compaction/compaction-basic/README.md:84, :123 ('the range must exclude the initial system message'), :137",
+      "fix": "Giữ một khối nhỏ đầu thanh nhãn 'system prompt' không bị co, phần lịch sử cũ còn lại co thành thẻ 'tóm tắt'."
     },
     {
       "severity": "thap",
-      "segment": "s04-context-anxiety",
-      "claim": "Anthropic gọi đây là context anxiety, tạm hiểu là lo lắng ngữ cảnh.",
-      "problem": "L05 dòng 20 nói vậy và bài Anthropic (đã mở, 24/3/2026) có dùng thuật ngữ, nhưng bài không nói Anthropic đặt ra tên này. Câu 'Anthropic gọi' vẫn đúng nghĩa đen; chỉ lưu ý không nên nói là Anthropic đặt tên.",
-      "evidence": "L05: docs/vi/lectures/lecture-05-why-long-running-tasks-lose-continuity/index.md dòng 20, 57; URL https://www.anthropic.com/engineering/harness-design-long-running-apps (đã mở)",
-      "fix": "Giữ nguyên, hoặc: 'Anthropic dùng tên context anxiety, tạm hiểu là lo lắng ngữ cảnh.'"
-    },
-    {
-      "severity": "thap",
-      "segment": "s02-cua-so-huu-han",
-      "claim": "và những thứ đó phình nhanh hơn cửa sổ",
-      "problem": "Nguồn nói phình nhanh hơn tốc độ cửa sổ được mở rộng (qua các thế hệ mô hình), không phải nhanh hơn cửa sổ.",
-      "evidence": "L05: index.md dòng 16",
-      "fix": "và những thứ đó phình nhanh hơn tốc độ cửa sổ được mở rộng."
-    },
-    {
-      "severity": "thap",
-      "segment": "s03-cai-gi-va-vi-sao",
-      "claim": "Mỗi lần sang phiên mới, trôi dạt lại tích thêm.",
-      "problem": "Nguồn có điều kiện 'không kiểm soát' thì trôi dạt mới tích tụ; kịch bản bỏ điều kiện này.",
-      "evidence": "L05: index.md dòng 56",
-      "fix": "Mỗi lần sang phiên mới lại sinh thêm trôi dạt, và nếu không kiểm soát, nó tích tụ dần."
+      "segment": "s08-lo-lang-ngu-canh",
+      "claim": "Nén không xóa được chứng này, vì agent vẫn biết ngữ cảnh từng rất lớn.",
+      "problem": "Có nguồn ở L05 dòng 140. Bài gốc của Anthropic chỉ nói nén 'doesn't give the agent a clean slate', nên lo lắng ngữ cảnh vẫn có thể còn. Phần giải thích 'agent biết ngữ cảnh từng rất lớn' là diễn giải của bài giảng. Ví dụ thí sinh tô bừa trắc nghiệm cũng là so sánh của bài giảng (dòng 136). Cảnh dẫn 'Anthropic, dẫn trong L05' nên chấp nhận được, chỉ cần tránh gán phần diễn giải cho Anthropic.",
+      "evidence": "L05 docs/vi/lectures/lecture-05-why-long-running-tasks-lose-continuity/index.md:20, :136, :140; https://www.anthropic.com/engineering/harness-design-long-running-apps (đã mở, đăng 24/3/2026: compaction 'doesn't give the agent a clean slate, which means context anxiety can still persist')",
+      "fix": "'Nén không xóa được chứng này, vì agent không được bắt đầu lại với đầu óc sạch.' Hoặc giữ nguyên câu nhưng thêm 'theo bài giảng'."
     }
   ],
-  "notes": "Không có phát hiện cao hay vừa; mục 16% của W − O ở vòng trước đã được sửa đúng (compaction-basic/README.md dòng 64, 70). Các con số và trích dẫn còn lại đều truy được: 128K/200K/1M, hai lối nén/đặt lại (L05 dòng 16, 53, 58), cái gì/vì sao (dòng 18), context anxiety, ví von phòng thi, Sonnet 4.5/Opus 4.5 (dòng 20, 136-146; đã mở URL Anthropic ngày 24/3/2026, xác nhận Sonnet 4.5 cần reset, Opus 4.5 gần như hết hành vi), bốn công cụ bàn giao, chi phí tái thiết lập, ngưỡng 60% (dòng 55, 74-132); dsh bật nén mặc định, pruner và /compact có trong base (packages/bundle/base/cordis.patch.yml dòng 367-373, 447-448), nén và thử lại khi tràn, /compact chỉ khi rảnh, khung checkpoint, không giảm system prompt/công cụ (compaction-basic/README.md dòng 12, 94, 98, 208-232)."
+  "notes": "Mọi con số và tên trong lời đọc đều truy được về ref ở HEAD: 16% của W−O, ngưỡng floor(min(0,8W, W−O−B)), B = 65.536, khung tám mục, gộp checkpoint cũ, một lượt gọi mô hình mỗi lần tóm tắt, giới hạn system prompt/công cụ/lời gọi khổng lồ (compaction-basic README dòng 12, 64-80, 98, 210-239); 60%, PROGRESS/DECISIONS/git/AGENTS.md, Sonnet 4.5 và Opus 4.5 (L05 dòng 16-20, 53-58, 74-132, 144; đã đối chiếu bài Anthropic). Developer preview có ở dsh README.md:11-13. Số minh họa (1M, 20/45/70%) và các mẫu giả định đều đã được ghi rõ là minh họa. Không có phát hiện mức cao; bốn mục thấp chủ yếu nằm ở cột hình."
 }

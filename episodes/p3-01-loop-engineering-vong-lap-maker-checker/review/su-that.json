@@ -4,20 +4,20 @@
   "findings": [
     {
       "severity": "thap",
-      "segment": "s08-autoresearch",
-      "claim": "Vòng đầu trên nanochat giảm thời gian huấn luyện từ hai phẩy không hai giờ xuống một phẩy tám mươi giờ, khoảng mười phẩy chín phần trăm.",
-      "problem": "Số liệu đúng (2,02 → 1,80 giờ, 8×H100, ~10,9%; tự tính (2,02−1,80)/2,02 = 10,89%). Nhưng câu đặt ngay sau mô tả vòng 5 phút dễ khiến người nghe hiểu kết quả đến từ đúng repo autoresearch công khai; nguồn nói Karpathy chạy một phiên bản riêng của autoresearch khoảng hai ngày cho vòng nanochat này.",
-      "evidence": "L13 docs/vi/lectures/lecture-13-loop-engineering/index.md dòng 346 (phiên bản riêng, khoảng hai ngày) và dòng 378 (2,02 → 1,80 giờ, ~10,9%); bản en cùng dòng 346, 378",
-      "fix": "Karpathy chạy một phiên bản riêng của vòng lặp này khoảng hai ngày trên nanochat: thời gian huấn luyện giảm từ hai phẩy không hai giờ xuống một phẩy tám mươi giờ, khoảng mười phẩy chín phần trăm."
+      "segment": "s05-outside-loop",
+      "claim": "Boris Cherny, người phụ trách Claude Code, kể rằng trong hơn ba mươi ngày anh merge hai trăm năm mươi chín PR, mọi dòng do Claude Code viết.",
+      "problem": "Đúng số liệu nhưng rút gọn nguồn: bài giảng ghi mọi dòng do 'Claude Code + Opus 4.5' viết, trong báo cáo cá nhân ngày 27-12-2025. Bỏ mô hình không sai, nhưng nên giữ để khớp trích dẫn.",
+      "evidence": "L13: .cache/sources/lhe/docs/vi/lectures/lecture-13-loop-engineering/index.md dòng 93 (trưởng phòng Claude Code tại Anthropic), dòng 99 (hơn 30 ngày, 259 PR, Claude Code + Opus 4.5), dòng 270",
+      "fix": "... mọi dòng do Claude Code chạy Opus bốn phẩy năm viết."
     },
     {
       "severity": "thap",
-      "segment": "s05-outside-loop",
-      "claim": "Boris Cherny, người phụ trách Claude Code, kể rằng trong hơn ba mươi ngày anh merge hai trăm năm mươi chín PR, mọi dòng do Claude Code viết.",
-      "problem": "Đúng ý nguồn, nhưng nguồn ghi mọi dòng do 'Claude Code + Opus 4.5' viết, và bản gốc tiếng Anh là 'over 30 days' (trong khoảng 30 ngày), bản vi dịch thành 'hơn 30 ngày'. Không sai, chỉ nên khớp sát hơn.",
-      "evidence": "L13 docs/vi/.../index.md dòng 99 và 270; docs/en/.../index.md dòng 99 ('over 30 days he landed 259 PRs ... Claude Code + Opus 4.5'), báo cáo ngày 27/12/2025",
-      "fix": "Boris Cherny, người phụ trách Claude Code, kể rằng trong ba mươi ngày anh merge hai trăm năm mươi chín PR, mọi dòng do Claude Code chạy Opus 4.5 viết."
+      "segment": "s08-autoresearch",
+      "claim": "Khoảng mười hai thí nghiệm mỗi giờ. Vòng đầu trên nanochat giảm thời gian huấn luyện từ hai phẩy không hai giờ xuống một phẩy tám mươi giờ, khoảng mười phẩy chín phần trăm.",
+      "problem": "Số liệu khớp nguồn (2,02 → 1,80 giờ trên 8×H100, ~10,9%; tự tính lại (2,02−1,80)/2,02 ≈ 10,9%). Tuy vậy nguồn ghi 12 thí nghiệm/giờ là ước tính của README, và kết quả nanochat đến từ một phiên bản riêng của autoresearch Karpathy chạy khoảng hai ngày; lời đọc trình bày như kết quả trực tiếp của vòng lặp vừa mô tả.",
+      "evidence": "L13 index.md dòng 296 (tháng 3/2026, ~630 dòng, 5 phút), dòng 346 (README ước tính ~12/giờ; phiên bản riêng chạy ~2 ngày cho vòng nanochat), dòng 378 (2,02 → 1,80 giờ, ~10,9%)",
+      "fix": "README ước tính khoảng mười hai thí nghiệm mỗi giờ. Karpathy chạy một phiên bản riêng của vòng lặp này khoảng hai ngày cho nanochat, và vòng đầu giảm thời gian huấn luyện từ hai phẩy không hai giờ xuống một phẩy tám mươi giờ, khoảng mười phẩy chín phần trăm."
     }
   ],
-  "notes": "Đã đối chiếu mọi con số, ngày tháng, tên người và lệnh trong lời đọc và cột hình với L13 ở HEAD fe2c4eb (bản vi và en): /goal đầu 2026 (dòng 18, 49, 58: Codex cần bật thủ công), /loop 15m và /loop 10m (dòng 77, 198), Osmani 7/6/2026 Google Chrome (dòng 95), sáu nguyên thủy (dòng 150-245), ba cách tách maker/checker (dòng 284-288), autoresearch 03/2026, ~630 dòng, 5 phút, ~12 thí nghiệm/giờ (dòng 296, 305, 346), 2,02 → 1,80 giờ ~10,9% (dòng 378), bốn chi phí thầm lặng (dòng 392-406), 'ít nhất hai lần một tuần' (dòng 414). Không có phát hiện cao hay vừa; hai phát hiện thấp chỉ là làm câu sát nguồn hơn."
+  "notes": "Mọi con số, ngày tháng, tên người và tên sản phẩm (đầu 2026 cho /goal, Codex cần bật thủ công, Osmani 7/6/2026, Cherny 259 PR, autoresearch 3/2026, ~630 dòng, 5 phút, 12 thí nghiệm/giờ, 2,02→1,80 giờ, ~10,9%, lệnh /loop 15m, git reset HEAD~1) đều truy được về L13 ở HEAD fe2c4eb; câu kết về Dự án 7 khớp docs/vi/projects/project-07-loop-engineering-first-loop/index.md dòng 11. Không có phát hiện cao; hai mục thấp chỉ là làm rõ nguồn gốc."
 }

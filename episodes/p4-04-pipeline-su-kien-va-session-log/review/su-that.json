@@ -5,43 +5,43 @@
     {
       "severity": "vua",
       "segment": "s05-waterfall",
-      "claim": "Muốn biết ai phát và ai nghe sự kiện nào, mở bảng producer và consumer trong thư mục docs. Bảng sinh tự động, ở commit tôi đọc có 112 sự kiện.",
-      "problem": "Con số 112 đúng (đếm 112 dòng trong khối BEGIN/END GENERATED event-producer-consumer:events), nhưng bảng chỉ liệt kê sự kiện Cordis do harness khai báo (agent/*, tools/*, fs/*, session/event...). Các sự kiện session vừa kể ở s04 (turn/start, step/start, user/message, tool/call, tool/result...) không có dòng riêng trong bảng, nên 'ai phát và ai nghe sự kiện nào' + '112 sự kiện' dễ khiến người xem tưởng bảng gồm cả chúng.",
-      "evidence": "DSH-EVENTS .cache/sources/dsh/docs/event-producer-consumer.md dòng 1-2 (generated), dòng 10-125 (112 dòng sự kiện), dòng 152; grep '`turn/start`', '`tool/call`', '`user/message`' không có trong file; session events đi qua `session/event` dòng 88.",
-      "fix": "Muốn biết ai phát và ai nghe từng sự kiện agent và năng lực, mở bảng producer và consumer trong thư mục docs. Bảng sinh tự động, ở commit tôi đọc có 112 sự kiện; các sự kiện session thì đi chung qua một kênh tên session/event."
+      "claim": "Nhiều sự kiện agent là dạng waterfall.",
+      "problem": "Sai về tỉ lệ: trong bảng producer/consumer, các sự kiện agent/* khai báo chỉ có agent/pre-step và agent/request-error là waterfall (cộng agent/request đã deprecated, không khai báo); còn lại agent/assistant-stream, agent/created, agent/disposed, agent/error, agent/inbox/*, agent/status là emit, agent/turn-stopping và agent/created là serial. Tài liệu kiến trúc liệt kê waterfall gồm agent/pre-step, agent/request, llm/stream và ba sự kiện tools/*, tức phần lớn waterfall nằm ngoài agent/*.",
+      "evidence": "DSH-ARCH docs/architecture.md:112; DSH-EVENTS docs/event-producer-consumer.md:15-25 (cột Mode), :73 (agent/request undeclared)",
+      "fix": "Một số sự kiện quan trọng là dạng waterfall, như sự kiện trước bước và ba sự kiện của tool."
     },
     {
       "severity": "thap",
       "segment": "s06-pipeline-tool",
-      "claim": "Sau đó là ba waterfall nối nhau. ... Tiếp theo là các guard, rồi waterfall bọc quanh lần chạy",
-      "problem": "'Nối nhau' mâu thuẫn nhẹ với câu sau: nguồn đặt guard đơn điệu giữa waterfall pre-execute và execute, nên ba waterfall không liền nhau.",
-      "evidence": "DSH-TOOLPIPE .cache/sources/dsh/docs/tool-execution-pipeline.md dòng 6 ('The tools/pre-execute waterfall runs first, monotonic guards run next, and the tools/execute and tools/post-execute waterfalls follow'), dòng 14, 34-35.",
-      "fix": "Sau đó lời gọi đi qua ba waterfall, xen giữa là các guard."
+      "claim": "ngữ cảnh thêm vào thì được ghi thành tin nhắn riêng ngay sau.",
+      "problem": "Thiếu chính xác: additionalContexts được xếp hàng FIFO theo lô và chèn thành user/message sau khi cả lô tool đã ghi xong tool/result, không phải ngay sau từng kết quả.",
+      "evidence": "DSH-TOOLPIPE docs/tool-execution-pipeline.md:26, :28, :60-61",
+      "fix": "ngữ cảnh thêm vào thì được ghi thành tin nhắn riêng, sau khi mọi kết quả tool của lượt gọi đó đã được ghi."
     },
     {
       "severity": "thap",
-      "segment": "s06-pipeline-tool",
-      "claim": "Cuối cùng chỉ một kết quả được ghi vào log, và đó là thứ duy nhất mô hình thấy.",
-      "problem": "Nguồn nói tool/result là 'single model-facing outcome' của lời gọi; nhưng ngữ cảnh do post-execute thêm vào cũng tới mô hình dưới dạng user/message sau kết quả. 'Thứ duy nhất mô hình thấy' rộng hơn nguồn và lệch với câu ngay trước ('thêm ngữ cảnh').",
-      "evidence": "DSH-TOOLPIPE tool-execution-pipeline.md dòng 26 (additionalContexts injected user/message after recorded tool results), dòng 27 ('single model-facing outcome').",
-      "fix": "Cuối cùng chỉ một kết quả được ghi vào log, và đó là kết quả duy nhất của lời gọi mà mô hình thấy."
+      "segment": "s08-mot-log-nhieu-cong-dung",
+      "claim": "Tài liệu dặn người viết SDK: cần dữ liệu để phát lại thì đọc sự kiện session, đừng đọc luồng trực tiếp.",
+      "problem": "Nguồn nói 'SDK users' (người dùng SDK), không phải người viết SDK; và nói agent/* là API phối hợp trực tiếp, không trực tiếp cấm đọc.",
+      "evidence": "DSH-LIFECYCLE docs/agent-lifecycle.md:90",
+      "fix": "Tài liệu dặn người dùng SDK: cần dữ liệu để phát lại thì đọc sự kiện session; các sự kiện agent chỉ dùng để phối hợp lúc đang chạy."
     },
     {
       "severity": "thap",
       "segment": "s03-ba-loai-su-kien",
-      "claim": "Mọi thứ trong dsh đi qua sự kiện, và sự kiện chia ba loại.",
-      "problem": "Nguồn không nói 'mọi thứ đi qua sự kiện'; nguồn nói mọi phần là plugin (dòng 9) và sự kiện cung cấp điểm mở rộng trong ba miền (dòng 71). Còn có service trên ctx (ctx.tools, ctx.llm...). Phóng đại nhẹ.",
-      "evidence": "DSH-ARCH .cache/sources/dsh/docs/architecture.md dòng 9, 71-75, bảng dòng 154-175.",
-      "fix": "Điểm mở rộng của dsh là sự kiện, và sự kiện chia ba loại."
+      "claim": "Điểm mở rộng của dsh là sự kiện, và sự kiện chia ba loại.",
+      "problem": "Hơi tuyệt đối: nguồn nói sự kiện cung cấp điểm mở rộng ở ba miền, nhưng dsh còn mở rộng qua plugin, service và seam (Cordis, Capability seams, bảng 'Where new behavior goes').",
+      "evidence": "DSH-ARCH docs/architecture.md:9-11, :71, :142-175",
+      "fix": "Một cách mở rộng chính của dsh là sự kiện, và sự kiện chia ba loại."
     },
     {
       "severity": "thap",
       "segment": "s09-danh-doi",
-      "claim": "nếu tiến trình chết đột ngột trước khi một lần gọi mô hình kết thúc, lần thử dở đó không để lại dấu vết.",
-      "problem": "Nguồn nói chính xác hơn: không còn luồng stream bền của lần thử (no durable attempt stream). Các sự kiện ghi trước đó (turn/start, step/start, user/message, request/header) vẫn còn trong log, nên 'không để lại dấu vết' hơi mạnh.",
-      "evidence": "DSH-ARCH architecture.md dòng 132; DSH-LIFECYCLE .cache/sources/dsh/docs/agent-lifecycle.md dòng 84.",
-      "fix": "nếu tiến trình chết đột ngột trước khi một lần gọi mô hình kết thúc, luồng stream của lần thử dở đó không được lưu lại."
+      "claim": "Listener của waterfall phải nhớ chuyển tiếp, nếu không các listener phía sau sẽ không chạy.",
+      "problem": "Nguồn chỉ nói listener phải gọi next() để ủy quyền; hệ quả 'listener phía sau không chạy' là suy luận từ ngữ nghĩa waterfall, không được ghi rõ. Chấp nhận được nếu giữ, nên nói nhẹ hơn.",
+      "evidence": "DSH-ARCH docs/architecture.md:112",
+      "fix": "Listener của waterfall phải nhớ gọi next để chuyển tiếp; quên bước này là chuỗi bị cắt ngang."
     }
   ],
-  "notes": "Đã đối chiếu từng ý với 4 ref ở dsh@841f76d (HEAD): định nghĩa step/turn (architecture.md:87), ba miền sự kiện (:73-75), thứ tự ghi log trong lượt (:90-111, agent-lifecycle.md:24-80), waterfall/next()/turn-stopping serial (:112), compaction-basic dùng agent/pre-step (agent-lifecycle.md:86), pipeline tool và mặc định từ chối (tool-execution-pipeline.md:11-27), luật Model-visible means logged (:136), fork/resume/transcript/telemetry/persistence và JSONL không đổi tên/xóa (:132-134), lời dặn SDK (agent-lifecycle.md:90), số 112 sự kiện (đếm được). Không có phát hiện cao; ví dụ mở đầu đã gắn chip 'ví dụ giả định'; câu kết dẫn đúng P5-03."
+  "notes": "Đã đối chiếu mọi tên sự kiện, thứ tự turn/step, luật 'Model-visible means logged', pipeline tool, định dạng session.jsonl/session.vN.jsonl và con số 112 sự kiện khai báo (đếm lại ở dsh@841f76d, khớp) với 4 ref ở HEAD; 'developer preview' có ở README.md:11-13 của dsh. Không có phát hiện cao; một mục vừa về câu 'nhiều sự kiện agent là waterfall' nên sửa. Cảnh s01 là ví dụ giả định, đã có chip trên hình."
 }

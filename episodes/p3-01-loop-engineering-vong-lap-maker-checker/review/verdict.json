@@ -1,9 +1,9 @@
 {
  "code": "P3-01",
  "verdict": "pass",
- "summary": "Vong 1: 0 cao. 1 vua (su-pham s09: 'hieu biet muc dan'/'buong tay nhan thuc' lech ten docs/vi 'thoi rua hieu biet'/'dau hang nhan thuc') chap nhan: khong sai nghia, chi la cach goi khi doc, moi ten deu kem dinh nghia ngay sau; nen can chinh khi tien sua. 6 thap (nanochat la ban rieng ~2 ngay, Cherny 27/12/2025 + Opus 4.5, 4 loai vong lap, thang 5 cap, cau danh doi cuoi phan, 'gan nhu luon') la tuy chon.",
- "reviewed_at": "2026-12-02T10:20:19+00:00",
- "script_sha256": "acd2d28645832216cfb71314f74cb94c4fb3d59558b3fc560ac2535e67235598",
+ "summary": "Pass: 0 cao, 0 vua. 4 reviewer (nguon, su-that, su-pham; dsh khong ap dung) chi co phat hien thap, gop trung con 8: Cherny bo 'Opus 4.5' va moc 27/12/2025 (nguon+su-that); ket qua nanochat 2,02->1,80h den tu ban rieng chay ~2 ngay, 12 thi nghiem/gio la uoc tinh README (nguon+su-that); /goal bo nhanh het ngan sach; s10 thieu buoc dat lich chay hang ngay (de danh P5-07); luoc vong lap theo su kien; thieu cau danh doi cuoi moi phan; 'gan nhu luon' nen bam cach noi kinh nghiem. Tat ca so lieu khop L13 HEAD fe2c4eb, drift 0. Muc thap co the sua tuy chon truoc long tieng.",
+ "reviewed_at": "2026-12-02T10:26:02+00:00",
+ "script_sha256": "76a0fd3009ac9a95474c21b0c3088cddf073e4136f77d3f363349d7404932006",
  "refs": [
   "L13"
  ],

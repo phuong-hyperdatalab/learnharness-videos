@@ -1,9 +1,9 @@
 {
  "code": "P4-04",
  "verdict": "pass",
- "summary": "Vong 1: 0 cao, 2 vua chap nhan: s06 'thu duy nhat mo hinh thay' (3 reviewer cung neu) dung o muc ket qua cua loi goi, nguon goi tool/result la single model-facing outcome; s05 so 112 dung (dem duoc), chi la pham vi bang. Khuyen nghi tuy chon khi long tieng: s06 doi thanh 'ket qua duy nhat cua loi goi ma mo hinh thay; ngu canh them vao ghi thanh tin nhan rieng ngay sau'; s05 them 'duoc khai bao'; s09 'luong stream cua lan thu do khong duoc luu'. Con lai muc thap.",
- "reviewed_at": "2026-12-02T10:20:09+00:00",
- "script_sha256": "58488a61aabb4915c31b4ea12443b75809399b34e2e4f2516a0d05421b3f45bd",
+ "summary": "Pass: 0 cao, 1 vua, cac muc thap. Vua (su-that, s05 'Nhieu su kien agent la waterfall'): chap nhan vi chi la luong tu khong chinh xac; co che dung (architecture.md:112 liet ke agent/pre-step, agent/request la waterfall, next(), agent/turn-stopping serial) va cau ngay sau dua dung vi du; lan sua sau nen doi thanh 'Mot so su kien quan trong la waterfall, nhu su kien truoc buoc va ba su kien cua tool'. Thap gop trung: s06 'ngay sau' -> sau ca lo tool/result (nguon+su-that+dsh); s08 file the he moi chi khi mo de ghi (JSONL); s08 'nguoi dung SDK'; s03 su kien la mot cach mo rong chinh; s09 next; noi thuat ngu waterfall/nhat ky phien voi P4-02; giai thich request header. dsh drift 0 commit (841f76d). Chua dang YouTube.",
+ "reviewed_at": "2026-12-02T10:25:31+00:00",
+ "script_sha256": "5009c61c94254c46c28b3d4ad91eb582489d23fbb4a66ec3608a45f470099230",
  "refs": [
   "DSH-ARCH",
   "DSH-EVENTS",

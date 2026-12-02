@@ -3,21 +3,29 @@
   "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
   "findings": [
     {
-      "severity": "vua",
+      "severity": "thap",
       "segment": "s09-anthropic-daw",
-      "claim": "Báo cáo tháng ba năm hai nghìn không trăm hai mươi sáu của Anthropic dựng một phần mềm làm nhạc DAW chạy trên trình duyệt, với Opus 4.6. ... Mỗi vòng QA chỉ khoảng ba đến bốn đô, và evaluator bấm thử ứng dụng thật qua Playwright.",
-      "problem": "Gộp hai bản thí nghiệm. Ở HEAD, bài nói rõ bảng số liệu là bản cập nhật chạy Opus 4.6 đã BỎ cấu trúc sprint (builder làm liên tục, evaluator xem sau mỗi vòng build), còn phần mô tả vai (evaluator dùng Playwright MCP, chấm từng sprint theo 4 chiều có ngưỡng cứng) là của bản đầu cho Opus 4.5. Kịch bản bỏ sót ý này; đặt ngay sau s08 (sprint contract) nên người xem dễ hiểu nhầm là lần chạy 124,70 đô dùng sprint contract, và gắn Playwright vào lần chạy Opus 4.6.",
-      "evidence": "L11 @fe2c4eb: docs/vi/lectures/lecture-11-why-observability-belongs-inside-the-harness/index.md dòng 125 (bản đầu Opus 4.5 dùng sprint; bản cập nhật Opus 4.6 bỏ cấu trúc sprint; bảng là bản cập nhật) và dòng 138 (mô tả vai ứng với bản đầu), dòng 144 (Playwright MCP). Bản en cùng commit dòng 125, 144 nói giống hệt.",
-      "fix": "Còn đây là số liệu thật. Báo cáo tháng ba năm hai nghìn không trăm hai mươi sáu của Anthropic chạy lại thí nghiệm ba agent dựng một phần mềm làm nhạc DAW trên trình duyệt, lần này với Opus 4.6 và bỏ cấu trúc sprint: builder làm liên tục, evaluator kiểm sau mỗi vòng build. ... Mỗi vòng QA chỉ khoảng ba đến bốn đô. Ở bản đầu, evaluator dùng Playwright bấm thử ứng dụng thật như người dùng. (Hoặc bỏ cụm Playwright khỏi câu nói về lần chạy Opus 4.6.)"
+      "claim": "Nhưng phiên bản evaluator đầu tiên hay thấy lỗi rồi tự thuyết phục mình cho qua.",
+      "problem": "Hơi mạnh hơn nguồn: bài ở HEAD nói phiên bản đầu 'có thể' phát hiện vấn đề rồi tự thuyết phục rằng không nghiêm trọng, không nói là 'hay' (thường xuyên).",
+      "evidence": "L11 @fe2c4eb docs/vi/lectures/lecture-11-why-observability-belongs-inside-the-harness/index.md dòng 148 (bản en dòng 148 tương ứng)",
+      "fix": "Nhưng phiên bản evaluator đầu tiên có lúc thấy lỗi hợp lý rồi lại tự thuyết phục mình rằng lỗi đó không nghiêm trọng và cho qua."
     },
     {
       "severity": "thap",
       "segment": "s09-anthropic-daw",
-      "claim": "Đánh đổi là thêm vòng kiểm tra, đổi lại là lỗi có tên, có chỗ, sửa được.",
-      "problem": "Bỏ sót ví dụ bằng chứng cụ thể mà bài dùng để minh họa điểm này: phản hồi QA vòng 1 chỉ ra clip không kéo được, thiếu panel nhạc cụ, thiếu trình chỉnh hiệu ứng. Không sai, nhưng một câu tóm ví dụ này sẽ làm câu kết của đoạn có căn cứ hơn.",
-      "evidence": "L11 @fe2c4eb: docs/vi/lectures/lecture-11-why-observability-belongs-inside-the-harness/index.md dòng 146.",
-      "fix": "Tùy chọn: thêm 'Ví dụ, QA vòng đầu chỉ ra clip chưa kéo được và chưa có panel nhạc cụ, không phải câu cảm giác không ổn.'"
+      "claim": "Ở bản đầu của thí nghiệm, evaluator dùng Playwright bấm thử ứng dụng thật như người dùng.",
+      "problem": "Bỏ sót ý ở HEAD: evaluator chấm bốn chiều (độ sâu sản phẩm, chức năng, thiết kế trực quan, chất lượng code), mỗi chiều có ngưỡng cứng, và kết quả sau vài vòng chỉnh prompt là điểm evaluator trở nên đáng tin. Đây là cầu nối tự nhiên sang rubric ở s08; không bắt buộc nhưng làm đoạn này khớp hơn với luận điểm của bài.",
+      "evidence": "L11 @fe2c4eb docs/vi/lectures/.../index.md dòng 144, 148",
+      "fix": "Có thể thêm: 'Nó chấm bốn chiều, mỗi chiều có ngưỡng cứng; chiều nào chưa đạt thì vòng đó fail.' và kết bằng 'Sau vài vòng chỉnh như vậy, điểm của evaluator mới đáng tin.'"
+    },
+    {
+      "severity": "thap",
+      "segment": "s03-four-costs",
+      "claim": "Bốn, khi bàn giao, phiên sau phải chẩn đoán lại mọi thứ từ đầu.",
+      "problem": "Bỏ sót nửa sau của ý ở HEAD (được thêm trong đợt sửa a9342ff): bản ghi tiến độ và xác minh được quản lý phiên bản cung cấp trạng thái kiểm tra được cho phiên sau. Ý này cũng nối sang P4-04/P5-03 về session log.",
+      "evidence": "L11 @fe2c4eb docs/vi/lectures/.../index.md dòng 24",
+      "fix": "Bốn, khi bàn giao, phiên sau phải đọc lại code, chạy lại lệnh, chẩn đoán lại từ đầu; bản ghi tiến độ và kết quả xác minh lưu trong repo mới cho phiên sau một trạng thái kiểm tra được."
     }
   ],
-  "notes": "drift --video P2-04: 0 commit mới từ pin; HEAD lhe = pin = fe2c4eb, trùng commit kịch bản ghi. Đã đối chiếu từng đoạn s01–s10 với index.md vi và en ở HEAD (bản vi khớp bản en, kể cả số liệu DAW sau đợt sửa a9342ff): mọi số liệu và ý còn đúng; chỉ một chỗ gộp bản Opus 4.5/4.6 ở s09 cần nói rõ."
+  "notes": "drift --video P2-04: 0 commit mới từ pin ở mọi nguồn; HEAD lhe = fe2c4eb, trùng commit ghi trong kịch bản, nên không có ref bị đổi để diff. Đối chiếu từng đoạn s01-s10 với L11 bản vi và en ở HEAD: mọi số liệu (20 phút, 3-4 vòng/45 phút, 15 phút, 2.1:1 vs 4.5:1, bảng DAW Opus 4.6 tổng 3 giờ 50 phút/$124.70, bản đầu Opus 4.5 có sprint và Playwright) đều còn đúng; chỉ có ba gợi ý mức thấp."
 }

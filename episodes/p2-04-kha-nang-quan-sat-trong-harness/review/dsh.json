@@ -1,3 +1,3 @@
 {"role": "dsh", "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
  "findings": [],
- "notes": "không áp dụng: P2-04 chỉ có ref L11 (nguồn lhe), không có ref thuộc dsh/installer/flow/map. Kịch bản chỉ nhắc DeepSeek Harness ở câu dẫn sang video sau (pipeline sự kiện và session log), không có lệnh, gói, khoá cấu hình hay phiên bản nào cần đối chiếu."}
+ "notes": "không áp dụng: P2-04 chỉ có ref L11 (nguồn lhe) trong plan.json, không có ref thuộc dsh/installer/flow/map. Kịch bản chỉ nhắc DeepSeek Harness ở câu dẫn sang video sau (P4-04, pipeline sự kiện và session log), không có lệnh, tên gói, sự kiện, khoá cấu hình hay phiên bản dsh nào cần đối chiếu, và không hướng dẫn cài đặt."}

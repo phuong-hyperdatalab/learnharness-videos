@@ -1,19 +1,14 @@
 {"role": "su-pham", "source_commits": {"lhe": "fe2c4eb"},
  "findings": [
-  {"severity": "vua", "segment": "s09-silent-costs",
-   "claim": "Hiểu biết mục dần: code về càng nhanh, bạn càng xa codebase ... Buông tay nhận thức: nhận gì cũng gật",
-   "problem": "Thuật ngữ lệch bản dịch docs/vi: docs/vi gọi là 'sự thối rữa hiểu biết' và 'sự đầu hàng nhận thức'. Người xem đọc bài giảng tiếng Việt sẽ không khớp tên. Áp dụng cho cả nhãn thẻ ở dòng hình ảnh Cảnh 9.",
-   "evidence": "L13 docs/vi/lectures/lecture-13-loop-engineering/index.md dòng 148, 396, 400",
-   "fix": "Dùng tên theo docs/vi, có thể kèm nghĩa ngắn: 'Thối rữa hiểu biết: code về càng nhanh, bạn càng xa codebase...' và 'Đầu hàng nhận thức: nhận gì cũng gật...'; sửa nhãn thẻ Cảnh 9 tương ứng."},
   {"severity": "thap", "segment": "s02-goal, s03-four-stages, s04-goal-vs-loop, s05-outside-loop, s07-maker-checker, s08-autoresearch",
    "claim": "(câu cuối mỗi phần)",
-   "problem": "STYLE_GUIDE mục 6 yêu cầu kết mỗi phần bằng một câu đánh đổi; chỉ s06 ('Agent quên, repo thì không') và s09 có câu kiểu này, các phần khác kết bằng câu mô tả.",
+   "problem": "STYLE_GUIDE mục 6 muốn mỗi phần kết bằng một câu đánh đổi; chỉ s06 ('Agent quên, repo thì không') và s09 có câu kiểu này.",
    "evidence": "STYLE_GUIDE.md mục 6",
-   "fix": "Ví dụ s07 thêm: 'Thêm một checker tốn thêm lượt chạy, nhưng đổi lại bạn có một người không tin bạn.' (bài giảng: 'ai đó trong đội của bạn phải không tin bạn'); s04: 'Goal tích lũy tiến độ nhưng cần đích rõ; loop rẻ nhưng không nhớ gì.'"},
+   "fix": "Ví dụ s04: 'Goal tích lũy tiến độ nhưng cần đích rõ; loop rẻ nhưng không nhớ gì.'"},
   {"severity": "thap", "segment": "s07-maker-checker",
    "claim": "Agent viết code xong mà tự chấm thì gần như luôn cho mình điểm cao.",
-   "problem": "Nguồn nói 'đã được kinh nghiệm xác nhận lặp đi lặp lại: nó sẽ tự cho mình điểm cao'; 'gần như luôn' chấp nhận được nhưng nên bám cách nói kinh nghiệm thay vì quy luật.",
-   "evidence": "L13 index.md dòng 280",
+   "problem": "Nguồn nói đây là điều kinh nghiệm xác nhận lặp đi lặp lại; 'gần như luôn' chấp nhận được, nhưng bám cách nói kinh nghiệm sẽ sát nguồn hơn.",
+   "evidence": "L13 docs/vi/lectures/lecture-13-loop-engineering/index.md dòng 280",
    "fix": "Agent viết code xong mà tự chấm thì, theo kinh nghiệm lặp đi lặp lại, nó sẽ cho mình điểm cao."}
  ],
- "notes": "Mạch sư phạm tốt: mở bằng tình huống rồi 'hãy xem từng bước', đi từ /goal tới sáu mảnh, maker/checker, ví dụ autoresearch, chi phí, việc làm ngay. Không mâu thuẫn tập trước (P5-03) hay P3-02; câu kết dẫn đúng video đăng kế tiếp P5-07 'Dự án 7: vòng lặp đầu tiên' và mô tả đúng ba thí nghiệm của PRJ07. Không có phát hiện mức cao."}
+ "notes": "Lỗi thuật ngữ s09 lần trước đã sửa: nay dùng 'thối rữa hiểu biết' và 'đầu hàng nhận thức' khớp docs/vi (dòng 148, 396, 465), cả lời đọc lẫn nhãn Cảnh 9. Mạch sư phạm tốt, không mâu thuẫn tập trước/sau; câu kết dẫn đúng video kế 'Dự án 7: vòng lặp đầu tiên'. Không có phát hiện mức cao hay vừa."}

@@ -1,3 +1,3 @@
 {"role": "dsh", "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
  "findings": [],
- "notes": "không áp dụng"}
+ "notes": "không áp dụng: P2-03 chỉ có ref L10 (nguồn lhe) trong plan.json ở HEAD, không có ref thuộc dsh, installer, flow hay map; kịch bản không nhắc lệnh, gói, sự kiện, khoá cấu hình hay phiên bản nào của DeepSeek Harness và không hướng dẫn cài đặt."}

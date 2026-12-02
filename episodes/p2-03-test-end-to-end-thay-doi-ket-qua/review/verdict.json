@@ -1,9 +1,9 @@
 {
  "code": "P2-03",
  "verdict": "pass",
- "summary": "Vong 1: 0 cao. 1 vua (s02: 'moi lop gia lap hai lop con lai' lech chi tiet nguon L10 dong 14,121) chap nhan vi hinh chip mock dung va luan diem khong doi; khuyen nghi sua tuy chon truoc long tieng: 'moi lop gia lap nhung gi no goi toi (thao tac tep, he thong tep, nguon du lieu), goi la mock'. Thap: s10 muc 3 them 'bat buoc pass'; s03 noi 'test dau cuoi' voi 'end-to-end'; s05/s06/s07 sac thai nho. Nguon khop HEAD fe2c4eb, drift 0.",
- "reviewed_at": "2026-12-02T10:19:24+00:00",
- "script_sha256": "62938ea7530e48d5a5cdcac9eba0ed793f03b81646cf6d30ef380dd80d60cb96",
+ "summary": "Vong 3: 0 cao, 0 vua; cac muc fix vong 2 da sua dung (s08 'Tap ve agent tuyen bo xong qua som', s06 nhom OpenAI de Codex viet toan bo code, s07 grep dang don gian nhat + lint bat ca require lan import). Nguon khop HEAD lhe fe2c4eb, drift 0; dsh khong ap dung. Con 10 muc thap (gop trung Codex/beta noi bo cua nguon+su-that) chap nhan, nen sua khi tien: s06 'ban beta noi bo', nhac interface Provider; s04 goi ten 'gradient day du kiem thu'; s07 noi ro nguyen tac thuoc kinh nghiem OpenAI va bo 'va kiem tra'; s03 giai thich file handle, noi thuat ngu voi P2-02; do dai ~970 tu nhinh muc tieu 900. Chua dang YouTube.",
+ "reviewed_at": "2026-12-02T10:30:31+00:00",
+ "script_sha256": "89401c0be308a3a539c9a51ea78288708f481fe82c9e0c592bc311fd44819cd5",
  "refs": [
   "L10"
  ],

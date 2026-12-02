@@ -1,19 +1,47 @@
-{"role": "su-pham", "source_commits": {"lhe": "fe2c4eb"},
- "findings": [
-  {"severity": "thap", "segment": "s03-five-defects",
-   "claim": "Khi chạy test đầu cuối, tức là đi hết đường từ cú bấm nút tới tệp nằm trên đĩa, lộ ra năm khiếm khuyết.",
-   "problem": "Thuật ngữ: tiêu đề, bảng hình (cột 'end-to-end') và tháp ở s04 dùng 'end-to-end', lời đọc dùng 'test đầu cuối' (nhất quán với P2-02) nhưng chưa lần nào nối hai cách gọi; bản vi của L10 dùng 'test toàn bộ quy trình' / 'end-to-end test'. Người xem có thể không nhận ra nhãn trên hình và lời đọc là cùng một khái niệm.",
-   "evidence": "L10 docs/vi/lectures/lecture-10-why-end-to-end-testing-changes-results/index.md dòng 10, 26, 123; episodes/p2-02-agent-tuyen-bo-xong-qua-som/script.md dùng 'test đầu cuối'",
-   "fix": "Khi chạy test đầu cuối, còn gọi là end-to-end, tức là đi hết đường từ cú bấm nút tới tệp nằm trên đĩa, lộ ra năm khiếm khuyết."},
-  {"severity": "thap", "segment": "s02-three-components",
-   "claim": "Khi viết unit test, mỗi lớp đều giả lập hai lớp còn lại, gọi là mock.",
-   "problem": "Hơi lệch nguồn: bài giảng nói mỗi test mock thứ nó phụ thuộc (thao tác tệp, filesystem, nguồn dữ liệu), không phải đúng 'hai lớp còn lại'.",
-   "evidence": "L10 index.md dòng 14 và 121",
-   "fix": "Khi viết unit test, mỗi lớp giả lập những thứ nó phụ thuộc, như thao tác tệp hay nguồn dữ liệu, gọi là mock."},
-  {"severity": "thap", "segment": "s10-do-it-now",
-   "claim": "> `- Mức 3: end-to-end (khi sửa xuyên component)`",
-   "problem": "Cột hình bỏ chữ 'bắt buộc pass' ở mức 3 trong khi dòng sau nói 'Bỏ mức bắt buộc nào = chưa hoàn thành'; người xem dễ hiểu mức 3 là tùy chọn, khác nguồn.",
-   "evidence": "L10 index.md dòng 87-91",
-   "fix": "`- Mức 3: end-to-end (bắt buộc pass khi sửa xuyên component)`"}
- ],
- "notes": "Mạch sư phạm tốt: hook câu chuyện thật, ba lớp, bảng năm lỗi, bậc thang, đổi hành vi, kiến trúc trước, quy tắc chạy được, thông báo ba phần, thăng cấp review, việc làm ngay. Không phóng đại; s08 tham chiếu đúng P2-02 và đi sâu hơn, không mâu thuẫn. Câu kết dẫn đúng P2-04 'Khả năng quan sát phải nằm trong harness' (tập đăng kế tiếp trong plan.json). Chỉ có góp ý mức thấp."}
+{
+  "role": "su-pham",
+  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s03-five-defects",
+      "claim": "Hình: \"không khớp giao diện: đường dẫn\", \"lan truyền trạng thái: tiến trình không về UI\"",
+      "problem": "Thuật ngữ lệch nhẹ với P2-02 (s04 dùng \"lệch giao diện\", \"trạng thái lan truyền\") cho cùng nhóm lỗi; người xem liên tiếp có thể tưởng là khái niệm khác. docs/vi dùng \"Không khớp giao diện\" / \"Lan truyền trạng thái\", nên P2-03 đúng bản dịch; chỉ cần nhất quán khi nhắc lại.",
+      "evidence": "lhe docs/vi/lectures/lecture-10-why-end-to-end-testing-changes-results/index.md dòng 16, 18, 127-128; episodes/p2-02-agent-tuyen-bo-xong-qua-som/script.md dòng 22",
+      "fix": "Giữ như bản dịch docs/vi; có thể thêm vào lời đọc s03 một vế nối: \"năm khiếm khuyết, trong đó có lệch giao diện và lan truyền trạng thái mà tập trước đã nhắc\"."
+    },
+    {
+      "severity": "thap",
+      "segment": "s04-gradient",
+      "claim": "Nhưng bài giảng chỉ ra một bậc thang.",
+      "problem": "docs/vi gọi khái niệm này là \"Gradient đầy đủ kiểm thử\"; kịch bản đổi thành \"bậc thang\" mà không nêu tên khái niệm, người xem đọc bài giảng sẽ khó đối chiếu.",
+      "evidence": "lhe docs/vi/lectures/lecture-10-why-end-to-end-testing-changes-results/index.md dòng 63",
+      "fix": "Nhưng bài giảng chỉ ra một bậc thang, gọi là gradient đầy đủ kiểm thử."
+    },
+    {
+      "severity": "thap",
+      "segment": "s07-executable-rule",
+      "claim": "bắt dữ liệu phải được parse và kiểm tra ngay tại ranh giới, nhưng không ép dùng thư viện nào.",
+      "problem": "Nguyên tắc \"thực thi bất biến, đừng vi quản lý triển khai\" thuộc kinh nghiệm OpenAI ở s06 trong bài giảng, nhưng đặt trong s07 ngay sau ví dụ grep nên dễ hiểu nhầm là quy tắc của ví dụ renderer; \"và kiểm tra\" là thêm so với nguồn (\"parse tại ranh giới\").",
+      "evidence": "lhe docs/vi/lectures/lecture-10-why-end-to-end-testing-changes-results/index.md dòng 78",
+      "fix": "Nguyên tắc chung, cũng theo kinh nghiệm của OpenAI: ép bất biến chứ không quản chi tiết, ví dụ đòi dữ liệu được parse ngay tại ranh giới, nhưng không ép dùng thư viện nào."
+    },
+    {
+      "severity": "thap",
+      "segment": "s03-five-defects",
+      "claim": "Tệp lớn giữ file handle mà không trả lại.",
+      "problem": "\"file handle\" và \"integration test\" (s04) là thuật ngữ tiếng Anh chưa được giải thích một lần theo STYLE_GUIDE mục 6.",
+      "evidence": "STYLE_GUIDE.md mục 6",
+      "fix": "Tệp lớn giữ file handle, tức quyền mở tệp mà hệ điều hành cấp, mà không trả lại."
+    },
+    {
+      "severity": "thap",
+      "segment": "toàn bài",
+      "claim": "Độ dài mục tiêu khoảng 900 từ đọc",
+      "problem": "Lời đọc đếm được khoảng 970 từ, nhỉnh hơn mục tiêu ghi ở đầu kịch bản; vẫn trong 6-7 phút nhưng s06 và s07 dài, dễ quá 35 giây mỗi cảnh.",
+      "evidence": "awk đếm từ các dòng lời đọc trong script.md: 974",
+      "fix": "Rút gọn s06 (bỏ \"kể cả pattern lộn xộn hay chưa tối ưu\" thành \"kể cả pattern xấu\") hoặc sửa ghi chú độ dài thành khoảng 950 từ."
+    }
+  ],
+  "notes": "Thuật ngữ chính (khiếm khuyết ở ranh giới component, thăng cấp phản hồi review, mock, test đầu cuối) khớp docs/vi và các tập trước; không có phóng đại vượt nguồn (\"tuyến phòng thủ lâu dài\" còn mềm hơn \"vĩnh viễn\" của nguồn). Câu kết dẫn đúng P2-04 \"Khả năng quan sát phải nằm trong harness\", là tập kế tiếp trong plan.json; nhắc lại P2-02 ở s08 nhất quán. Chỉ có phát hiện mức thấp."
+}

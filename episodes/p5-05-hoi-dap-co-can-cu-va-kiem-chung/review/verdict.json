@@ -1,9 +1,9 @@
 {
  "code": "P5-05",
  "verdict": "pass",
- "summary": "Vong 1 pass: 0 cao. 1 vua chap nhan: s11 'So lieu o day nghieng ve planner, nhung chi voi mot lan chay' (su-pham: khong co bien the planner-khong-evaluator nen chua tach duoc dong gop) - chap nhan vi cau da rao 'chi voi mot lan chay', s07 da gan nhan 'cach doc cua kenh' va co can cu (ban ba vai cham 4.2 truoc vong sua nao, cao hon diem cuoi 3.3 cua ban hai vai), s09 liet ke du canh bao n=1/nguoi cham agent/gia lap; khuyen neu sua lan sau doi thanh 'Thi nghiem nay khong co ban chi co planner, nen so lieu chua tra loi duoc; diem khoi dau 4.2 cua ban ba vai chi la mot goi y.' 4 thap tuy chon: s03 'Trang du an dan ro' -> 'README cua du an dan ro' (y nam o projects/project-05/README.md d47-49); s09 n=1 la suy luan hop ly tu README; s09 'thoi gian chay va token cho tung bien the'; s09/s11 co the noi Bai 09 (tuyen bo xong qua som) va Bai 10 (kiem chung end-to-end). dsh khong ap dung. Nguon lhe@fe2c4eb khong drift.",
- "reviewed_at": "2026-12-02T16:27:32+00:00",
- "script_sha256": "c79c157f9282a6082a8693464c269388555e0599f328cbfcd347b9c600cd7fb3",
+ "summary": "Không còn phát hiện cao/vừa; 5 phát hiện thấp (tuỳ chọn): gán câu 'mất giá trị so sánh' cho README thay vì trang dự án; thêm 'màn hình trống có hướng dẫn' vào phạm vi; có thể nối 'hợp đồng sprint, tức sprint contract'; có thể nhắc Bài 09/10; 11 cảnh hơi vượt gợi ý 5-10 của F4. Drift 0, lint sạch, dsh không áp dụng.",
+ "reviewed_at": "2026-12-02T16:41:44+00:00",
+ "script_sha256": "c8e4ea737e6aef72d526db9f4342e6b61ddcfcfd79ae1cd7670e89f0fbec69a7",
  "refs": [
   "PRJ05"
  ],

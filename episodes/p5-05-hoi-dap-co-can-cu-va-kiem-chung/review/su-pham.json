@@ -1,9 +1,12 @@
 {"role": "su-pham", "source_commits": {"lhe": "fe2c4eb"},
  "findings": [
-  {"severity": "vua", "segment": "s11-vai-nao-dang-giu",
-   "claim": "Số liệu ở đây nghiêng về planner, nhưng chỉ với một lần chạy.",
-   "problem": "Phóng đại so với thiết kế thí nghiệm: không có biến thể Planner + Generator không có evaluator, nên ba lần chạy không tách được đóng góp riêng của planner so với evaluator; C có cả hai vai. Câu này lại đứng ngay sau câu hỏi mở E2, dễ khiến người xem tưởng số liệu đã trả lời câu hỏi. Ở s07 kịch bản đã ghi đúng là 'cách đọc của kênh'.",
-   "evidence": "PRJ05 docs/vi/projects/project-05-grounded-qa-verification/index.md bảng thư mục: chỉ có single-role, gen-eval, plan-gen-eval",
-   "fix": "Thí nghiệm này không có bản chỉ có planner, nên số liệu chưa trả lời được; điểm khởi đầu bốn phẩy hai của bản ba vai chỉ là một gợi ý."}
+  {"severity": "thap", "segment": "toàn tập", "claim": "11 cảnh s01…s11",
+   "problem": "flows/F4-thi-nghiem.md gợi ý 5–10 cảnh; tập có 11 cảnh. Các bước F4 (câu hỏi, cách dựng, kết quả, diễn giải, giới hạn, áp dụng) đều có, nên chỉ là lệch nhẹ về số cảnh.",
+   "evidence": "flows/F4-thi-nghiem.md dòng 'Cảnh (5–10, ...)'; data/review/P5-05-lint.json segments=11",
+   "fix": "Có thể gộp s04-ba-cach-chia-vai vào s03-chi-doi-cach-chia-vai, hoặc giữ nguyên nếu chấp nhận 11 cảnh."},
+  {"severity": "thap", "segment": "s04-ba-cach-chia-vai", "claim": "ghi thành một hợp đồng sprint",
+   "problem": "Thuật ngữ: bản dịch docs/vi dùng 'sprint contract', một tập khác của kênh cũng dùng 'sprint contract'; tập này dùng 'hợp đồng sprint'. Không sai, nhưng nên nối hai cách gọi một lần cho người xem đã quen thuật ngữ gốc.",
+   "evidence": "lhe docs/vi/projects/project-05-grounded-qa-verification/index.md (bảng thư mục: 'Planner + generator + evaluator với sprint contract'); grep episodes/*/script.md",
+   "fix": "Ghi thành một hợp đồng sprint, tức sprint contract."}
  ],
- "notes": "Đúng flow F4, mở H1, kết E2 theo data/flows.json; lint sạch (0 lỗi). Thuật ngữ generator/evaluator/planner, hợp đồng sprint khớp docs/vi; tập sau nhắc đúng P5-06 (đăng 15/02/2027 theo schedule.json). Một chỗ mức vừa: câu kết suy luận quá mức số liệu cho phép."}
+ "notes": "Lint sạch (0 lỗi, 0 cảnh báo). Đúng flow F4, mở H1 (1,6 so với 4,9), kết E2 (câu hỏi mở, mời bình luận); không phóng đại, cách đọc của kênh và giới hạn n=1, người chấm là agent, câu trả lời giả lập đều nói rõ. Tập sau nhắc 'quan sát để gỡ lỗi khi đang chạy' khớp P5-06, tập đăng kế tiếp theo data/schedule.json (16/02/2027)."}

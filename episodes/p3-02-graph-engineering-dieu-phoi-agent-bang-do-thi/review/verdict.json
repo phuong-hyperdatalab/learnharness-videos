@@ -1,0 +1,14 @@
+{
+ "code": "P3-02",
+ "verdict": "pass",
+ "summary": "Vong 2: ca 4 reviewer (nguon, su-that, dsh, su-pham) 0 phat hien. Muc cao vong 1 (s11 nhanh cyan) da sua khop L14 dong 347 'script workflow tot hon' ca loi lan hinh; cac muc thap s02, s05, s07, s08 cung da sua. Nguon L14 @fe2c4eb khong drift. dsh khong ap dung.",
+ "reviewed_at": "2026-12-02T16:33:23+00:00",
+ "script_sha256": "d08f393f7b67e0d51dc48e5f8ee9816cc2b412f41bc1d3f35565732ff8ea4971",
+ "refs": [
+  "L14"
+ ],
+ "source_commits": {
+  "lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"
+ },
+ "open_findings": 0
+}

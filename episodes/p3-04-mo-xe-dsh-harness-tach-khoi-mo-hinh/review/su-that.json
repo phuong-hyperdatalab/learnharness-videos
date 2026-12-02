@@ -1,0 +1,15 @@
+{
+  "role": "su-that",
+  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8", "dsh": "841f76d3c51966375ebed9b25512ebce4ac02079"},
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s05-mo-hinh-cam-qua-adapter",
+      "claim": "Muốn dùng nhà cung cấp mô hình khác, tài liệu chỉ yêu cầu đăng ký bộ điều hợp của họ. Vòng lặp, prompt và tool không cần sửa.",
+      "problem": "diễn giải hơi mạnh: bảng 'Where new behavior goes' ghi cơ chế là 'register its adapter on ctx.llm', không nói 'chỉ yêu cầu'; vế 'vòng lặp, prompt và tool không cần sửa' là suy ra từ ý mọi phần đều là plugin thay được bằng cấu hình, nguồn không nói nguyên văn. Không sai về bản chất.",
+      "evidence": "dsh@841f76d docs/architecture.md dòng 156 ('Add a model provider | register its adapter on ctx.llm'), dòng 9 ('each is replaceable from configuration'), dòng 152 ('New behavior attaches to a documented extension point').",
+      "fix": "Có thể giữ, hoặc nói: \"Muốn thêm nhà cung cấp mô hình khác, tài liệu chỉ cách: đăng ký bộ điều hợp của họ vào dịch vụ llm. Vòng lặp, prompt và tool vẫn để nguyên.\""
+    }
+  ],
+  "notes": "Vòng 2: cả 2 lỗi cao vòng 1 đã sửa đúng (s06 đổi E2B sang SSH, gói fs-local và fs-ssh tồn tại ở HEAD, architecture.md dòng 146; s07 bỏ vế runtime invariant, khớp dòng 136) và các mục thấp (credentials dòng 23, chú thích dump-config dòng 19/37, agent.inject dòng 167, patch profile rồi của bạn dòng 17/25). Mọi tên gói, khoá ctx, sự kiện, câu trích, mốc Developer Preview 08/2026, Pi/Claude Code/Codex, chi phí cấu hình đều truy được về architecture.md HEAD hoặc HD-DSH (index.md dòng 3, 11, 13, 45, 63, 69); tin nhắn người dùng đã ghi là ví dụ giả định. Không còn phát hiện cao."
+}

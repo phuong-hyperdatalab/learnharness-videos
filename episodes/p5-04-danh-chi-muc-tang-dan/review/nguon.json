@@ -1,0 +1,6 @@
+{
+  "role": "nguon",
+  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+  "findings": [],
+  "notes": "Vòng 2: lhe HEAD = pin fe2c4eb, drift 0 commit cho P5-04 (PRJ04). Hai phát hiện vòng 1 đã sửa đúng: s10 nay gom từ README (dòng 39-41 'long sample document ... before and after the fix') và clean-state-checklist.md (dòng 12, 22, 27), nhãn hình 'README + clean-state-checklist.md'; s09 đã nêu ARCHITECTURE.md và ba kiểm tra khớp check-architecture.sh dòng 5-8, AGENTS dòng 16, 50. Đối chiếu lại ở HEAD: ngưỡng 1000 ở hai chỗ đẩy đoạn (starter indexing-service.ts dòng 108, 117), log thô hai dòng (99, 121), bỏ qua tài liệu có trong index-meta.json khi chạy cả lô (41-42), lối một tài liệu ghi đè chunks (26-34), 0.85/0.3 (qa-service.ts dòng 95), logger JSON có timestamp và totalChars (solution logger.ts 17, indexing-service.ts 142), AGENTS dòng 36-40 về chỗ cần nhìn khi gỡ lỗi; không có ý mới quan trọng ở docs/en mà kịch bản bỏ sót."
+}

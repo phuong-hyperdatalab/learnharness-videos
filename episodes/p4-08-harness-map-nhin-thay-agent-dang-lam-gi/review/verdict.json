@@ -1,0 +1,14 @@
+{
+ "code": "P4-08",
+ "verdict": "pass",
+ "summary": "Vong 2: 0 cao, 0 vua; 4 vai xac nhan da sua het muc vong 1 (s10 dsh developer preview + Map cho 0.2.2-rc.5, dieu kien npm install --ignore-scripts/npm run check/khoi dong lai dsh README:33,35; s08 mo ta shell/agent README:25; nhan vi; s01, s09). Con 2 thap (nguon, s08): README map tu mau thuan dong 11 vs 25 nhung kich ban bam ban 0.5.0 dung; chi tiet che ten file nhay cam/khong luu loi la tuy chon, khong sua. Drift 0, map 2e2fc4b, dsh 841f76d.",
+ "reviewed_at": "2026-12-02T16:36:04+00:00",
+ "script_sha256": "2b6593a2432a60792d6d8a5b837d6ae2b9ca595ad31a20156bf944f6ee13d938",
+ "refs": [
+  "MAP"
+ ],
+ "source_commits": {
+  "map": "2e2fc4b36c04d701d5b4bb49f50db65f008388d4"
+ },
+ "open_findings": 0
+}

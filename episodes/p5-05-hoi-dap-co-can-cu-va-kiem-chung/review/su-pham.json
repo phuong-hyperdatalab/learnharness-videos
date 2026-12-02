@@ -1,0 +1,9 @@
+{"role": "su-pham", "source_commits": {"lhe": "fe2c4eb"},
+ "findings": [
+  {"severity": "vua", "segment": "s11-vai-nao-dang-giu",
+   "claim": "Số liệu ở đây nghiêng về planner, nhưng chỉ với một lần chạy.",
+   "problem": "Phóng đại so với thiết kế thí nghiệm: không có biến thể Planner + Generator không có evaluator, nên ba lần chạy không tách được đóng góp riêng của planner so với evaluator; C có cả hai vai. Câu này lại đứng ngay sau câu hỏi mở E2, dễ khiến người xem tưởng số liệu đã trả lời câu hỏi. Ở s07 kịch bản đã ghi đúng là 'cách đọc của kênh'.",
+   "evidence": "PRJ05 docs/vi/projects/project-05-grounded-qa-verification/index.md bảng thư mục: chỉ có single-role, gen-eval, plan-gen-eval",
+   "fix": "Thí nghiệm này không có bản chỉ có planner, nên số liệu chưa trả lời được; điểm khởi đầu bốn phẩy hai của bản ba vai chỉ là một gợi ý."}
+ ],
+ "notes": "Đúng flow F4, mở H1, kết E2 theo data/flows.json; lint sạch (0 lỗi). Thuật ngữ generator/evaluator/planner, hợp đồng sprint khớp docs/vi; tập sau nhắc đúng P5-06 (đăng 15/02/2027 theo schedule.json). Một chỗ mức vừa: câu kết suy luận quá mức số liệu cho phép."}

@@ -1,0 +1,15 @@
+{
+  "role": "nguon",
+  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s11-vai-nao-dang-giu",
+      "claim": "Thí nghiệm này để lại một câu hỏi chưa có đáp án dứt khoát. ... Tập sau đi tới lúc ứng dụng đã chạy mà vẫn sai, và cách quan sát để gỡ lỗi ngay khi nó đang chạy.",
+      "problem": "Bỏ sót ý nguồn: trang dự án ở HEAD gắn dự án 5 với Bài 09 (agent tuyên bố hoàn thành quá sớm) và Bài 10 (chỉ chạy end-to-end mới là xác minh thật), và ghi cơ chế harness là 'tự xác minh + Q&A có grounding + hoàn thành dựa trên bằng chứng'. Kịch bản không nhắc tới hai bài giảng này hay ý 'hoàn thành dựa trên bằng chứng', dù chính bản một vai tự chấm là minh hoạ cho Bài 09. Không sai, chỉ thiếu liên kết.",
+      "evidence": "PRJ05 lhe@fe2c4eb docs/vi/projects/project-05-grounded-qa-verification/index.md dòng 3 (Bài giảng liên quan: Bài 09, Bài 10) và mục 'Cơ chế Harness' (dòng cuối); docs/en/.../index.md dòng 3 và mục 'Harness Mechanism'; projects/project-05/README.md mục Related Lectures.",
+      "fix": "Có thể thêm một câu ở s09 hoặc s11: \"Bản một vai tự chấm chính là kiểu agent tuyên bố xong quá sớm ở Bài 09; muốn kiểm chứng thật thì phải chạy end-to-end như Bài 10.\""
+    }
+  ],
+  "notes": "sources.py drift --video P5-05: 0 commit mới từ pin ở mọi nguồn, kịch bản ghi lhe@fe2c4eb trùng HEAD. Đã đối chiếu từng ý với HEAD: điểm 1.6/3.3/4.9, tiêu chí trích dẫn 1/3/5, cắt 100 ký tự, chuỗi 2.8→3.1→3.3 và 4.2→4.6→4.8→4.9, tám tiêu chí rubric, phạm vi/ngoài phạm vi, 10 tiêu chí chấp nhận, 7 bước kiểm chứng (bước 4 dán thử), người chấm 'Self' ở bản một vai, MOCK_PATTERNS, ba tài liệu mẫu, lệnh cd starter/npm install và ba thước so sánh trong README đều còn đúng. Chỉ một phát hiện mức thấp về ý bỏ sót (Bài 09/10)."
+}

@@ -1,0 +1,9 @@
+{"role": "dsh", "source_commits": {"dsh": "841f76d3c51966375ebed9b25512ebce4ac02079"},
+ "findings": [
+  {"severity": "thap", "segment": "s08-thu-muc-long-hai-cap",
+   "claim": "Provider chỉ dò sâu một cấp, nên skill lồng hai cấp không bao giờ vào danh mục, và gọi tên thì báo không tồn tại.",
+   "problem": "hơi rộng: câu lỗi SKILL_NOT_FOUND chỉ xuất hiện khi mô hình gọi tool skill với tên đó (như cảnh s01); nếu người xem gõ /kiem-tra-commit cho skill không được dò, token đó chỉ là văn bản thường, không có lỗi nào",
+   "evidence": "DSH-SKILL packages/skill/tool-skill/README.md dòng 233 (Error: skill \"<name>\" is unknown or no longer available khi tool chọn tên lạ), dòng 90 và 247 (\"Unknown names and user-disabled skills stay ordinary prose\")",
+   "fix": "Provider chỉ dò sâu một cấp, nên skill lồng hai cấp không bao giờ vào danh mục: mô hình gọi tool skill thì báo không tồn tại, còn gõ gạch chéo và tên thì không có gì xảy ra."}
+ ],
+ "notes": "Vòng 2: HEAD dsh vẫn trùng pin 841f76d (drift 0), docs/upgrade-guide tới v0.2.3-alpha.2 không có thay đổi phá vỡ cho họ skill. Các mục vòng 1 đã xử lý: s03 nói năm gói và ba gói cốt lõi (khớp bảng packages/skill/README.md dòng 25-35), s02 thêm đường gọi tên, s06 thêm 'theo mặc định' (hạng 600 bundled chỉ khi cấu hình), s05 có nhãn 'rút gọn'. Mọi tên gói, khoá frontmatter, catalogDescriptionMaxLength 500, hạng 100-500, gốc .git, dò một cấp, cảnh báo chỉ trong log, khuôn <skill_content>, /tên chèn thẳng, thân không giới hạn cỡ, giữ tới khi nén, thay cả danh mục khi đổi mô tả đều khớp HEAD; có nhắc developer preview ở s03."}

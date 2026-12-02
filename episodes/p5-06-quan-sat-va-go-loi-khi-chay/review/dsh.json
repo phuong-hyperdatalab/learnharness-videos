@@ -1,0 +1,3 @@
+{"role": "dsh", "source_commits": {"lhe": "fe2c4eb"},
+ "findings": [],
+ "notes": "không áp dụng: P5-06 chỉ có ref PRJ06 (nguồn lhe), không có ref thuộc dsh, installer, flow hay map. Câu nhắc tập sau ở s10 ('Harness Flow trên dsh, một quy trình sáu nhóm') chỉ là lời giới thiệu, không hướng dẫn cài đặt hay nêu lệnh/khoá cấu hình nào của dsh; việc kiểm tập kế tiếp thuộc vai Sư phạm."}

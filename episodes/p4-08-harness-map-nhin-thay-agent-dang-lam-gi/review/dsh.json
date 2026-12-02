@@ -1,0 +1,9 @@
+{
+  "role": "dsh",
+  "source_commits": {
+    "map": "2e2fc4b36c04d701d5b4bb49f50db65f008388d4",
+    "dsh": "841f76d3c51966375ebed9b25512ebce4ac02079"
+  },
+  "findings": [],
+  "notes": "Vòng 2: cả 4 điểm vòng 1 đã sửa: s10 nhắc dsh developer preview, Map làm cho 0.2.2-rc.5, bản mới đã đổi client (khớp map README:33, engines dsh '>=0.2.2-rc.5 <0.3.0', dsh 0.2.3-alpha.3 với upgrade-guide v0.2.3-alpha.2 react-19-client-runtime / client-packages-dynamic-plugins), điều kiện npm install --ignore-scripts / npm run check / khởi động lại dsh đúng README:33,35; s08 thêm mô tả shell/agent (README:25, package 0.5.0); nhãn vi 'Bạn', 'Đang chạy', 'Tất cả', 'Khác', 'Ngữ cảnh', 'Mở Harness Map' khớp client.js:786-788. Sự kiện llm/retry, llm/retry-started, request/context, step/start có ở known-event-types.ts; projectedTokens/pressureTokens/contextWindow ở token-meter/src/projection.ts; drift 0 commit từ pin."
+}

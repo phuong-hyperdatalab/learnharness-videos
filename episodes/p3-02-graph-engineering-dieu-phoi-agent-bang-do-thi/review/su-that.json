@@ -1,0 +1,6 @@
+{
+  "role": "su-that",
+  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+  "findings": [],
+  "notes": "Vòng 2: hai mục vòng 1 đã sửa — s11 nhánh cyan giờ là 'script workflow tốt hơn', khớp L14 dòng 347; s07 hình bỏ ngoặc kép, ghi 'ý của Luis Catacora', đủ hai vế (dòng 97). Đối chiếu lại toàn bộ với L14 @fe2c4eb (docs/vi/lectures/lecture-14-graph-engineering/index.md): 18/07 Steinberger và Hamel Husain 'Stop it' (8-14), Josh Simmons 04/07 (14, 326), +18%/−85% từ bài báo bản vẽ đường ống hóa chất (14), goddaehee 30/07 (325), khung bốn lớp của Rohit và chỗ thiếu harness (22-41), LangGraph 01/2024 và ~65 triệu lượt tải/tháng 07/2026 (173, 327), Building Effective Agents 12/2024 và Airflow/Temporal (147), iii.dev phát lại/quan sát/phục hồi (163-167), Orchestration Tax 05/2026 và câu 'một cái khóa' (278-282, 332), bốn bộ phận và cạnh 'thông tin không đủ → nghiên cứu' (49-82, 302), nút verify ngữ cảnh mới (110, 213), ba kiểu thất bại eigent và mỏ neo (108-139), ví dụ Goodhart ghi đúng là minh họa (114), năm tiêu chí ≥3 và ví dụ 20 bước/5 nút (288-296), graph.md, attempts cộng dồn, bốn câu hỏi, checkpoint và chờ duyệt trước merge (184-256, 313) — đều khớp, không còn phát hiện."
+}

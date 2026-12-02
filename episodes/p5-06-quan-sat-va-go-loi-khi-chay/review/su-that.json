@@ -1,0 +1,39 @@
+{
+  "role": "su-that",
+  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+  "findings": [
+    {
+      "severity": "vua",
+      "segment": "s08-diem-a-van-lot",
+      "claim": "Nhưng script đo hiệu năng chạy trên tài liệu mẫu và không có bước xoá nào, nên đường đi gây sự cố chưa từng được chạy.",
+      "problem": "Phóng đại so với nguồn: benchmark.sh đúng là không có bước xoá, nhưng feature_list.json có tính năng 'Document Detail with Delete' ở trạng thái pass (nút Delete có hộp xác nhận). Thao tác xoá đã được kiểm; thứ chưa ai kiểm là chuỗi 'xoá rồi hỏi lại' và việc dọn chỉ mục sau khi xoá.",
+      "evidence": "lhe@fe2c4eb projects/project-06/solution/feature_list.json:30-35 (id document-detail, status pass); solution/scripts/benchmark.sh:21-134 (4 task: Import, Indexing, Query, Verify, không có xoá)",
+      "fix": "Nhưng script đo hiệu năng chỉ nhập, đánh chỉ mục, hỏi và kiểm trên tài liệu mẫu. Nút xoá có được đánh dấu pass, nhưng chưa bước nào thử xoá một tài liệu rồi hỏi lại, nên đường đi gây sự cố chưa từng được chạy."
+    },
+    {
+      "severity": "thap",
+      "segment": "s03-cau-tra-loi-khong-ten",
+      "claim": "[hình] ô hỏi vàng \"Cuộc họp đã chốt gì?\" và ô trả lời có hai dòng trích dẫn",
+      "problem": "Với mã thật, câu hỏi tiếng Việt này không khớp đoạn nào: qa-service chấm điểm bằng cách tìm từng từ (>2 ký tự) của câu hỏi trong nội dung đoạn tiếng Anh và chỉ giữ đoạn có score > 0, nên sẽ không có trích dẫn nào. Tình huống 'dựng trên mã thật' cần câu hỏi chứa từ khoá tiếng Anh có trong meeting-summary.txt.",
+      "evidence": "lhe@fe2c4eb projects/project-06/solution/src/services/qa-service.ts:83-99 (split, includes, filter score>0, slice(0,2)); solution/data/sample-documents/meeting-summary.txt (tiếng Anh)",
+      "fix": "Đổi ô hỏi thành câu tiếng Anh, ví dụ \"What did the meeting decide?\", kèm phụ đề tiếng Việt nhỏ \"Cuộc họp đã chốt gì?\"."
+    },
+    {
+      "severity": "thap",
+      "segment": "s02-hai-thu-muc-mot-san-pham",
+      "claim": "[hình] starter/ có bốn ô trống gạch đỏ \"feature_list.json\", \"session-handoff.md\", \"clean-state-checklist.md\", \"scripts/\"",
+      "problem": "starter có thư mục scripts/ (chứa dev.js); thứ starter thiếu là benchmark.sh và cleanup-scanner.sh. Gạch đỏ cả 'scripts/' là sai chi tiết.",
+      "evidence": "lhe@fe2c4eb projects/project-06/starter/scripts/dev.js (tồn tại); projects/project-06/README.md:9,18,53 ('No benchmark or cleanup scripts')",
+      "fix": "Đổi ô thứ tư thành \"benchmark.sh · cleanup-scanner.sh\" thay cho \"scripts/\"."
+    },
+    {
+      "severity": "thap",
+      "segment": "s10-ba-nhanh-khi-bao-dong",
+      "claim": "Ứng dụng chạy mà dữ liệu sai thì đọc log theo mã tài liệu, chạy máy quét, rồi mới sửa.",
+      "problem": "Nhánh ba là tổng hợp của kênh: RELIABILITY.md chỉ nói 'If verify fails: run scripts/cleanup-scanner.sh' và AGENTS.md bảo chạy scanner rồi Reset; thứ tự 'đọc log theo documentId → máy quét' không có nguyên văn trong nguồn. Dòng nguồn trên hình ghi 'README + docs/RELIABILITY.md' dễ khiến người xem hiểu cả ba nhánh đều từ nguồn.",
+      "evidence": "lhe@fe2c4eb projects/project-06/solution/docs/RELIABILITY.md:'Interpreting Results' (If verify fails: run scripts/cleanup-scanner.sh); solution/AGENTS.md:101-104",
+      "fix": "Giữ lời, nhưng đổi dòng nguồn trên hình thành \"README + docs/RELIABILITY.md · nhánh 3 do kênh tổng hợp\"."
+    }
+  ],
+  "notes": "Đã đối chiếu mọi con số và tên ở HEAD fe2c4eb: câu trích README:45-46, logger mặc định DEBUG/LOG_LEVEL, log Document deleted/Citation matched/Answer generated, deleteDocument không đụng index-meta và chunks, top-2 và 'Unknown Document', năm phép kiểm của cleanup-scanner (Check 1 và 5 báo, Check 2 im, tổng ISSUES FOUND (2) khớp), Reset xoá cả thư mục dữ liệu, 15/15 pass, rubric 5.0/5, 'No stale artifacts', ablation ở trang vi, nhánh 1-2 ở README:33-39 đều đúng. Còn một ý phóng đại mức vừa ở s08 (nút xoá đã được đánh dấu pass) và ba lỗi chi tiết hình/nguồn mức thấp."
+}

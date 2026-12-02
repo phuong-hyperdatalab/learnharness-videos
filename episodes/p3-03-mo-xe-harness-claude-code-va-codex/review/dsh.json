@@ -1,0 +1,8 @@
+{
+ "role": "dsh",
+ "source_commits": {
+  "lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"
+ },
+ "findings": [],
+ "notes": "không áp dụng: vòng 2, ref của P3-03 (HD-CLAUDE, HD-CODEX, HD-PI) đều thuộc nguồn lhe, không có ref thuộc dsh/installer/flow/map. Kịch bản sau sửa chỉ nhắc DeepSeek Harness như lời hẹn tập sau (cảnh 11), không có lệnh, gói, sự kiện, khoá cấu hình hay phiên bản nào của dsh, không hướng dẫn cài đặt."
+}

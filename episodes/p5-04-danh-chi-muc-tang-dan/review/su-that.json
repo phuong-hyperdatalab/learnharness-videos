@@ -1,0 +1,23 @@
+{
+  "role": "su-that",
+  "source_commits": {"lhe": "fe2c4eb"},
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s01-ngay-mot-cau-tra-loi-khong-trich-dan",
+      "claim": "nhập ba tài liệu mẫu, đánh chỉ mục, rồi hỏi một câu về kế hoạch truy xuất. Ứng dụng trả lời trơn tru.",
+      "problem": "Đúng với nguồn khi câu hỏi chứa từ khoá tiếng Anh của mẫu trả lời (vd 'retrieval'): generateAnswer trả pattern.answer dù không có trích dẫn, độ tin cậy 0.3. Nếu khi dựng hình gõ câu hỏi tiếng Việt thì không khớp mẫu nào và starter trả câu fallback 'No relevant documents have been indexed yet...', không còn là 'trả lời trơn tru'. Không phải lỗi lời đọc, chỉ lưu ý cho hình.",
+      "evidence": "lhe@fe2c4eb projects/project-04/starter/src/services/qa-service.ts dòng 28-31 (keywords retrieval/search/query), 95 (0.85 : 0.3), 110-127 (generateAnswer và fallback)",
+      "fix": "Giữ lời đọc; nếu hình hiện câu hỏi thì dùng câu tiếng Anh có từ 'retrieval', vd 'How does retrieval work?'."
+    },
+    {
+      "severity": "thap",
+      "segment": "s04-log-tho-cua-starter",
+      "claim": "[IndexingService] chunkDocument called for <id>, content length=1639",
+      "problem": "1639 là độ dài theo blob LF ở HEAD; trên checkout Windows có autocrlf, file có CRLF và log sẽ ra số lớn hơn (vòng 1 đo 1685). Số đoạn vẫn là 5. Không sai với nguồn, giữ từ vòng 1 làm lưu ý.",
+      "evidence": "git ls-tree -l fe2c4eb projects/project-04/starter/data/sample-documents/: design-notes.md 1940, meeting-summary.txt 1160, retrieval-plan.md 1639; starter/src/services/indexing-service.ts dòng 99, 121",
+      "fix": "Giữ nguyên; nếu quay màn hình chạy thật thì dùng file LF."
+    }
+  ],
+  "notes": "Vòng 2, lhe HEAD vẫn là fe2c4eb. Lỗi vừa ở s10 vòng 1 đã sửa đúng (gom từ README dòng 39-41 và clean-state-checklist.md dòng 22, 27, 12; nhãn hình README + checklist), s07 đã nói bỏ điều kiện ở cả hai chỗ đẩy đoạn (starter indexing-service.ts dòng 108, 117) và nhãn 'logic chấm điểm · không đụng'. Đã đối chiếu lại mọi con số và tên: ngưỡng 1000, 0.85/0.3, 'Chunk N (0 chars)' (DocumentDetail.tsx dòng 78), trường log timestamp/level/service/message/data và totalChunks/totalChars/relevantChunks, quy tắc AGENTS.md (dòng 16, 25, 39-40, 50), ba kiểm tra check-architecture.sh khớp ARCHITECTURE.md dòng 105-107, đường bỏ qua index-meta.json và lối đánh chỉ mục một tài liệu ghi đè (starter indexing-service.ts dòng 26-42): đều đúng. Chỉ còn hai lưu ý thấp cho phần hình."
+}

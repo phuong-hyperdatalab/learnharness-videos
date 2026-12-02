@@ -1,0 +1,6 @@
+{
+  "role": "su-that",
+  "source_commits": {"flow": "8c395ebbed86d1c6bbc68f6f6a0fff0549d01032", "dsh": "841f76d3c51966375ebed9b25512ebce4ac02079"},
+  "findings": [],
+  "notes": "Vòng 2: đối chiếu lại toàn bộ với README.md, routing.md, package.json, policy.js, tests/policy.test.mjs ở flow@8c395eb; các ý mới ở s03 đều có căn cứ: Node >=22 và dsh >=0.2.2-rc.5 <0.3.0 (package.json dòng 19), npm run check là kiểm tra phát triển, test không chứng minh cài thật (README dòng 32-40), developer preview (dsh README dòng 11-13), Add plugin nhận đường dẫn tuyệt đối, nút Install rồi Enable now (dsh packages/client/ui-plugin-manager/README.md dòng 69). Phát hiện thấp vòng 1 ở s07 đã sửa (thêm 'xóa tài nguyên', routing.md dòng 17); s08 danh sách tool và file bị chặn khớp README dòng 22-24, .env.example được phép (policy.js dòng 20). Dự án, mốc giờ và câu yêu cầu thứ tư được ghi rõ là ví dụ giả định; không còn phát hiện."
+}

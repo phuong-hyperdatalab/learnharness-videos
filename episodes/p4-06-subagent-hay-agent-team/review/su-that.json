@@ -1,0 +1,26 @@
+{
+  "role": "su-that",
+  "source_commits": {
+    "dsh": "841f76d3c51966375ebed9b25512ebce4ac02079",
+    "lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"
+  },
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s01-them-agent-la-bat-team",
+      "claim": "Team không sinh thêm agent nào. Nó thêm đúng một thứ: một bảng việc chung, có người nhận và có thứ tự.",
+      "problem": "Ý chính đúng (team dựng trên cây subagent, thêm bảng việc có người nhận và phụ thuộc), nhưng 'đúng một thứ' hơi tuyệt đối: gói team còn thêm chế độ Team lưu theo phiên gốc (team/mode) và một đoạn chính sách team:policy trong system prompt của mọi thành viên.",
+      "evidence": "dsh packages/team/agent-team/README.md dòng 12 (adds a durable shared task board to an existing subagent tree), dòng 28-30 (saved Team mode); packages/team/tool-agent-team/README.md dòng 12, 124-136 (team:policy section)",
+      "fix": "Nó chủ yếu thêm một thứ: một bảng việc chung, có người nhận và có thứ tự (cùng công tắc bật team và một đoạn hướng dẫn cho các thành viên)."
+    },
+    {
+      "severity": "thap",
+      "segment": "s10-con-noi-gi-code-chay-sao",
+      "claim": "Agent chính chỉ biết con làm đúng hay sai qua thứ nó đọc được, và thông báo hoàn tất chỉ chứa câu trả lời cuối của con.",
+      "problem": "Gần đúng nhưng chưa trọn: ngoài thông báo hoàn tất, con trong tiến trình còn gửi được tin nhắn cho cha qua send_message; và thông báo bỏ câu trả lời cuối nếu con vừa nhắn cha ngay trước khi xong. Điều nguồn khẳng định là các lời gọi tool nội bộ của con ở lại phiên của con.",
+      "evidence": "dsh packages/subagent/tool-subagent/README.md dòng 62 (notice includes the final answer unless the child sent that Agent a message just before finishing); packages/subagent/subagent-spawn-in-process/README.md dòng 123 (Child-authored messages arrive through send_message. Internal child tool calls remain in the child session)",
+      "fix": "Agent chính chỉ biết con làm đúng hay sai qua thứ nó đọc được: câu trả lời cuối và vài tin nhắn con gửi về, còn mọi bước làm bên trong ở lại phiên của con."
+    }
+  ],
+  "notes": "Đối chiếu từng câu với README các gói subagent (spawn, fork, tool-subagent) và team (agent-team, tool-agent-team) ở dsh@841f76d, và PRJ04 (lhe docs/vi/projects/project-04-incremental-indexing/index.md dòng 10-20) cho đoạn kết. Mọi tên tool, mã lỗi TEAM_TASK_BLOCKED, mục menu Use Agent Teams, mặc định tắt, nhãn 'started subagent agent-1', ba backend ngoài tiến trình, giới hạn một tiến trình/một checkout/không tự nhả việc đều có nguồn; kịch bản không có con số hay ngày tháng cần kiểm. Chỉ còn hai chỗ diễn đạt hơi tuyệt đối, mức thấp."
+}

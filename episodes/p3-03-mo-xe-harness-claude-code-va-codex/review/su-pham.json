@@ -1,0 +1,9 @@
+{"role": "su-pham", "source_commits": {"lhe": "fe2c4eb"},
+ "findings": [
+  {"severity": "thap", "segment": "s09-bang-nam-he-thong-con",
+   "claim": "Ô mạnh nhất mỗi dòng viền cyan.",
+   "problem": "Lời đọc vòng 2 đã sửa thành 'Claude Code là bản tham chiếu..., Pi mạnh nhờ cây phiên', nhưng cột hình vẫn chọn một 'ô mạnh nhất' mỗi dòng; ở dòng Trạng thái nguồn chấm cả Claude Code và Pi là 'Rất mạnh', nên viền một ô sẽ lệch với lời.",
+   "evidence": "HD-CLAUDE docs/vi/harness-designs/claude-code/index.md:67; HD-PI docs/vi/harness-designs/pi/index.md:71",
+   "fix": "Ô nổi bật mỗi dòng viền cyan; dòng Trạng thái viền cả ô Claude Code và ô Pi."}
+ ],
+ "notes": "Vòng 2: hai góp ý vòng 1 đã được xử lý (s04 thêm 'và ngữ cảnh', s09 bỏ 'mạnh nhất' trong lời). Đúng flow F9, mở H2 bằng câu trích nguyên văn OpenAI, kết E2 câu hỏi mở; lint sạch (933 từ, 'đánh đổi' 1 lần); thuật ngữ khớp docs/vi; nhắc tập sau DeepSeek Harness đúng P3-04 đăng 05/02/2027. Chỉ còn một góp ý mức thấp ở cột hình."}

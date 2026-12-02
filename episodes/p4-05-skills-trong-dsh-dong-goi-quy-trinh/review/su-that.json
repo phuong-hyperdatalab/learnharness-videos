@@ -1,0 +1,6 @@
+{
+  "role": "su-that",
+  "source_commits": {"dsh": "841f76d3c51966375ebed9b25512ebce4ac02079"},
+  "findings": [],
+  "notes": "Vòng 2, dsh HEAD vẫn là 841f76d. Lỗi vòng 1 đã sửa: s03 giờ nói \"Họ skill có năm gói ... chỉ cần ba gói cốt lõi\", khớp bảng Packages ở packages/skill/README.md dòng 25-31 và cấu hình tối thiểu ở skill-filesystem/README.md dòng 62-65. Đã đối chiếu lại các ý còn lại ở HEAD: câu lỗi unknown or no longer available (tool-skill/README.md dòng 233), năm thư mục gốc hạng 100-500 (skill-filesystem dòng 48-54), hạng nhỏ thắng (docs/subsystems/skills.md dòng 147), gốc repo theo .git (dòng 56), dò một cấp (dòng 36, 147), name kebab-case (skill/src/index.ts dòng 24), frontmatter bắt buộc name + description (dòng 36), lỗi bị bỏ qua chỉ có cảnh báo (dòng 85, 149), làm mới danh mục ở bước kế tiếp không khởi động lại (dòng 28, 81), mô tả cắt 500 ký tự (tool-skill dòng 48), lời dặn trong danh mục (dòng 146-147), /name và <skill_content> (dòng 56-57, 62, 247), thân không giới hạn cỡ, giữ tới khi nén, đổi mô tả gửi lại danh mục (dòng 58, 223, 265), sửa thân lần nạp sau đọc bản mới (skill-filesystem dòng 42), disable-model-invocation chỉ chạy qua /name (tool-skill dòng 90, 247), developer preview (README.md gốc dòng 11-13). Tất cả khớp; ví dụ giả định ghi rõ trên hình và lời đọc."
+}

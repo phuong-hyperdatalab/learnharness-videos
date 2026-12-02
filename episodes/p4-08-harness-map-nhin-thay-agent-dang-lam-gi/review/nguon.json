@@ -1,0 +1,23 @@
+{
+  "role": "nguon",
+  "source_commits": {"map": "2e2fc4b36c04d701d5b4bb49f50db65f008388d4"},
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s08-cau-5-chia-se-man-hinh",
+      "claim": "Dòng Bạn xem trước tối đa sáu trăm ký tự prompt; mô tả việc của shell hay agent con cũng hiện, có giới hạn.",
+      "problem": "README ở HEAD vẫn tự mâu thuẫn: dòng 11 ghi 'lệnh shell, prompt và nội dung file không hiển thị', dòng 25 ghi từ 0.4.0 có preview prompt tối đa 600 ký tự và từ 0.5.0 có mô tả shell/agent; tiêu đề README vẫn là 0.3. Kịch bản theo câu mới hơn (dòng 25) là đúng; chỉ ghi nhận để trọng tài biết nguồn chưa nhất quán. Kịch bản không nêu số phiên bản Map, tốt.",
+      "evidence": "MAP, .cache/sources/map/README.md dòng 1, 11, 25",
+      "fix": "Giữ nguyên câu hiện tại."
+    },
+    {
+      "severity": "thap",
+      "segment": "s08-cau-5-chia-se-man-hinh",
+      "claim": "Map rút gọn sự kiện: giữ nhãn thao tác, tên file rút gọn, model, ID băm, trạng thái, thời gian",
+      "problem": "Tùy chọn: README nói thêm tên file nhạy cảm bị che ở dòng hiện tại, và Map không lưu cả nội dung lỗi. Kịch bản không sai, chỉ bỏ hai chi tiết nhỏ; không bắt buộc thêm vì tập đã đủ ý.",
+      "evidence": "MAP, .cache/sources/map/README.md dòng 11 ('Tên file nhạy cảm bị che'), dòng 25 ('Không giữ đường dẫn đầy đủ, raw command, nội dung kết quả hay lỗi')",
+      "fix": "Không cần sửa; nếu muốn: '... bỏ đường dẫn đầy đủ, lệnh shell thô, nội dung file và nội dung lỗi.'"
+    }
+  ],
+  "notes": "Vòng 2: drift --video P4-08 = 0 commit mới, pin map = HEAD 2e2fc4b (30/11/2026), không có ref đổi nên không cần diff. Các mục vòng 1 đã sửa đúng theo README HEAD: s08 có mô tả shell/agent (dòng 25), s10 nêu đúng điều kiện npm install --ignore-scripts / npm run check / khởi động lại dsh (dòng 33, 35); nhãn tiếng Việt 'Bạn', 'Đang chạy', 'Tất cả', 'Khác', 'Mở Harness Map' khớp locale trong client.js dòng 786-788. Không còn ý đã cũ; chỉ còn 2 ghi chú thấp."
+}

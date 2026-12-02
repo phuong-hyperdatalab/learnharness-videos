@@ -1,0 +1,16 @@
+{
+ "code": "P3-03",
+ "verdict": "pass",
+ "summary": "Vong 2: 0 cao, 0 vua; loi vong 1 (s01 trich nguyen van OpenAI, s06 khoang mot trieu dong) da sua dung. Con 5 muc thap tuy chon: s07 them y agent con ke thua AGENTS.md nhung ngu canh rieng, 'moi tac vu' thay 'moi thay doi'; s09 loi doc nhac Pi o dong Cong cu va 'lenh xac minh ghi san trong repo' o dong Phan hoi, vien cyan chu quan (dong Trang thai vien ca Claude Code va Pi); s06 'mot trieu dong' co chu y theo bai OpenAI.",
+ "reviewed_at": "2026-12-02T16:33:20+00:00",
+ "script_sha256": "f43e5b632baab48fa6af2271030c8b6dd55820ef430e3f846df4e5fbcce4bc6f",
+ "refs": [
+  "HD-CLAUDE",
+  "HD-CODEX",
+  "HD-PI"
+ ],
+ "source_commits": {
+  "lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"
+ },
+ "open_findings": 0
+}

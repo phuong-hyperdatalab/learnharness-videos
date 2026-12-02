@@ -1,0 +1,14 @@
+{
+ "code": "P4-05",
+ "verdict": "pass",
+ "summary": "Vong 2: 0 cao, 0 vua. Loi cao vong 1 (s03 nam goi/ba goi cot loi) da sua, 4 vai xac nhan khop HEAD 841f76d (drift 0). Con 4 thap tuy chon: s08 lam ro /ten khong bao loi, s09 mo hinh khong duoc bao khi sua than, s04 file phang <name>.md, s06 nhan 'mac dinh'.",
+ "reviewed_at": "2026-12-02T16:32:49+00:00",
+ "script_sha256": "0c9ec3a091c9e794aed461480255df5ffa09e5bb902b68f863cd1b04cb644345",
+ "refs": [
+  "DSH-SKILL"
+ ],
+ "source_commits": {
+  "dsh": "841f76d3c51966375ebed9b25512ebce4ac02079"
+ },
+ "open_findings": 0
+}

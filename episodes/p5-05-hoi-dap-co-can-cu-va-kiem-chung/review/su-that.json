@@ -1,0 +1,31 @@
+{
+  "role": "su-that",
+  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s03-chi-doi-cach-chia-vai",
+      "claim": "Trang dự án dặn rõ: đổi tính năng giữa các lần chạy là phép so sánh mất giá trị.",
+      "problem": "Ý 'làm mất giá trị phép so sánh' (invalidates the comparison) nằm ở README của projects/project-05, không ở trang dự án docs. Trang docs/en chỉ nói giữ tính năng cố định để biến duy nhất là cách chia vai; trang docs/vi chỉ nói 'giữ nó nhất quán qua tất cả các lần chạy'. Ý đúng, chỉ ghi sai chỗ.",
+      "evidence": "PRJ05 lhe@fe2c4eb: projects/project-05/README.md dòng 47-49 ('Changing the feature between variants invalidates the comparison'); docs/en/projects/project-05-grounded-qa-verification/index.md dòng 35-36; docs/vi/.../index.md dòng 12",
+      "fix": "README của dự án dặn rõ: đổi tính năng giữa các lần chạy là phép so sánh mất giá trị."
+    },
+    {
+      "severity": "thap",
+      "segment": "s09-so-lieu-chua-noi-dieu-gi",
+      "claim": "Mỗi biến thể chỉ có một lần chạy, là bản giải mẫu chứ chưa phải nghiên cứu thống kê.",
+      "problem": "Nguồn không ghi số lần chạy bằng con số; README chỉ nói ba thư mục là 'three independent runs of the same feature', mỗi biến thể có đúng một file evaluator-rubric.md với một điểm tổng. 'n = 1' là suy ra hợp lý từ đó, không phải câu nguồn viết. Chấp nhận được, ghi để trọng tài biết đây là suy luận.",
+      "evidence": "PRJ05 lhe@fe2c4eb: projects/project-05/README.md dòng 35-38; solution/*/evaluator-rubric.md (mỗi file một mục Overall)",
+      "fix": "Giữ nguyên, hoặc: 'Mỗi biến thể chỉ có một bản giải và một lần chấm, là bản giải mẫu chứ chưa phải nghiên cứu thống kê.'"
+    },
+    {
+      "severity": "thap",
+      "segment": "s09-so-lieu-chua-noi-dieu-gi",
+      "claim": "Thêm vai là thêm vòng sửa, còn thời gian và token thì nguồn không ghi.",
+      "problem": "Đúng về token và thời gian thực chạy. Lưu ý sprint-contract.md có ghi 'Duration: 1 sprint' và các rubric ghi ngày 2026-03-30, nhưng không có thời lượng hay token cho từng biến thể nên câu vẫn đứng được. 'Thêm vòng sửa': bản một vai không ghi vòng sửa nào, B hai vòng, C ba vòng, khớp nguồn.",
+      "evidence": "PRJ05 lhe@fe2c4eb: solution/plan-gen-eval/sprint-contract.md dòng 7; solution/gen-eval/evaluator-rubric.md dòng 28-29; solution/plan-gen-eval/evaluator-rubric.md dòng 29",
+      "fix": "Có thể giữ nguyên; nếu muốn chặt: 'còn thời gian chạy và token cho từng biến thể thì nguồn không ghi.'"
+    }
+  ],
+  "notes": "Đã đối chiếu mọi con số với PRJ05 ở HEAD fe2c4eb: điểm tổng 1.6/3.3/4.9 (khớp trung bình 13/8, 26/8, 39/8), tiêu chí trích dẫn 1/3/5, 8 tiêu chí thang 1-5, chuỗi 2.8→3.1→3.3 và 4.2→4.6→4.8→4.9, cắt 100 ký tự, 10 tiêu chí chấp nhận, 7 bước kiểm chứng (bước 4 là dán ra để kiểm), 3 mục ngoài phạm vi, MOCK_PATTERNS theo từ khóa, tên ba tài liệu mẫu, người chấm bản một vai là 'Self'. Không có phát hiện cao hay vừa; ba mục thấp chỉ về chỗ ghi nguồn và độ chặt của câu."
+}

@@ -1,0 +1,9 @@
+{"role": "su-that", "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+ "findings": [
+  {"severity": "thap", "segment": "s09-bang-nam-he-thong-con",
+   "claim": "Ô mạnh nhất mỗi dòng viền cyan.",
+   "problem": "Việc chọn 'ô mạnh nhất' cho từng dòng không có trong nguồn: ba bảng ánh xạ chấm riêng từng sản phẩm (HD-PI ghi rõ 'mang tính chủ quan'), không so trực tiếp; ở dòng Chỉ dẫn và Phản hồi cả hai/ba bên đều được khen. Lời đọc không khẳng định bên nào thắng nên không sai, chỉ là phán đoán biên tập trên hình.",
+   "evidence": "HD-CLAUDE docs/vi/harness-designs/claude-code/index.md dòng 62-68; HD-CODEX docs/vi/harness-designs/codex/index.md dòng 50-56; HD-PI docs/vi/harness-designs/pi/index.md dòng 64-72",
+   "fix": "Chỉ viền cyan ở dòng nguồn có nhận định rõ (Môi trường: Codex 'dấu ấn đặc trưng'; Trạng thái: Claude Code 'triển khai tham chiếu'), hoặc thêm nhãn nhỏ \"đánh giá chủ quan\" dưới bảng."}
+ ],
+ "notes": "Vòng 2: các lỗi vòng 1 đã sửa đúng (câu trích s01 nay là nguyên văn OpenAI, s06 '~1.000.000 dòng'/'khoảng một triệu', s05 'có thể buộc', s07 'đội OpenAI cưỡng chế bằng môi trường'); đã mở lại openai.com/index/harness-engineering xác nhận câu trích, 'a million lines of code', AGENTS.md 'roughly 100 lines', worktree + log/metric/trace. Mọi số liệu khác (4 tầng CLAUDE.md, 200 dòng/25KB, nén 5 tầng, 7 chế độ quyền + ML, history.jsonl, spawn_agent/wait_agent, .codex/agents/*.toml, build_environment_update_item, Pi ~20 nghìn token, /tree) truy được về HD-CLAUDE/HD-CODEX/HD-PI ở lhe@fe2c4eb; không còn phát hiện cao hay vừa."}

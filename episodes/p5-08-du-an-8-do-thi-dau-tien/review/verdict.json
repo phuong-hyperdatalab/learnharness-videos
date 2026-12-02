@@ -1,0 +1,14 @@
+{
+ "code": "P5-08",
+ "verdict": "pass",
+ "summary": "Vong 1 pass: 4 vai khong co phat hien cao/vua; dsh khong ap dung; 7 phat hien thap (thuat ngu canh quay lai/quy tac dinh tuyen, s02 phong dai nhe, s09 thieu y nut duyet chan gi, s10 dinh vi that bai nen la chi so do, nhan tim s06) de tuy chon",
+ "reviewed_at": "2026-12-02T16:29:50+00:00",
+ "script_sha256": "1f8e59ac5fa2656f17e8e350cb0574c1f5ea91337cf5479699d9c9bc2943ac65",
+ "refs": [
+  "PRJ08"
+ ],
+ "source_commits": {
+  "lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"
+ },
+ "open_findings": 0
+}

@@ -1,0 +1,9 @@
+{"role": "su-pham", "source_commits": {"lhe": "fe2c4eb"},
+ "findings": [
+  {"severity": "thap", "segment": "s09-go-tung-thanh-phan",
+   "claim": "Gỡ máy quét khỏi câu chuyện này, ta chỉ còn một câu trả lời lạ và vài dòng log.",
+   "problem": "Hơi tuyệt đối: log DEBUG đã đủ lần ra documentId ở s04, nên gỡ máy quét vẫn còn dấu vết; cái mất là phép thử lặp lại được để xác nhận và kiểm lại. Nguồn (index.md dòng 12) chỉ gợi ý ablation, không kết luận như vậy.",
+   "evidence": "PRJ06 docs/vi/projects/project-06-runtime-observability-and-debugging/index.md:12; kịch bản s04",
+   "fix": "Gỡ máy quét khỏi câu chuyện này, ta vẫn lần được dấu vết trong log, nhưng mất cách xác nhận và kiểm lại sau khi sửa."}
+ ],
+ "notes": "Đúng flow F8, mở H2 (trích README dòng 45), kết E5 cây ba nhánh theo data/flows.json; lint sạch (868 từ, 0 lỗi). Thuật ngữ nhất quán (harness, starter/solution, log có cấu trúc, ablation); tình huống giả định và đề xuất của kênh được nói rõ, không phóng đại. Tập sau nhắc Harness Flow sáu nhóm khớp P4-07 đăng kế tiếp trong schedule.json."}

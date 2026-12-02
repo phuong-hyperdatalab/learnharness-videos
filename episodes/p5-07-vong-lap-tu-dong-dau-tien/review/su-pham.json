@@ -1,0 +1,9 @@
+{"role": "su-pham", "source_commits": {"lhe": "fe2c4eb"},
+ "findings": [
+  {"severity": "thap", "segment": "s12-thu-thach-muoi-lam-phut",
+   "claim": "Mười lăm phút chưa viết nổi điều kiện dừng thì việc đó chưa sẵn sàng để vòng lặp hóa.",
+   "problem": "Câu khẳng định tuyệt đối là quy tắc của kênh, PRJ07 không nêu ngưỡng 15 phút; người xem có thể hiểu là quy tắc của khóa học.",
+   "evidence": "docs/vi/projects/project-07-loop-engineering-first-loop/index.md (không có mốc 15 phút; chỉ yêu cầu điều kiện dừng ở dòng 96)",
+   "fix": "Mười lăm phút mà vẫn chưa viết nổi điều kiện dừng thì đó là dấu hiệu việc này chưa sẵn sàng để vòng lặp hóa."}
+ ],
+ "notes": "Đúng flow F6, mở H3 (file trạng thái báo lỗi, được giải ở s10), kết E1 (thử thách 15 phút) theo data/flows.json; lint sạch (0 lỗi, 0 cảnh báo). Thuật ngữ khớp docs/vi PRJ07 (maker-checker, goal loop, timer loop, loop-state.md, điều kiện dừng, trần chất lượng); câu nối P3-02 đúng tập đăng kế tiếp theo data/schedule.json; không thấy phóng đại hay mâu thuẫn với P5-06/P5-08."}

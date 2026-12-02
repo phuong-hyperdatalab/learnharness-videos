@@ -1,0 +1,3 @@
+{"role": "dsh", "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+ "findings": [],
+ "notes": "không áp dụng (vòng 2): P3-02 chỉ có ref L14 (nguồn lhe, HEAD fe2c4eb), không có ref thuộc dsh/installer/flow/map; kịch bản sau sửa vẫn không nhắc lệnh, gói, sự kiện, khoá cấu hình hay phiên bản nào của DeepSeek Harness."}

@@ -1,0 +1,23 @@
+{
+  "role": "nguon",
+  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s09-phien-ba-nguoi-duyet-dung-do-thi",
+      "claim": "Ta chạy ít nhất hai vòng, tự tay quyết, rồi so với nút xác minh.",
+      "problem": "thiếu ý mới ở nguồn: bản ghi thí nghiệm ba còn hỏi nút phê duyệt đã chặn được gì mà nút xác minh bỏ lọt; đây là lý do có người duyệt. Câu hiện tại đúng nhưng chỉ nói nửa đầu.",
+      "evidence": "PRJ08 lhe@fe2c4eb docs/vi/projects/project-08-graph-engineering-first-graph/index.md dòng 66; docs/en/... dòng 66 (\"Did the approval node catch anything the verify node missed?\")",
+      "fix": "Ta chạy ít nhất hai vòng, tự tay quyết, rồi so với nút xác minh: ta có đồng ý với nó không, và ta có chặn được thứ gì nó bỏ lọt không."
+    },
+    {
+      "severity": "thap",
+      "segment": "s10-nhin-lai-vong-thanh-do-thi",
+      "claim": "Bước nào hỏng, ta chỉ thẳng vào cạnh sai.",
+      "problem": "bỏ sót bảng đo kết quả của nguồn (5 chỉ số × 3 thí nghiệm: tính nhìn thấy cấu trúc, định vị thất bại, chi phí cộng tác, tính quan sát, độ tin cậy). Kịch bản chỉ chạm định vị thất bại và chi phí song song; không nhắc chi phí vẽ đồ thị hay thời gian chờ duyệt so với giá trị vấn đề chặn được. Không sai, chỉ là ý có thể thêm một câu.",
+      "evidence": "PRJ08 lhe@fe2c4eb docs/vi/projects/project-08-graph-engineering-first-graph/index.md dòng 68-76",
+      "fix": "Tuỳ chọn, thêm sau câu trên: \"Trang dự án còn bắt đo cái giá: vẽ đồ thị mất bao lâu, và thời gian chờ người duyệt có đáng với lỗi chặn được không.\""
+    }
+  ],
+  "notes": "drift --video P5-08: 0 commit mới từ pin ở mọi nguồn; HEAD lhe = fe2c4eb trùng commit kịch bản ghi, trang dự án 8 chỉ có một commit (79450b0, 2026-08-04). Đối chiếu từng đoạn s01-s11 với bản vi và en ở HEAD: mọi ý (ba nhánh, state.md, bốn thuộc tính nút, cạnh điều kiện/cạnh lùi, ba luật if-then, graph.md, cạnh ẩn, fan-out/fan-in, worktree, đo wall-clock/token/chất lượng, đạt một phần về nút nghiên cứu, nút người, luật hết giờ N giờ, định dạng interrupt, ít nhất 2 vòng) còn đúng; không có phần bị xoá hay số liệu đổi. Chỉ có hai bỏ sót nhỏ mức thấp."
+}

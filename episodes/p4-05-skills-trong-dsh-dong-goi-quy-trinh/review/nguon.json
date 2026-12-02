@@ -1,0 +1,31 @@
+{
+  "role": "nguon",
+  "source_commits": {"dsh": "841f76d3c51966375ebed9b25512ebce4ac02079"},
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s09-kiem-tra-va-cai-gia",
+      "claim": "Sửa phần thân thì lần nạp sau đọc bản mới, không phải làm gì thêm.",
+      "problem": "Đúng nhưng thiếu giới hạn nguồn nêu rõ: sửa thân không đổi digest danh mục và không báo cho mô hình; bản đã nạp trước đó vẫn nằm trong lịch sử, mô hình phải gọi lại tool skill mới thấy bản mới.",
+      "evidence": "DSH-SKILL: packages/skill/tool-skill/README.md dòng 270 (\"Bodies are not versioned — body-only edits do not change the catalog digest or notify the model\"); packages/skill/skill-filesystem/README.md dòng 152.",
+      "fix": "\"Sửa phần thân thì lần nạp sau đọc bản mới; có điều mô hình không được báo, bản đã nạp trước đó vẫn nằm trong lịch sử.\""
+    },
+    {
+      "severity": "thap",
+      "segment": "s04-viet-file-skill",
+      "claim": "trong repo, tạo thư mục chấm dsh, skills, rồi một thư mục con mang đúng tên skill ... Bên trong là file SKILL viết hoa, đuôi md.",
+      "problem": "Bỏ sót (không sai): provider còn nhận file phẳng <name>.md ở gốc thư mục skills, và khóa tùy chọn user-invocable: false (ẩn khỏi /tên).",
+      "evidence": "DSH-SKILL: packages/skill/skill-filesystem/README.md dòng 36-38.",
+      "fix": "Tùy chọn: \"skill ngắn cũng có thể là một file phẳng, tên skill chấm md\"."
+    },
+    {
+      "severity": "thap",
+      "segment": "s06-nam-thu-muc-goc",
+      "claim": "rồi hai thư mục tương ứng ở thư mục home của bạn.",
+      "problem": "Đúng với bảng mặc định. Chi tiết nhỏ: thư mục người dùng là <dshHome>/skills và <agentsHome>/skills, mặc định ~/.dsh, ~/.agents nhưng đổi được qua DSH_HOME, DSH_AGENTS_HOME; có thêm gốc bundled hạng 600 khi cấu hình.",
+      "evidence": "DSH-SKILL: packages/skill/skill-filesystem/README.md dòng 48-56, 71-75.",
+      "fix": "Không bắt buộc; nếu muốn, thêm chữ \"mặc định\" vào nhãn thanh 400 và 500 trên hình."
+    }
+  ],
+  "notes": "Vòng 2. sources.py drift --video P4-05: dsh 0 commit mới, HEAD = pin 841f76d (commit gần nhất chạm packages/skill: release 0.2.3-alpha.3, 28/11). Phát hiện vừa vòng 1 (s03 'ba gói') đã sửa đúng: lời đọc nói họ có năm gói, ba gói cốt lõi cho skill trên đĩa, nhãn hình 'ba gói cốt lõi của họ skill' khớp README nhóm dòng 25-31. Đối chiếu lại s01-s10 với README nhóm, skill-filesystem, tool-skill ở HEAD: câu lỗi, danh mục trước request đầu, 500 ký tự, năm hạng, dò một cấp, /tên, <skill_content>, chống nạp lại, disable-model-invocation, thân không giới hạn cỡ, gửi lại cả danh mục đều khớp; chỉ còn 3 mục thấp."
+}

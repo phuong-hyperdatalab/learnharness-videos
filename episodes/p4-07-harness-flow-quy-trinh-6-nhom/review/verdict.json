@@ -1,0 +1,15 @@
+{
+ "code": "P4-07",
+ "verdict": "pass",
+ "summary": "Vong 2: 0 cao, 0 vua. Cac muc vong 1 (s03 Install/Enable now, developer preview + dsh 0.2.x, npm run check tuy chon, Node>=22; s07 xoa tai nguyen; s08 tinh huong vi du) da sua, dsh va su-that khong con phat hien. Con 4 thap tuy chon, chap nhan khong sua: s02 sau nhom la sau loi vao bundle; s08 ngoai le .example/.sample/.template ngoai .ssh; s07 routing con don worktree; s03 doi 'Tiep theo' thanh 'De cai'. Drift 0, flow 8c395eb, dsh 841f76d trung pin.",
+ "reviewed_at": "2026-12-02T16:35:41+00:00",
+ "script_sha256": "1cd4ecf74cb309a6c8e57e8b0880ea4c690854572cd7d75c62683f5680bf660c",
+ "refs": [
+  "FLOW",
+  "FLOW-ROUTING"
+ ],
+ "source_commits": {
+  "flow": "8c395ebbed86d1c6bbc68f6f6a0fff0549d01032"
+ },
+ "open_findings": 0
+}

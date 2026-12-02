@@ -1,0 +1,6 @@
+{
+  "role": "dsh",
+  "source_commits": {"lhe": "fe2c4eb"},
+  "findings": [],
+  "notes": "không áp dụng: P5-07 chỉ có ref PRJ07 thuộc nguồn lhe, không có ref thuộc dsh, installer, flow hay map. Kịch bản không nhắc lệnh, gói, sự kiện hay khoá cấu hình nào của DeepSeek Harness (chỉ /goal, /loop, automation của Codex, git, tmux, ./init.sh theo PRJ07)."
+}

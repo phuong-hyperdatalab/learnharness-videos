@@ -1,0 +1,16 @@
+{
+ "code": "P3-04",
+ "verdict": "pass",
+ "summary": "Vong 2: ca 2 muc cao vong 1 da sua (s07 bo bat bien luc chay, khop architecture.md:136; s06 E2B -> may tu xa qua SSH/fs-ssh) va cac muc thap (s03 credentials + thu tu patch, s04 agent.inject, s07 cau session log, s10 chu thich dump-config). Drift 0 commit tu pin; lint sach. Con 1 muc thap su-that s05 ('chi yeu cau dang ky bo dieu hop') dien giai hoi manh nhung khong sai ban chat (architecture.md:156), chap nhan, khong bat buoc sua.",
+ "reviewed_at": "2026-12-02T16:32:27+00:00",
+ "script_sha256": "fe4ce03d7e3177c517b634b1ddc5f3d879078b477c6a2c143d9048da1dbc3492",
+ "refs": [
+  "HD-DSH",
+  "DSH-ARCH"
+ ],
+ "source_commits": {
+  "dsh": "841f76d3c51966375ebed9b25512ebce4ac02079",
+  "lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"
+ },
+ "open_findings": 0
+}

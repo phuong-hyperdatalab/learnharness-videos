@@ -1,0 +1,9 @@
+{"role": "su-that", "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+ "findings": [
+  {"severity": "thap", "segment": "s10-nhin-lai-vong-thanh-do-thi",
+   "claim": "Bước nào hỏng, ta chỉ thẳng vào cạnh sai.",
+   "problem": "Nguồn chỉ đặt đây là câu hỏi đo lường ('Khi thất bại có thể chỉ thẳng cạnh nào sai không?'), không khẳng định đồ thị đảm bảo điều đó. Trong nhật ký giả định thì chấp nhận được, nhưng câu đang nói như một kết quả chắc chắn.",
+   "evidence": "PRJ08 docs/vi/projects/project-08-graph-engineering-first-graph/index.md:73 (bảng 'Cách đo lường kết quả', hàng 'Định vị thất bại'); en index.md cùng bảng",
+   "fix": "Bước nào hỏng, ta thử chỉ thẳng vào cạnh sai, đó cũng là một chỉ số trang dự án bảo bạn tự đo."}
+ ],
+ "notes": "Đối chiếu từng ý với PRJ08 ở HEAD (vi, en): ba tên nhánh (dòng 23), state.md 'bàn làm việc chung' (24), bốn thuộc tính nút và hai loại cạnh (30-32), bốn trường trạng thái (34), ba luật if-then (37-39), graph.md mermaid + bảng nút/cạnh (41, 80), 'ít nhất một cạnh ẩn' (42), ví dụ tách xác minh test+lint/đánh giá code (50), fan-out/fan-in và chuẩn 'cả hai đạt' (52-53), worktree (54), wall-clock/token/chất lượng và chi phí điều phối (55), 'đạt một phần' quay về nút nghiên cứu (63), nút người, N giờ, auto-reject/auto-escalate (64; en:64), định dạng interrupt bốn ý (65), ít nhất 2 vòng (66), 'đồ thị không phải phát minh mới' (9), Claude Code hoặc Codex (13). Kịch bản không đưa con số nào ngoài các ngưỡng nguồn có; nhật ký nói rõ là giả định; 'dự án 8 chỉ có tài liệu' khớp CLAUDE.md của lhe. Không có phát hiện cao hay vừa."}

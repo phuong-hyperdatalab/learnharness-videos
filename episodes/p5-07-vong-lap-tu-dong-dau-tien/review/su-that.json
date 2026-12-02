@@ -1,0 +1,9 @@
+{"role": "su-that", "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+ "findings": [
+  {"severity": "thap", "segment": "s11-bang-do-ba-thi-nghiem",
+   "claim": "Đo năm thứ trên cả ba thí nghiệm: ... và điều kiện dừng có đáng tin không.",
+   "problem": "Hàng 'Độ tin cậy' trong bảng đo chỉ hỏi 'điều kiện dừng có đáng tin không' ở Thí nghiệm 1; Thí nghiệm 2 hỏi vòng lặp có chạy mất kiểm soát không, Thí nghiệm 3 hỏi vòng lặp có kẹt ở cùng một chỗ không. Áp câu hỏi của Thí nghiệm 1 cho cả ba là gộp hơi quá tay (không sai, nhưng chưa sát nguồn).",
+   "evidence": "PRJ07 docs/vi/projects/project-07-loop-engineering-first-loop/index.md dòng 131",
+   "fix": "... thời gian tiết kiệm, và độ tin cậy: điều kiện dừng có đáng tin, vòng lặp có chạy mất kiểm soát hay kẹt một chỗ không."}
+ ],
+ "notes": "Đã đối chiếu mọi con số và tên với PRJ07 ở lhe@fe2c4eb: ba nhánh (dòng 35), năm file harness (dòng 19, khớp projects/project-06/solution), 80% độ phủ và endpoint API (dòng 37), bốn mục goal.md (43-47), 10-30 phút, ít nhất 2 giờ (74-75), ít nhất 5 vòng (103), ít nhất hai phiên bản goal.md (135), tmux/screen (27), câu trần chất lượng (121), bảng đo (125-131). Câu 'repo chưa có code dự án 7' khớp lhe CLAUDE.md dòng 39 và thư mục projects/ chỉ có project-01..06; loop-state.md ở s01/s10 đã ghi rõ là ví dụ giả định; P3-02 đúng là tập đăng kế tiếp theo data/schedule.json. Chỉ một ý mức thấp."}

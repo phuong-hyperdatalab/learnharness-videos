@@ -1,0 +1,14 @@
+{
+ "code": "P5-07",
+ "verdict": "pass",
+ "summary": "Vòng 1: 0 cao, 0 vừa; 4 thấp (s07 thiếu câu suy ngẫm, s11 độ tin cậy gộp/thiếu ý vòng lặp hóa, s12 ngưỡng 15 phút là quy tắc kênh) chấp nhận, không bắt buộc sửa. Số liệu, tên khớp PRJ07 @ lhe fe2c4eb; dsh không áp dụng.",
+ "reviewed_at": "2026-12-02T16:30:44+00:00",
+ "script_sha256": "0a6eec953c70a97a97de70711d98b9ffc2b97d674c4445ce788fe6cf105a2ea4",
+ "refs": [
+  "PRJ07"
+ ],
+ "source_commits": {
+  "lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"
+ },
+ "open_findings": 0
+}

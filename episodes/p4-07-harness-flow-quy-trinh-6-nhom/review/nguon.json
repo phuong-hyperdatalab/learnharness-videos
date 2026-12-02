@@ -1,0 +1,19 @@
+{"role": "nguon", "source_commits": {"flow": "8c395ebbed86d1c6bbc68f6f6a0fff0549d01032"},
+ "findings": [
+  {"severity": "thap", "segment": "s02-sau-nhom-mot-preset",
+   "claim": "Nó mang một preset riêng và sáu nhóm việc, mỗi nhóm là một skill. ... Preset Standard của dsh vẫn nguyên.",
+   "problem": "Ý bỏ sót (đã nêu ở vòng 1, chưa xử lý): README nói sáu nhóm là sáu entry point của bundle, không phải giới hạn toàn bộ catalog; tool/skill khác đã cài trong dsh vẫn có thể xuất hiện. README cũng nói bundle không thay Mini Harness. Không sai, chỉ thiếu một vế giúp người xem không hiểu nhầm preset khoá agent vào đúng sáu skill.",
+   "evidence": "FLOW: .cache/sources/flow/README.md dòng 3 và 16 (flow@8c395eb)",
+   "fix": "Tùy chọn thêm sau câu Preset Standard: \"Sáu nhóm là sáu lối vào của bundle; tool và skill khác đã cài trong dsh vẫn dùng được.\""},
+  {"severity": "thap", "segment": "s08-guard-chan-file-env",
+   "claim": "File mẫu đuôi example vẫn đọc được.",
+   "problem": "Rút gọn: ngoại lệ fixture gồm hậu tố .example/.sample/.template và chỉ áp dụng khi nằm ngoài thư mục .ssh. Câu hiện tại không sai.",
+   "evidence": "FLOW: .cache/sources/flow/README.md dòng 24 (flow@8c395eb)",
+   "fix": "Có thể giữ nguyên; hoặc \"File mẫu đuôi example, sample hay template ngoài thư mục ssh vẫn đọc được.\""},
+  {"severity": "thap", "segment": "s07-bon-gio-phat-hanh",
+   "claim": "cái duyệt đó không cho phép commit, push, merge, deploy hay xóa tài nguyên.",
+   "problem": "Đã sửa theo vòng 1 và đúng HEAD; routing.md còn liệt kê thêm dọn worktree. Không bắt buộc bổ sung.",
+   "evidence": "FLOW-ROUTING: .cache/sources/flow/routing.md dòng 17 (flow@8c395eb)",
+   "fix": "Giữ nguyên là được."}
+ ],
+ "notes": "drift --video P4-07: 0 commit mới từ pin; HEAD của flow = pin 8c395eb, trùng commit ghi trong kịch bản, không cần diff. Đối chiếu s01-s10 với README.md, routing.md (và package.json cho Node >=22, dsh >=0.2.2-rc.5 <0.3.0) ở HEAD: không có ý nào đã cũ hay sai; các góp ý s07, s08 của vòng 1 đã được đưa vào, chỉ còn 3 điểm thấp tùy chọn."}

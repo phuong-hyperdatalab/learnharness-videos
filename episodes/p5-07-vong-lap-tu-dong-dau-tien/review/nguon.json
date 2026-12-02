@@ -1,0 +1,14 @@
+{"role": "nguon", "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+ "findings": [
+  {"severity": "thap", "segment": "s07-nhip-tim-giam-sat",
+   "claim": "Ghi số vấn đề tìm thấy, tự sửa, báo nhầm, làm tệ hơn, và thời gian bạn ngồi canh.",
+   "problem": "thiếu ý: bước 5 'Suy ngẫm' của Thí nghiệm 2 (việc giám sát có đáng tự động hóa không; nếu không đáng thì chọn sai việc hay vòng lặp thiết kế kém) chỉ có ở hình (cán cân), lời đọc không nói",
+   "evidence": "PRJ07 docs/vi/projects/project-07-loop-engineering-first-loop/index.md dòng 84 (en dòng 82) @ lhe fe2c4eb",
+   "fix": "Thêm một câu cuối s07: 'Rồi tự hỏi: thời gian tiết kiệm có hơn thời gian ngồi canh không; nếu không, bạn chọn sai việc hay thiết kế vòng lặp chưa tốt?'"},
+  {"severity": "thap", "segment": "s11-bang-do-ba-thi-nghiem",
+   "claim": "Câu cuối của bản tổng kết: trần chất lượng nằm ở năng lực maker, hay năng lực checker?",
+   "problem": "thiếu ý (không sai): bản tổng kết nộp bài ở HEAD còn yêu cầu nêu những việc nào hợp và không hợp để vòng lặp hóa, và hỏi 'điều gì xảy ra nếu bạn không can thiệp'; cột độ tin cậy của Thí nghiệm 2 hỏi vòng lặp có chạy mất kiểm soát không. Kịch bản bỏ qua, chấp nhận được vì độ dài",
+   "evidence": "PRJ07 vi index.md dòng 116-121, 131, 140 @ lhe fe2c4eb",
+   "fix": "Tùy chọn: ở s11 thêm 'và ghi lại việc nào đáng vòng lặp hóa, việc nào không'."}
+ ],
+ "notes": "drift --video P5-07: 0 commit mới từ pin ở mọi nguồn; HEAD lhe = fe2c4eb, trang PRJ07 (vi/en) sửa lần cuối ở 97660a6 (9/7/2026). Mọi ý, số liệu (80%, 10-30 phút, 2 giờ, 5 vòng, goal.md >= 2 lần lặp, N lần đạt liên tiếp) và cấu trúc ba thí nghiệm khớp HEAD; câu 'dự án 7 chưa có code' đúng (projects/ chỉ có 01-06, CLAUDE.md dòng 39). Chỉ có 2 thiếu sót mức thấp."}

@@ -1,0 +1,6 @@
+{
+  "role": "dsh",
+  "source_commits": {"dsh": "841f76d", "lhe": "fe2c4eb"},
+  "findings": [],
+  "notes": "Vòng 2: cả 4 mục vòng 1 đã sửa: s07 bỏ 'bất biến lúc chạy', thay bằng 'đầu vào mới phải đi qua sự kiện phiên' (architecture.md:136); s06 đổi E2B sang fs-ssh/máy từ xa qua SSH, Bash·PTY·LSP đi theo (capability-seams.md:848, architecture.md:146); s03 thêm credentials (architecture.md:23); s10 chú thích 'mỗi dòng cấu hình gắn một plugin' (architecture.md:34-37). Ý mới agent.inject() (architecture.md:167), agent/pre-step nhận/viết lại/từ chối (architecture.md:118), adapter seam ctx.llm (65, 156) và 'không có lõi đặc quyền để vá' (11) đều có ở HEAD; drift 0 commit từ pin, không có upgrade guide mới; kịch bản không hướng dẫn cài đặt và đã nhắc developer preview ở s02, s09."
+}

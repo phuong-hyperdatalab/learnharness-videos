@@ -1,0 +1,9 @@
+{"role": "su-pham", "source_commits": {"flow": "8c395eb"},
+ "findings": [
+  {"severity": "thap", "segment": "s03-cai-bundle-chon-preset",
+   "claim": "Muốn kiểm tra bundle trước, ... chạy lệnh npm run check. ... Tiếp theo, trong dsh mở Plugins, chọn Add plugin",
+   "problem": "Sau khi sửa vòng 1, đoạn mở bằng bước tùy chọn (npm run check) rồi nói 'Tiếp theo', khiến người xem vẫn có thể hiểu kiểm tra là bước bắt buộc liền trước khi cài; thứ tự cài chính bị đẩy xuống cuối đoạn.",
+   "evidence": "flow@8c395eb README.md: cài qua Plugins > Add plugin; npm run check nằm ở mục Kiểm tra phát triển",
+   "fix": "Đổi 'Tiếp theo,' thành 'Để cài,' (hoặc đưa câu cài lên trước, câu npm run check thành ghi chú tùy chọn ở cuối)."}
+ ],
+ "notes": "Vòng 2: hai góp ý thấp vòng 1 đã được sửa (npm run check thành tùy chọn, s08 'tình huống dễ gặp trong ví dụ của ta'); s03 đã nhắc developer preview và dsh 0.2.x, có Install/Enable now. Kịch bản đúng F6/H7/E4 theo data/flows.json, lint sạch (0 lỗi, 860 từ), thuật ngữ khớp tên nhóm bundle và P4-06, câu cuối nhắc Harness Map đúng tập kế tiếp P4-08; không thấy phóng đại. Chỉ còn một góp ý thấp về mạch câu ở s03."}

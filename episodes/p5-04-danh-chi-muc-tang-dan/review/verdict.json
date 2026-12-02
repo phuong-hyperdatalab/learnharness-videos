@@ -1,0 +1,14 @@
+{
+ "code": "P5-04",
+ "verdict": "pass",
+ "summary": "Vong 2: 0 cao, 0 vua, 2 thap (su-that, chi luu y hinh). Muc vua s10 vong 1 da sua dung (gom tu README dong 39-41 + clean-state-checklist.md, nhan hinh README + checklist); cac muc thap s03/s05/s07/s09 da sua. Luu y hinh: s01 neu hien cau hoi thi dung cau tieng Anh co 'retrieval' de starter tra loi tron tru (qa-service.ts 28-31, 110-127); s04 length=1639 la do dai LF, quay may Windows autocrlf se ra 1685, so doan van 5. lhe HEAD = pin fe2c4eb, drift 0, lint sach, dsh khong ap dung.",
+ "reviewed_at": "2026-12-02T16:32:57+00:00",
+ "script_sha256": "ea7813f5ef5d5a339582bcd70fa79f53ef59933672d3cb55bef00a1873072576",
+ "refs": [
+  "PRJ04"
+ ],
+ "source_commits": {
+  "lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"
+ },
+ "open_findings": 0
+}

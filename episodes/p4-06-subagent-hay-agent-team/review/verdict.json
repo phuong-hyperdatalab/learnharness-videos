@@ -1,0 +1,15 @@
+{
+ "code": "P4-06",
+ "verdict": "pass",
+ "summary": "Vong 1: 0 cao, 2 vua chap nhan, 6 thap. Vua s07 (thieu chi phi co dinh moi request cua team: luat team + 4 schema) chap nhan: dong chi phi van dung, chi chua du ve; vua s04 (nhom ngoai tien trinh dat duoi cot fork) chap nhan: loi khong noi backend mang lich su, s09 ve dung nhanh tu spawn. Thap (s01 'dung mot thu', s10 'chi chua cau tra loi cuoi' bo qua send_message, s04 thieu DSH SDK, s08 checkout chung ca spawn/fork, s07 nhip dong nhan them viec) de tuy chon.",
+ "reviewed_at": "2026-12-02T16:30:02+00:00",
+ "script_sha256": "6c221d1cef4f3c1839d22ae6261eff2e5ee51019a422acb0b180695698ea48b3",
+ "refs": [
+  "DSH-SUBAGENT",
+  "DSH-TEAM"
+ ],
+ "source_commits": {
+  "dsh": "841f76d3c51966375ebed9b25512ebce4ac02079"
+ },
+ "open_findings": 0
+}

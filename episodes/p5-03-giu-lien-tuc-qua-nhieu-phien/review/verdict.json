@@ -1,9 +1,9 @@
 {
  "code": "P5-03",
  "verdict": "pass",
- "summary": "Vong 1: khong co phat hien cao. Chap nhan 2 muc vua: s04 'chay hai lan' van co trong docs/vi o HEAD fe2c4eb (docs/en da doi sang so sanh starter/solution, ban dich cham) - truy duoc nguon, khong sai; s10 bon muc handoff dung solution/AGENTS.md:86-91 cua PRJ03, chi lech mau voi P5-02. 3 muc thap (s04 dien dat, s09 'cham va de sot', s10 thieu tro toi templates/) la tuy chon. dsh: khong ap dung.",
- "reviewed_at": "2026-12-02T10:19:27+00:00",
- "script_sha256": "742578504df5607258285f8bc97af06f4e41e022d1239c583dfb7388c5b9be4e",
+ "summary": "Vong 4: pass. Khong con phat hien cao/vua; cac muc vong 3 da sua. Gop trung 1 muc thap (nguon+su-that+su-pham): s10 'them vuong mac va buoc tiep theo' lap y vi 'vuong mac' da nam trong bon y cua solution/AGENTS.md:84-91; file mau session-handoff.md tach Decisions Made va Blockers, them Next Steps. Chap nhan (thap, y chinh dung, hinh sau tieu de khop); tuy chon sua: 'co du cac y do, tach quyet dinh va vuong mac thanh hai muc rieng, va them buoc tiep theo'. dsh: khong ap dung. drift PRJ03 0 commit. Video chua dang.",
+ "reviewed_at": "2026-12-02T10:33:34+00:00",
+ "script_sha256": "23ac5f31c6b3f53f6d2d75dfc184d6f4651379adc3c9abadd9aece4795b55864",
  "refs": [
   "PRJ03"
  ],

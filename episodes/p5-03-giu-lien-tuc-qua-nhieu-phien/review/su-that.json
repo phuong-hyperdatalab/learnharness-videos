@@ -4,20 +4,12 @@
   "findings": [
     {
       "severity": "thap",
-      "segment": "s04-cach-chay",
-      "claim": "Làm hai lần: lần đầu không có ràng buộc, lần hai thực thi nghiêm ngặt các luật trong harness. Rồi đối chiếu với bản solution.",
-      "problem": "Truy được về docs/vi nhưng bản docs/en cùng commit đã bỏ ý 'chạy hai lần' và thay bằng 'so sánh starter với solution'; README dự án chỉ dặn chạy ít nhất hai phiên, dừng giữa chừng một lần. Ý 'hai lần chạy' chỉ còn ở bản vi (có thể là bản dịch chưa cập nhật). Câu trong kịch bản không sai so với docs/vi, nhưng trình bày như yêu cầu chính thức.",
-      "evidence": "lhe@fe2c4eb docs/vi/projects/project-03-multi-session-continuity/index.md dòng 12; docs/en/projects/project-03-multi-session-continuity/index.md dòng 12-14; projects/project-03/README.md dòng 18-19",
-      "fix": "Giữ ý dừng giữa chừng theo README, rồi nói nhẹ hơn: 'Bản tiếng Việt của khóa gợi ý chạy hai lần, lần đầu không ràng buộc, lần hai thực thi nghiêm ngặt; sau đó đối chiếu với bản solution.'"
-    },
-    {
-      "severity": "thap",
-      "segment": "s09-thieu-file",
-      "claim": "Làm được, nhưng chậm và dễ sót. Đó chính là khoảng cách bạn đo được giữa hai lần chạy.",
-      "problem": "Nhận định 'chậm và dễ sót' không có trong nguồn: starter/AGENTS.md chỉ nói khi thiếu session-handoff.md thì dựng lại trạng thái từ feature_list.json, ARCHITECTURE.md, PRODUCT.md và git diff. README chỉ nói mục tiêu là đánh giá xem progress log, handoff, scope control có cải thiện độ chính xác qua các lần restart hay không, không khẳng định kết quả.",
-      "evidence": "lhe@fe2c4eb projects/project-03/starter/AGENTS.md dòng 42-47; projects/project-03/README.md dòng 3-4",
-      "fix": "Làm được, nhưng agent phải tự suy ra những gì phiên trước đã quyết định. Hai lần chạy giúp bạn tự đo xem việc đó tốn và sót bao nhiêu."
+      "segment": "s10-lam-ngay",
+      "claim": "File session handoff mẫu trong thư mục solution có đủ các ý đó, thêm vướng mắc và bước tiếp theo.",
+      "problem": "Chưa chính xác về cấu trúc: 'vướng mắc' đã nằm trong bốn ý của AGENTS.md (blockers or decisions), nên nói 'thêm vướng mắc' là lặp. Thực tế file mẫu tách quyết định và vướng mắc thành hai mục riêng (Decisions Made, Blockers) và có thêm Next Steps.",
+      "evidence": "PRJ03 lhe@fe2c4eb: projects/project-03/solution/AGENTS.md dòng 86-91 (4 ý: accomplished, remains, blockers or decisions, files modified); projects/project-03/solution/session-handoff.md dòng 5, 33, 37, 44, 62, 66 (What Was Accomplished, What Remains, Decisions Made, Files Modified, Blockers, Next Steps)",
+      "fix": "File session handoff mẫu trong thư mục solution có đủ các ý đó, tách quyết định và vướng mắc thành hai mục riêng, và thêm bước tiếp theo."
     }
   ],
-  "notes": "Đã đối chiếu mọi chi tiết cụ thể với PRJ03 ở HEAD fe2c4eb: 7 pass + 4 not-started ở starter, 11 pass ở solution, chunk ~500 ký tự theo ranh giới đoạn, metadata (README: số từ, số dòng, số đoạn), sáu bước một-tính-năng-một-lần và câu 'nguyên nhân phổ biến nhất' (solution/AGENTS.md dòng 19-26), thứ tự phụ thuộc (dòng 37-40), bốn mục bàn giao (dòng 86-91), init.sh install/check/build, evidence grounded-qa top 2, năm nhóm checklist và mục không còn fail/not-started: đều đúng. Kịch bản không nêu số đo hay mốc giờ; tình huống s01 đã gắn nhãn giả định trên hình. Chỉ còn hai điểm mức thấp về cách diễn đạt."
+  "notes": "Đã đối chiếu mọi con số và chi tiết (500 ký tự, metadata số từ/số dòng/số đoạn, 7 pass + 4 not-started, 11 pass, sáu bước một tính năng, câu 'nguyên nhân phổ biến nhất', đồ thị phụ thuộc, 4 ý bàn giao, ba bước init.sh, evidence grounded-qa top 2, năm nhóm checklist, fallback khi thiếu handoff ở starter, 4 mục template session-handoff, tên video kế P3-01) với README, docs/en, starter/ và solution/ của PRJ03 ở HEAD fe2c4eb: đều truy được. Tình huống mở đầu đã ghi là giả định; không có số đo kết quả nào. Chỉ còn một chỗ diễn đạt mức thấp ở s10."
 }

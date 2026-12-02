@@ -1,0 +1,226 @@
+[
+ {
+  "code": "P0-01",
+  "flow": "legacy",
+  "hook": "",
+  "ending": "",
+  "why": "Đã đăng, khuôn cũ"
+ },
+ {
+  "code": "P0-02",
+  "flow": "legacy",
+  "hook": "",
+  "ending": "",
+  "why": "Đã đăng, khuôn cũ"
+ },
+ {
+  "code": "P4-01",
+  "flow": "legacy",
+  "hook": "",
+  "ending": "",
+  "why": "Đã đăng, khuôn cũ"
+ },
+ {
+  "code": "P0-03",
+  "flow": "F2",
+  "hook": "H5",
+  "ending": "E4",
+  "why": "Khái niệm repo-as-spec + bằng chứng OpenAI; trước/sau: tri thức trên Slack so với trong repo."
+ },
+ {
+  "code": "P0-04",
+  "flow": "F3",
+  "hook": "H3",
+  "ending": "E5",
+  "why": "Khái niệm ngân sách ngữ cảnh, lost-in-middle, router; debug: vì sao agent phớt lờ quy tắc ở dòng 412."
+ },
+ {
+  "code": "P4-02",
+  "flow": "F7",
+  "hook": "H4",
+  "ending": "E1",
+  "why": "dsh Cordis; viết plugin đầu tiên rồi đi theo nó qua service, effect, waterfall."
+ },
+ {
+  "code": "P1-01",
+  "flow": "F11",
+  "hook": "H1",
+  "ending": "E3",
+  "why": "Khái niệm + dsh compaction; mô phỏng cửa sổ đầy dần, ngưỡng 80%, tóm tắt, giữ 16% của W − O."
+ },
+ {
+  "code": "P1-02",
+  "flow": "F1",
+  "hook": "H6",
+  "ending": "E6",
+  "why": "Khái niệm pha khởi tạo; phản biện \"cứ để agent vừa dựng môi trường vừa code\"."
+ },
+ {
+  "code": "P5-01",
+  "flow": "F4",
+  "hook": "H7",
+  "ending": "E2",
+  "why": "Dự án 1; thí nghiệm agent trần vs harness tối giản, đo số tính năng pass."
+ },
+ {
+  "code": "P1-03",
+  "flow": "F5",
+  "hook": "H2",
+  "ending": "E4",
+  "why": "Feature list; mổ xẻ feature_list.json từng trường và máy trạng thái."
+ },
+ {
+  "code": "P1-04",
+  "flow": "F10",
+  "hook": "H4",
+  "ending": "E1",
+  "why": "Trạng thái sạch, entropy, OpenAI dọn ngày thứ Sáu; nhật ký một tuần của repo."
+ },
+ {
+  "code": "P4-03",
+  "flow": "F6",
+  "hook": "H3",
+  "ending": "E3",
+  "why": "dsh capability seam; demo --dump-config, đổi provider mà tool không đổi."
+ },
+ {
+  "code": "P2-01",
+  "flow": "F11",
+  "hook": "H1",
+  "ending": "E5",
+  "why": "Giới hạn WIP; mô phỏng agent mở 5 việc so với WIP = 1."
+ },
+ {
+  "code": "P2-02",
+  "flow": "F1",
+  "hook": "H6",
+  "ending": "E2",
+  "why": "Tuyên bố xong quá sớm + dsh /goal; phản biện \"unit test xanh là xong\"."
+ },
+ {
+  "code": "P5-02",
+  "flow": "F2",
+  "hook": "H5",
+  "ending": "E4",
+  "why": "Dự án 2; starter so với AGENTS.md mạnh trên cùng các lượt yếu."
+ },
+ {
+  "code": "P2-03",
+  "flow": "F4",
+  "hook": "H4",
+  "ending": "E1",
+  "why": "Test end-to-end; năm lỗi cài sẵn, tầng test nào bắt được lỗi nào."
+ },
+ {
+  "code": "P2-04",
+  "flow": "F3",
+  "hook": "H3",
+  "ending": "E6",
+  "why": "Quan sát trong harness + case DAW; đoán mò vs đọc log runtime trên cùng một lỗi."
+ },
+ {
+  "code": "P4-04",
+  "flow": "F7",
+  "hook": "H2",
+  "ending": "E3",
+  "why": "dsh pipeline sự kiện; đi theo một lời gọi tool tới dòng trong session log."
+ },
+ {
+  "code": "P5-03",
+  "flow": "F10",
+  "hook": "H7",
+  "ending": "E2",
+  "why": "Dự án 3; phiên bị ngắt giữa chừng, phiên sau nhặt lại."
+ },
+ {
+  "code": "P3-01",
+  "flow": "F11",
+  "hook": "H1",
+  "ending": "E5",
+  "why": "Loop engineering + autoresearch; mô phỏng từng vòng maker/checker."
+ },
+ {
+  "code": "P5-07",
+  "flow": "F6",
+  "hook": "H3",
+  "ending": "E1",
+  "why": "Dự án 7; dựng vòng lặp đầu tiên và chạy thật."
+ },
+ {
+  "code": "P3-02",
+  "flow": "F1",
+  "hook": "H4",
+  "ending": "E5",
+  "why": "Graph engineering; phản biện \"thêm agent và nối thành đồ thị là tốt hơn\", rồi khi nào đồ thị thật sự cần."
+ },
+ {
+  "code": "P5-08",
+  "flow": "F10",
+  "hook": "H7",
+  "ending": "E3",
+  "why": "Dự án 8; nhật ký dựng đồ thị qua nhiều phiên."
+ },
+ {
+  "code": "P3-03",
+  "flow": "F9",
+  "hook": "H2",
+  "ending": "E2",
+  "why": "Mổ xẻ harness Claude Code và Codex; bảng so sánh thành phần."
+ },
+ {
+  "code": "P3-04",
+  "flow": "F7",
+  "hook": "H5",
+  "ending": "E4",
+  "why": "Mổ xẻ dsh: harness tách khỏi mô hình; tour mã nguồn."
+ },
+ {
+  "code": "P4-05",
+  "flow": "F6",
+  "hook": "H3",
+  "ending": "E1",
+  "why": "Skills trong dsh; tạo skill đầu tiên và gọi nó."
+ },
+ {
+  "code": "P4-06",
+  "flow": "F9",
+  "hook": "H6",
+  "ending": "E6",
+  "why": "Subagent và agent team; chọn khi nào."
+ },
+ {
+  "code": "P5-04",
+  "flow": "F3",
+  "hook": "H7",
+  "ending": "E3",
+  "why": "Dự án 4 đánh chỉ mục tăng dần; chỉ mục cũ khi file đổi, lần ra và sửa."
+ },
+ {
+  "code": "P5-05",
+  "flow": "F4",
+  "hook": "H1",
+  "ending": "E2",
+  "why": "Dự án 5 hỏi đáp có căn cứ; đo trả lời có/không trích dẫn."
+ },
+ {
+  "code": "P5-06",
+  "flow": "F8",
+  "hook": "H2",
+  "ending": "E5",
+  "why": "Dự án 6 quan sát khi chạy; kể một sự cố như phóng sự."
+ },
+ {
+  "code": "P4-07",
+  "flow": "F6",
+  "hook": "H7",
+  "ending": "E4",
+  "why": "Harness Flow 6 nhóm; demo chạy một flow từ đầu tới cuối."
+ },
+ {
+  "code": "P4-08",
+  "flow": "F12",
+  "hook": "H4",
+  "ending": "E1",
+  "why": "Harness Map; 5 câu hỏi về agent mà Map trả lời được."
+ }
+]

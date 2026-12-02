@@ -1,16 +1,8 @@
 {"role": "su-pham", "source_commits": {"dsh": "841f76d"},
  "findings": [
-  {"severity": "thap", "segment": "s05-waterfall", "claim": "Nhiều sự kiện agent là dạng waterfall. Các listener nối thành chuỗi, mỗi listener phải gọi hàm next để chuyển tiếp cho listener sau.",
-   "problem": "Thuật ngữ waterfall và next() đã được giải thích ở P4-02 (s06-event-waterfall). Tập này giải thích lại nhưng không nối với tập trước; thêm một câu gợi lại giúp người xem theo chuỗi P4 và giữ nhất quán.",
-   "evidence": "episodes/p4-02-cordis-moi-thu-la-plugin/script.md dòng 37; dsh docs/architecture.md dòng 112",
-   "fix": "Nhiều sự kiện agent là dạng waterfall, kiểu middleware ta đã gặp ở tập về Cordis: mỗi listener phải gọi hàm next để chuyển tiếp cho listener sau."},
-  {"severity": "thap", "segment": "s08-mot-log-nhieu-cong-dung", "claim": "Vì mọi thứ nằm trong một log chỉ nối thêm...",
-   "problem": "P4-02 gọi khái niệm này là 'nhật ký phiên'; P4-04 dùng 'log' / 'session log' mà không nối hai tên. Nên nói một lần 'session log, tức nhật ký phiên' để thuật ngữ thống nhất giữa các tập.",
-   "evidence": "episodes/p4-02-cordis-moi-thu-la-plugin/script.md dòng 58",
-   "fix": "Ở s01 hoặc s03: 'log của phiên, gọi là session log hay nhật ký phiên, ...'"},
-  {"severity": "thap", "segment": "s04-mot-buoc-trong-log", "claim": "Các cập nhật system prompt, tin nhắn của người dùng, phần đầu request đều được ghi vào log trước.",
-   "problem": "'phần đầu request' là dịch sát request/header, người nghe khó hiểu là gì; hình có chip 'request/header' nhưng lời đọc không giải thích.",
-   "evidence": "dsh docs/architecture.md dòng 98-101",
-   "fix": "... và phần mô tả request như model và tham số, gọi là request header, đều được ghi vào log trước."}
+  {"severity": "thap", "segment": "s08-ben-va-tam", "claim": "Luồng trực tiếp cho giao diện chỉ là tạm. ... sự kiện agent chỉ dùng để phối hợp lúc đang chạy.",
+   "problem": "Hình ghi 'session event' và 'agent/assistant-stream' nhưng lời đọc nói 'sự kiện session' / 'sự kiện agent' mà không nói tên luồng stream; người xem có thể chưa nối nhãn trên hình với lời. Không sai, chỉ là chỗ nối thuật ngữ hình-lời.",
+   "evidence": "episodes/p4-04-pipeline-su-kien-va-session-log/script.md s08",
+   "fix": "Tùy chọn: 'Luồng trực tiếp cho giao diện, sự kiện agent assistant stream, chỉ là tạm.'"}
  ],
- "notes": "Nhịp và cấu trúc đúng STYLE_GUIDE (mở bằng tình huống, 'hãy xem từng bước', s09 đánh đổi, s10 việc làm ngay, ví dụ giả định có chip). Không thấy phóng đại; 'không bao giờ đổi tên hay xóa' khớp nguồn (architecture.md dòng 134). Không mâu thuẫn P2-04 (câu kết P2-04 dẫn đúng tập này) và câu kết dẫn đúng P5-03, video kế tiếp trong plan.json. Chỉ có góp ý mức thấp về nối thuật ngữ."}
+ "notes": "Vòng 1 (bản viết lại theo flow mới). Đúng F7/H2/E3 như data/flows.json: mở bằng trích dẫn 'Model-visible means logged.' kèm nguồn, đi theo một chấm qua từng chặng, kết bằng checklist 3 dòng. Lint P4-04 ok, không lỗi, không cảnh báo (960 từ, 11 đoạn). Thuật ngữ thống nhất với P4-02: 'session log tức nhật ký phiên' (s03), waterfall và next nối với tập Cordis (s04), P4-02 đăng 27/12/2026 trước tập này. Không phóng đại; 'không bao giờ đổi tên hay xóa' đã kèm điều kiện mở để ghi, khớp architecture.md:134; nhắc developer preview ở s10. Không mâu thuẫn P2-04 (câu kết P2-04 dẫn đúng sang pipeline sự kiện và session log). Câu kết nhắc 'dự án thực hành thứ ba' khớp P5-03, tập đăng kế tiếp theo data/schedule.json (09/01/2027). Chỉ một góp ý mức thấp."}

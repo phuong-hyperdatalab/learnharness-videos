@@ -4,28 +4,12 @@
   "findings": [
     {
       "severity": "thap",
-      "segment": "s09-anthropic-daw",
-      "claim": "Nhưng phiên bản evaluator đầu tiên hay thấy lỗi rồi tự thuyết phục mình cho qua.",
-      "problem": "Hơi mạnh hơn nguồn: bài ở HEAD nói phiên bản đầu 'có thể' phát hiện vấn đề rồi tự thuyết phục rằng không nghiêm trọng, không nói là 'hay' (thường xuyên).",
-      "evidence": "L11 @fe2c4eb docs/vi/lectures/lecture-11-why-observability-belongs-inside-the-harness/index.md dòng 148 (bản en dòng 148 tương ứng)",
-      "fix": "Nhưng phiên bản evaluator đầu tiên có lúc thấy lỗi hợp lý rồi lại tự thuyết phục mình rằng lỗi đó không nghiêm trọng và cho qua."
-    },
-    {
-      "severity": "thap",
-      "segment": "s09-anthropic-daw",
-      "claim": "Ở bản đầu của thí nghiệm, evaluator dùng Playwright bấm thử ứng dụng thật như người dùng.",
-      "problem": "Bỏ sót ý ở HEAD: evaluator chấm bốn chiều (độ sâu sản phẩm, chức năng, thiết kế trực quan, chất lượng code), mỗi chiều có ngưỡng cứng, và kết quả sau vài vòng chỉnh prompt là điểm evaluator trở nên đáng tin. Đây là cầu nối tự nhiên sang rubric ở s08; không bắt buộc nhưng làm đoạn này khớp hơn với luận điểm của bài.",
-      "evidence": "L11 @fe2c4eb docs/vi/lectures/.../index.md dòng 144, 148",
-      "fix": "Có thể thêm: 'Nó chấm bốn chiều, mỗi chiều có ngưỡng cứng; chiều nào chưa đạt thì vòng đó fail.' và kết bằng 'Sau vài vòng chỉnh như vậy, điểm của evaluator mới đáng tin.'"
-    },
-    {
-      "severity": "thap",
-      "segment": "s03-four-costs",
-      "claim": "Bốn, khi bàn giao, phiên sau phải chẩn đoán lại mọi thứ từ đầu.",
-      "problem": "Bỏ sót nửa sau của ý ở HEAD (được thêm trong đợt sửa a9342ff): bản ghi tiến độ và xác minh được quản lý phiên bản cung cấp trạng thái kiểm tra được cho phiên sau. Ý này cũng nối sang P4-04/P5-03 về session log.",
-      "evidence": "L11 @fe2c4eb docs/vi/lectures/.../index.md dòng 24",
-      "fix": "Bốn, khi bàn giao, phiên sau phải đọc lại code, chạy lại lệnh, chẩn đoán lại từ đầu; bản ghi tiến độ và kết quả xác minh lưu trong repo mới cho phiên sau một trạng thái kiểm tra được."
+      "segment": "s09-evaluator-tu-cho-qua",
+      "claim": "Bản chạy trên Opus 4.6 bỏ việc chia sprint nhưng vẫn giữ evaluator sau mỗi vòng build. [...] Evaluator chấm bốn chiều, mỗi chiều có ngưỡng cứng. Bản đầu có lúc thấy lỗi thật rồi tự thuyết phục mình cho qua.",
+      "problem": "Ghép thời điểm hơi lẫn: ở HEAD bài giảng nói rõ các mô tả vai (trong đó có chấm bốn chiều, ngưỡng cứng, chấm mỗi sprint) ứng với bản đầu tiên (Opus 4.5); câu đặt ngay sau ý Opus 4.6 dễ khiến người xem hiểu là cách chấm của bản 4.6. Không sai số liệu, chỉ là gán bản.",
+      "evidence": "lhe@fe2c4eb docs/vi/lectures/lecture-11-why-observability-belongs-inside-the-harness/index.md dòng 138 ('Các mô tả vai dưới đây ứng với bản đầu tiên') và dòng 144 ('chấm mỗi sprint trên bốn chiều ... Mỗi chiều có ngưỡng cứng'); en/index.md dòng 125, 144 khớp.",
+      "fix": "Ở bản đầu, evaluator chấm từng sprint trên bốn chiều, mỗi chiều có ngưỡng cứng; và chính bản đầu ấy có lúc thấy lỗi thật rồi tự thuyết phục mình cho qua."
     }
   ],
-  "notes": "drift --video P2-04: 0 commit mới từ pin ở mọi nguồn; HEAD lhe = fe2c4eb, trùng commit ghi trong kịch bản, nên không có ref bị đổi để diff. Đối chiếu từng đoạn s01-s10 với L11 bản vi và en ở HEAD: mọi số liệu (20 phút, 3-4 vòng/45 phút, 15 phút, 2.1:1 vs 4.5:1, bảng DAW Opus 4.6 tổng 3 giờ 50 phút/$124.70, bản đầu Opus 4.5 có sprint và Playwright) đều còn đúng; chỉ có ba gợi ý mức thấp."
+  "notes": "drift --video P2-04: 0 commit mới từ pin ở mọi nguồn; kịch bản ghi đúng lhe@fe2c4eb (HEAD). Đã đối chiếu index.md (vi, en) và code/runtime-logger.ts, sprint-contract.md ở HEAD: mọi giá trị (768/1536, topK 5 → 0, 47 chunk, 230ms, câu trả lời, bảng DAW $124.70, 3 giờ 50 phút, QA $3.09–$4.06, 2.1:1 vs 4.5:1, 45/15 phút, OpenTelemetry/Jaeger/Zipkin) còn đúng; commit gần nhất chạm L11 (a9342ff, 22/10/2026) đã nằm trong bản kịch bản dùng. Không thấy ý mới quan trọng ở nguồn bị bỏ sót."
 }

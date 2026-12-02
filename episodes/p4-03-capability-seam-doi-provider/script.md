@@ -2,48 +2,70 @@
 
 Kịch bản 2 cột: dòng bắt đầu bằng `>` là cột **hình ảnh** (không đọc), phần còn lại là **lời đọc**.
 `python tools/tts.py --script episodes/p4-03-capability-seam-doi-provider/script.md` tạo `audio/<id>.mp3` cho từng đoạn.
-Độ dài mục tiêu khoảng 6–7 phút (khoảng 900 từ đọc). Lệnh và code trên hình chép đúng từng ký tự từ dòng `>`; lời đọc nói thành lời.
+Flow F6 (Demo trực tiếp), mở H3 (lỗi trên màn hình), kết E3 (checklist 3 dòng). Độ dài mục tiêu khoảng 6 phút (khoảng 850 từ đọc). Lệnh và code trên hình chép đúng từng ký tự từ dòng `>`; lời đọc nói thành lời. Agent tự viết và dòng lỗi ở cảnh mở là ví dụ giả định của kênh, không phải mã của dsh. Khối terminal ở s04 và s07 là trích rút gọn; dòng `#` là chú thích của kênh, không phải nguyên văn đầu ra. Thuật ngữ: "provider" chỉ vai Service Provider (bản cài đặt), "nhà cung cấp mô hình" chỉ hãng mô hình.
 
 Nguồn: DSH-SEAMS (dsh@841f76d), DSH-ARCH (dsh@841f76d)
 
-## s01-hook
-> [Manim] Bên trái laptop "máy của bạn", khối cyan "agent" với ba chip tím "tool shell", "tool đọc/ghi file", "tool LSP". Bong bóng vàng của người dùng: "chạy lệnh trên máy chủ từ xa đi". Mũi tên đỏ từ bong bóng tỏa vào cả ba chip, mỗi chip hiện nhãn đỏ "viết lại". Chip nhỏ góc dưới: "ví dụ giả định". Cuối cảnh: ba mũi tên đỏ mờ đi, một đường cyan duy nhất nối laptop sang icon server "máy từ xa".
-Agent của bạn đang chạy tốt trên laptop. Nó gọi shell, đọc ghi file, hỏi máy chủ ngôn ngữ để tra định nghĩa hàm. Rồi bạn muốn nó chạy lệnh trên một máy từ xa, hoặc thử một nhà cung cấp mô hình khác. Với nhiều agent, việc này kéo theo sửa từng tool một. DeepSeek Harness, gọi tắt là dsh, thiết kế để chỉ phải đổi một chỗ. Chỗ đó có tên là capability seam. Hãy xem từng bước.
+## s01-tool-tom-tat-gay
+> [Manim] Terminal title "agent tự viết" giữa khung, các dòng hiện lần lượt:
+> `$ node agent.js --provider moi`
+> `[run_shell] ok`
+> `[read_file] ok`
+> `Error: deepseekClient is not defined`
+> `    at tools/summarize.js:12`
+> Dòng Error đỏ, viền khung nhấp nháy đỏ một lần. Không chú thích thêm. Góc dưới trái: "ví dụ giả định".
+Một agent tự viết vừa được trỏ sang nhà cung cấp mô hình mới. Tool chạy shell vẫn chạy. Tool đọc file vẫn chạy. Rồi tool tóm tắt đổ lỗi ở dòng mười hai, vì nó gọi thẳng vào client của nhà cung cấp cũ. Đây là ví dụ giả định. Sửa xong file này, còn bao nhiêu file khác cũng gọi thẳng như vậy?
 
-## s02-seam-la-gi
-> [Manim] Header phần: "Seam là gì". Ba khối hiện lần lượt từ trái sang: khối tím viền "Service Definition" (nhãn nhỏ "khai báo giao diện"), khối cyan đặc "Service Provider" (nhãn "cài đặt"), khối xanh dương "Consumer" (nhãn "dùng, thường là tool cho mô hình"). Mũi tên từ Provider và Consumer cùng chỉ vào Definition. Nhóm viền đứt nét bao cả ba, nhãn "seam". Dòng nguồn: "deepseek-harness, docs/architecture.md".
-Seam, dịch sát là đường nối, là một năng lực có thể thay thế. Tài liệu kiến trúc của dsh chia nó thành ba vai. Vai thứ nhất là phần định nghĩa service, khai báo giao diện. Vai thứ hai là nhà cung cấp, tức bản cài đặt thật của giao diện đó. Vai thứ ba là bên tiêu dùng, thường là một tool mà mô hình gọi. Bên tiêu dùng chỉ biết giao diện, không biết bản cài đặt nào đứng sau. Nhớ lại video trước về Cordis: service là một cái tên cố định trên context. Seam là service được thiết kế để nhà cung cấp đổi được.
+## s02-ba-vai-cua-seam
+> [Manim] Header phần: "Mục tiêu". Ba khối hiện lần lượt từ trái sang: khối tím "Service Definition" (nhãn "giao diện"), khối cyan đặc "Service Provider" (nhãn "provider: bản cài đặt"), khối xanh dương "Consumer" (nhãn "thường là tool"). Mũi tên từ Provider và Consumer cùng chỉ vào Definition. Nhóm viền đứt nét bao cả ba, nhãn "seam". Dưới nhóm, dòng vàng: "đổi provider · tool giữ nguyên". Dòng nguồn: "deepseek-harness, docs/architecture.md".
+DeepSeek Harness, gọi tắt là dsh, giải bài này bằng capability seam, tức một năng lực thay được. Mỗi seam có ba vai. Phần định nghĩa service khai báo giao diện. Provider là bản cài đặt thật, tôi giữ nguyên chữ này. Bên tiêu dùng, thường là một tool mà mô hình gọi, chỉ biết giao diện. Seam được thiết kế quanh đủ ba vai này. Cuối video, bạn sẽ in cây plugin, thêm một provider, và thấy dòng tool đứng yên.
 
-## s03-du-ba-vai
-> [Manim] Header phần: "Đủ ba vai mới là seam". Khối "Service Definition" đứng một mình, gạch X đỏ, nhãn "một vai: chưa phải seam". Sau đó khối "gói A" phình ra chứa hai vai "Definition" và "Provider", dấu tích xanh lá, nhãn "một gói gộp nhiều vai: được". Cuối cảnh: checklist vàng ba dòng "giao diện", "provider", "consumer".
-Có hai quy tắc đi kèm. Một gói có thể gánh nhiều vai cùng lúc, điều đó không sao. Nhưng chỉ có một vai thì chưa phải seam. Vì vậy khi thêm một năng lực mới vào dsh, bạn phải thiết kế đủ cả ba: giao diện, ít nhất một nhà cung cấp, và bên sẽ dùng nó. Thiếu giao diện thì bên tiêu dùng lại phải import thẳng bản cài đặt, và mất khả năng thay thế.
+## s03-profile-xep-lop
+> [Manim] Header phần: "Chuẩn bị". Bốn thanh tím xếp chồng từ dưới lên, hiện lần lượt: "bundle của profile (dsh-base trước)", "cordis.patch.yml của profile", "cordis.patch.yml ở home", "--patch trên dòng lệnh". Mũi tên cyan đi lên, nhãn "áp theo thứ tự". Bên phải icon_doc "cây plugin", một dòng trong đó đổi màu cyan, nhãn "patch nhắm theo id: thay cả config, hoặc chèn dòng mới".
+Bạn cần dsh đã cài, bản developer preview, nên tên cờ và id dòng có thể đổi theo phiên bản; và biết cách nó dựng cây plugin. Một profile là một tổ hợp có tên, như web. Nó áp các lớp theo thứ tự: bundle của profile, mở đầu bằng dsh base, rồi file patch của profile, patch ở thư mục home, cuối cùng là patch trên dòng lệnh. Một patch nhắm vào một dòng theo id, thay toàn bộ cấu hình dòng đó hoặc chèn dòng mới.
 
-## s04-vi-du-shell
-> [Manim] Header phần: "Ví dụ: shell". Giữa khung chip cam "ctx.shell". Bên phải các khối xanh dương: "tool-bash", "tool-pwsh", "hooks-claude-code", "hooks-codex", mũi tên "dùng" vào ctx.shell. Bên trái các khối tím: "bash-local", "bash-sandbox", "pwsh-local", mũi tên "đăng ký". Chấm cyan chạy từ tool-bash qua ctx.shell sang bash-local; rồi bash-local mờ đi, chấm cyan đổi sang bash-sandbox. Các khối bên phải không đổi, viền chuyển xanh lá.
-Lấy service shell làm ví dụ. Bên tiêu dùng là tool bash, tool PowerShell, và hai cầu nối hook cho Claude Code và Codex. Bên cung cấp có bản chạy bash trên máy, bản chạy bash trong sandbox, và bản chạy PowerShell trên máy. Bảng seam của dsh ghi rõ: bộ chạy sandbox, bộ chạy từ xa hay PowerShell thay được bản bash trên máy mà không đụng tới các tool kia. Chỉ phần thực thi phía sau là đổi.
-
-## s05-mot-the-gioi-thuc-thi
-> [Manim] Header phần: "Một thế giới thực thi". Hai chip cam "ctx.fs" và "ctx.subprocess" đặt cạnh nhau trong nhóm đứt nét "máy đang chạy". Provider bên dưới: "fs-local" / "subprocess-local". Animation: hai provider cùng trượt sang "fs-ssh" / "subprocess-ssh", nhóm đổi nhãn thành "sandbox từ xa". Ba khối xanh dương "Bash", "PTY", "LSP" phía trên dịch theo cùng nhóm, nhãn "không cần fork provider".
-Seam mạnh nhất khi nhiều seam cùng chỉ về một chỗ. Hệ thống file và tiến trình con là hai seam dùng chung một thế giới thực thi. Hệ thống file có bản trên máy, bản trong sandbox và bản qua SSH. Tiến trình con có bản trên máy và bản qua SSH. Theo tài liệu kiến trúc, trỏ hai nhà cung cấp này sang một sandbox từ xa thì bash, terminal giả lập và máy chủ ngôn ngữ đi theo luôn, không phải tách nhánh nhà cung cấp nào. Đó là lý do một lần đổi nhà cung cấp có thể thay đổi cả sản phẩm.
-
-## s06-doi-mo-hinh
-> [Manim] Header phần: "Đổi nhà cung cấp mô hình". Chip cam "ctx.llm". Bên trái ba khối tím: "llm-deepseek", "llm-pi-ai", "llm-replay". Bên phải khối cyan "agent-loop" và khối "compaction-basic", nhãn "gọi stream trung lập". Dưới cùng chip vàng "ctx.credentials": cấu hình giữ "tham chiếu", provider giữ "giá trị"; mũi tên vòng nhãn "đổi khóa → áp dụng ở request kế tiếp". Dòng nguồn: "deepseek-harness, docs/capability-seams.md".
-Mô hình cũng là một seam. Muốn thêm một nhà cung cấp mô hình, tài liệu kiến trúc chỉ một việc: đăng ký bộ chuyển đổi của nó lên service llm. Bảng seam hiện liệt kê ba bộ chuyển đổi: một cho DeepSeek, một bộ tên pi ai, và một bộ tên replay. Vòng lặp agent và phần nén ngữ cảnh chỉ gọi một dịch vụ stream trung lập, không biết đằng sau là ai. Khóa API cũng tách riêng: cấu hình chỉ giữ tham chiếu tới bí mật, giá trị nằm ở nhà cung cấp. Bên dùng tra khóa ở mỗi lần gọi, nên khóa vừa đổi có hiệu lực ngay ở request kế tiếp.
-
-## s07-ban-do-seam
-> [Manim] Header phần: "Bản đồ seam". Icon_doc "capability-seams.md", nhãn nhỏ "sinh tự động". Bốn thanh ngang hiện lần lượt, độ dài theo số: "core 66" (xám), "seam 39" (cyan), "service 22" (tím), "bundle 1" (cam). Chip nhỏ: "đếm tại dsh@841f76d". Sau đó vài chip seam bật cyan: "ctx.web", "ctx.subagents", "ctx.sandbox", "ctx.storage".
-Muốn biết dsh có những seam nào, mở file capability seams trong thư mục docs. File này được sinh tự động từ khai báo Cordis, kèm một bước kiểm tra để không sót service. Mỗi service được xếp vào một trong bốn loại: service lõi, seam thay được, điểm ghép bundle, hoặc service đứng riêng. Ở commit tôi đọc, bảng có 66 dòng lõi, 39 seam, 22 service đứng riêng và một bundle. dsh đang ở bản developer preview nên các con số này sẽ còn đổi. Vài seam đáng xem: tìm kiếm web, sandbox, lưu trữ, và subagent, nơi một giao diện che từ agent con mới tinh tới một lượt giao cho Codex hay Claude Code.
-
-## s08-gan-chinh-sach
-> [Manim] Header phần: "Gắn chính sách mà không sửa vòng lặp". Khối cyan "agent loop" bên trái, đường cyan đi qua chip cam "ctx.fs". Ba chip sự kiện "fs/*", "tools/*", "telemetry/*" hiện trên đường. Khối tím "fs-observation-policy" cắm vào "fs/*", nhãn "plugin đi kèm". Đường giữa khối tím và agent loop nét đứt có X đỏ, nhãn "không import vòng lặp".
-Ngoài việc thay nhà cung cấp, seam còn là chỗ gắn chính sách. Tài liệu kiến trúc gọi đây là sự kiện năng lực, như nhóm sự kiện file, tool hay telemetry. Một plugin lắng nghe các sự kiện đó để thêm chính sách hoặc bộ chuyển đổi, mà không cần import vòng lặp agent. Ví dụ seam hệ thống file có một plugin đi kèm, góp thêm các bước kiểm tra trạng thái file đã quan sát, thông qua cổng sự kiện file. Tool đọc ghi file không phải biết plugin này tồn tại.
-
-## s09-danh-doi
-> [Manim] Header phần: "Đánh đổi". Cán cân: bên trái chip xanh lá "đổi provider ở một chỗ", "tool giữ nguyên", "chính sách gắn qua sự kiện"; bên phải chip đỏ "LSP: chỉ 4 thao tác chuẩn hóa", "computer use: không có API hành động chung", "thêm năng lực = thiết kế đủ 3 vai".
-Giao diện chung có giá của nó. Seam máy chủ ngôn ngữ chỉ cho đúng bốn thao tác đã chuẩn hóa và không có lối thoát xuống giao thức gốc, nên bản cài đặt nào cũng phải tự dịch về dạng chuẩn. Có seam chấp nhận không có giao diện hành động chung, như điều khiển máy tính: mỗi nhà cung cấp tự mang theo tool của mình. Và mỗi năng lực mới tốn công thiết kế đủ ba vai. Đổi lại, khi đổi nơi chạy hay đổi mô hình, bạn sửa một chỗ thay vì mọi tool.
-
-## s10-viec-lam-ngay
-> [Manim] Icon_doc "seams-cua-ban.md" vàng, bảng ba cột điền dần: "tool" | "gọi thẳng vào" | "nếu đổi provider?". Ba dòng: "chạy lệnh", "gọi mô hình", "đọc khóa API". Bên cạnh terminal:
+## s04-in-cay-plugin
+> [Manim] Terminal title "bước 1", các dòng hiện lần lượt:
 > `$ dsh --profile web --dump-config`
-> Cuối cảnh: thẻ video kế tiếp "P2-01 · Agent làm lan man mà không làm xong: giới hạn WIP".
-Việc bạn làm được ngay hôm nay: trong repo của mình, liệt kê các tool hay script mà agent dùng để chạy lệnh, gọi mô hình và đọc khóa API. Với mỗi cái, ghi xem nó gọi thẳng vào thứ gì cụ thể, và nếu đổi nhà cung cấp thì phải sửa bao nhiêu chỗ. Chỗ nào phải sửa nhiều nơi là ứng viên để tách thành một giao diện. Nếu đã cài dsh, chạy lệnh dsh với profile web và cờ dump-config, rồi tìm các dòng shell, fs và llm trong cây plugin. Video tiếp theo quay về lý thuyết: vì sao agent làm lan man mà không làm xong, và cách giới hạn số việc đang làm dở.
+> `# ... (rút gọn)`
+> `- id: llm`
+> `- id: llm-deepseek`
+> `- id: llm-pi-ai`
+> `- id: subprocess`
+> `- id: tool-fs`
+> Mỗi dòng id hiện thì một nhãn màu bật bên phải: llm tím "định nghĩa", llm-deepseek cyan "provider", llm-pi-ai cyan nhạt "đã có, chưa có route", subprocess cyan "provider", tool-fs xanh dương "consumer". Dòng nguồn: "deepseek-harness, docs/architecture.md".
+Bước một: chạy lệnh dsh, profile web, cờ dump config. Lệnh in cây plugin sẽ khởi động. Dòng llm là phần định nghĩa service mô hình. Dòng llm deepseek là provider, bộ chuyển đổi gốc gọi DeepSeek bằng API key. Dòng llm pi ai đã có nhưng chưa có route. Dòng subprocess là provider chạy tiến trình con trên máy. Dòng tool fs là bên tiêu dùng, tool đọc ghi file. Theo tài liệu kiến trúc, dòng nào ở đây cũng thay được bằng patch.
+
+## s05-hang-shell
+> [Manim] Header phần: "Bước 2: đọc một seam". Giữa khung khối cam "ctx.shell". Bên phải các khối xanh dương "tool-bash", "tool-pwsh", "hooks-claude-code", "hooks-codex", mũi tên "dùng". Bên trái các khối tím "bash-local", "bash-sandbox", "pwsh-local", mũi tên "đăng ký"; khối tím nhạt "pwsh-sandbox" hiện sau, nhãn nhỏ "gói có, bảng chưa liệt kê". Chấm cyan chạy từ tool-bash qua ctx.shell sang bash-sandbox, nhãn nhỏ "mặc định của dsh-base"; sau đó bash-sandbox mờ đi, chấm đổi sang bash-local. Các khối bên phải giữ nguyên, viền chuyển xanh lá. Dòng nguồn: "deepseek-harness, docs/capability-seams.md".
+Bước hai: đối chiếu với bảng capability seams. Lấy seam shell. Bên tiêu dùng là tool bash, tool PowerShell và hai cầu nối hook cho Claude Code và Codex. Bảng liệt kê ba provider: bash trên máy, bash trong sandbox và PowerShell trên máy; gói còn có PowerShell trong sandbox. Theo bảng, bộ chạy sandbox, từ xa hay PowerShell thay được bash trên máy mà không đụng các tool. Bản dsh base mặc định đã dùng bash trong sandbox; đổi sang bản nào khác thì các tool vẫn đứng yên.
+
+## s06-mot-the-gioi-thuc-thi
+> [Manim] Header phần: "Một thế giới thực thi". Hai khối cam "ctx.fs" và "ctx.subprocess" trong nhóm đứt nét "máy đang chạy". Provider bên dưới "fs-local" / "subprocess-local" cùng trượt sang "fs-ssh" / "subprocess-ssh", nhóm đổi nhãn "sandbox từ xa". Ba khối xanh dương "Bash", "PTY", "LSP" phía trên dịch theo cả nhóm, nhãn "không fork provider". Sau đó góc phải icon_doc "capability-seams.md" với bốn thanh ngang theo số: "core 66" (xám), "seam 39" (cyan), "service 22" (tím), "bundle 1" (cam), nhãn nhỏ "đếm tại dsh@841f76d".
+Hệ thống file và tiến trình con dùng chung một thế giới thực thi. Trỏ hai provider này sang một sandbox từ xa, thì bash, terminal giả lập và máy chủ ngôn ngữ đi theo, không phải tách nhánh provider nào. Bảng seam do script sinh ra: service được dò tự động, vai trò do người bảo trì xếp loại. Ở commit tôi đọc, bảng có ba mươi chín seam trong hơn trăm service; con số sẽ còn đổi.
+
+## s07-them-adapter-mo-hinh
+> [Manim] Terminal title "bước 3", các dòng hiện lần lượt:
+> `$ dsh --profile web --dump-config \`
+> `    --patch ./pi-ai-route.yml`
+> `# + dòng mới: llm-pi-ai-<route> (@deepseek-ai/dsh-llm-pi-ai/provider)`
+> `# llm, agent-loop: như cũ`
+> `# tool-bash, tool-fs: như cũ`
+> Bên phải khối cam "ctx.llm"; hai khối tím "llm-deepseek", "llm-pi-ai" cắm vào từ dưới; khối cyan "agent-loop" và khối "compaction-basic" gọi vào từ trên, nhãn "stream trung lập". Khối nhỏ xám "llm-replay", nhãn "chỉ để test". Dòng nguồn: "deepseek-harness, docs/capability-seams.md".
+Bước ba: thêm một nhà cung cấp mô hình. Bảng seam có ba bộ chuyển đổi: DeepSeek, pi ai nối tới nhiều nhà cung cấp, và replay phát lại phiên đã ghi để test. Bộ pi ai đã nằm sẵn trong dsh base nhưng đang ngủ, chưa có route nào. Tôi viết file patch chèn một dòng provider pi ai, khai báo route và tham chiếu khóa, in lại cây: dòng mới xuất hiện. Vòng lặp agent và phần nén ngữ cảnh chỉ gọi stream trung lập, nên không đổi.
+
+## s08-dong-dang-tat
+> [Manim] Header phần: "Lỗi hay gặp". icon_doc "cây plugin" với các dòng nổi bật: "tool-bash, bash-sandbox · tắt trên Windows" (đỏ mờ) cạnh "tool-pwsh, pwsh-sandbox · bật" (xanh lá); rồi "fs-observation-policy · disabled: true" (đỏ mờ). Mũi tên cyan từ fs-observation-policy tới khối cam "ctx.fs", nhãn "fs/*"; khối xanh dương "tool-fs" nối vào ctx.fs, nhãn "không biết policy tồn tại". Dòng nhỏ: "sự kiện năng lực: fs/* · tools/* · telemetry/*". Dòng nguồn: "deepseek-harness, packages/bundle/base/cordis.patch.yml".
+Lỗi hay gặp: dòng có trong cây nhưng không chạy. Trên Windows, dòng tool bash và bash sandbox bị tắt, bạn tìm tool pwsh và pwsh sandbox thay vào. Thứ hai, chính sách quan sát file mặc định đang tắt. Khi bật, nó buộc agent đọc file trước khi sửa, qua nhóm sự kiện file. Tool đọc ghi file không cần biết plugin này tồn tại. Tài liệu kiến trúc gọi đây là sự kiện năng lực: gắn chính sách vào seam mà không import vòng lặp agent.
+
+## s09-cai-gia-giao-dien-chung
+> [Manim] Header phần: "Cái giá". Khối vàng "ctx.credentials": cấu hình giữ "tham chiếu", provider giữ "giá trị", mũi tên vòng nhãn "khóa đổi → request kế tiếp". Sau đó cán cân: trái nhãn xanh lá "đổi provider ở một chỗ", "tool giữ nguyên"; phải nhãn đỏ "LSP: đúng 4 thao tác chuẩn hóa", "computer use: không có API hành động chung", "năng lực mới: thiết kế đủ 3 vai".
+Khóa API cũng là seam. Cấu hình chỉ giữ tham chiếu, giá trị nằm ở provider, bên dùng tra khóa ở mỗi lần gọi, nên khóa vừa đổi có hiệu lực ở request kế tiếp. Đánh đổi thì có thật. Seam máy chủ ngôn ngữ chỉ cho đúng bốn thao tác chuẩn hóa, không có lối thoát xuống giao thức gốc. Seam điều khiển máy tính không có giao diện hành động chung, mỗi provider mang tool riêng. Năng lực mới nào cũng phải thiết kế đủ ba vai.
+
+## s10-ba-dong-kiem-tra
+> [Manim] Header phần: "Kiểm tra". Ba dòng trắng hiện lần lượt, mỗi dòng một dấu tích xanh lá:
+> `1. dump-config: dòng provider mới có mặt`
+> `2. dòng tool và agent-loop không đổi`
+> `3. không tool nào gọi thẳng provider`
+> Góc dưới phải: thẻ nhỏ "P2-01 · giới hạn WIP".
+Làm sao biết đã đúng? Ba dòng kiểm tra. Một, in lại cây và thấy dòng provider mới có mặt. Hai, dòng tool và dòng vòng lặp agent y như trước. Ba, trong repo của bạn, không tool nào gọi thẳng vào một nhà cung cấp cụ thể, như tool tóm tắt ở đầu video. Còn khi agent không gãy mà cứ mở việc mới liên tục và chẳng xong việc nào, cách chữa là giới hạn số việc đang làm dở.

@@ -1,31 +1,9 @@
-{
-  "role": "su-that",
-  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
-  "findings": [
-    {
-      "severity": "thap",
-      "segment": "s06-architecture-first",
-      "claim": "Theo kinh nghiệm của một nhóm OpenAI để Codex viết toàn bộ code cho một sản phẩm",
-      "problem": "L10 không nói chi tiết 'Codex viết toàn bộ code'; chi tiết này lấy từ bài OpenAI mà L10 dẫn. Đã mở URL: bài viết nói về 'an internal beta of a software product with 0 lines of manually-written code'. Câu đúng, nhưng chính xác hơn nếu nói là bản beta nội bộ.",
-      "evidence": "L10 index.md dòng 74, 80 (dẫn https://openai.com/index/harness-engineering/); URL đã mở: '0 lines of manually-written code', 'humans never directly contributed any code'",
-      "fix": "Theo kinh nghiệm của một nhóm OpenAI để Codex viết toàn bộ code cho bản beta nội bộ của một sản phẩm, ..."
-    },
-    {
-      "severity": "thap",
-      "segment": "s07-executable-rule",
-      "claim": "> terminal: `$ grep -rE \"(require\\(|from )'fs'\" src/renderer/`",
-      "problem": "Lệnh grep trên hình là biến thể tự soạn, không phải lệnh trong bài (bài chỉ có grep -r \"require('fs')\"). Không sai về sự thật vì lời đọc nói rõ 'ở dạng đơn giản nhất' và khuyên dùng lint bắt cả require lẫn import (khớp review-feedback-to-rule.md). Chỉ lưu ý regex vẫn bỏ sót \"fs\" ngoặc kép và 'node:fs'.",
-      "evidence": "L10 index.md dòng 98-101; code/review-feedback-to-rule.md ('thêm lint hoặc quy tắc import ngăn việc sử dụng fs trong mã renderer')",
-      "fix": "Giữ nguyên, hoặc dùng đúng lệnh của bài: grep -r \"require('fs')\" src/renderer/ && exit 1"
-    },
-    {
-      "severity": "thap",
-      "segment": "s04-gradient",
-      "claim": "Tháp kiểm thử của Google vẫn đúng ... Dòng nguồn: \"Tháp kiểm thử, How Google Tests Software (dẫn trong L10)\"",
-      "problem": "Khớp nguồn: L10 gọi là 'Tháp kiểm thử của Google' và ghi sách How Google Tests Software (Whittaker et al.) là 'nguồn gốc kinh điển'. Nhãn hình đã ghi 'dẫn trong L10' nên chấp nhận được; chỉ lưu ý khái niệm tháp kiểm thử thường được gán cho Mike Cohn, nên tránh nói Google là người đặt ra.",
-      "evidence": "L10 index.md dòng 10, 145",
-      "fix": "Giữ nguyên (không khẳng định Google phát minh tháp)."
-    }
-  ],
-  "notes": "Mọi chi tiết còn lại (câu chuyện xuất tệp Electron, bảng 5 khiếm khuyết bỏ sót/bắt được, gradient, ba thay đổi hành vi, lớp Types→Config→Repo→Service→Runtime→UI, lint tự viết, agent sao chép pattern, parse tại ranh giới không ép thư viện, thông báo lỗi 3 phần, thăng cấp review, thứ bậc xác minh AGENTS.md, video kế P2-04) truy được về L10 index.md ở HEAD fe2c4eb và bài OpenAI đã mở. Không có phát hiện cao hay vừa."
-}
+{"role": "su-that", "source_commits": {"lhe": "fe2c4eb"},
+ "findings": [
+  {"severity": "thap", "segment": "s02-ba-lop-xuat-tep",
+   "claim": "Code và tác vụ giữ nguyên, chỉ đổi tầng test.",
+   "problem": "suy diễn hợp lý nhưng nguồn không nói thẳng: câu chuyện thật kể giai đoạn unit test rồi khiếm khuyết được end-to-end phơi bày, không tuyên bố đây là thí nghiệm có kiểm soát giữ nguyên code. Không sai, vì giữa hai giai đoạn không có sửa code nào được kể; s05 đã nói rõ đây là câu chuyện, không phải phép đo. Chỉ lưu ý không nói thêm 'thí nghiệm có kiểm soát'",
+   "evidence": "L10 docs/vi/lectures/lecture-10-why-end-to-end-testing-changes-results/index.md:119-133",
+   "fix": "giữ nguyên, hoặc 'Cùng một phần code, chỉ khác cách kiểm thử.'"}
+ ],
+ "notes": "Vòng 2: bốn sửa thấp của vòng 1 đã vào kịch bản (preload lo truy cập tệp, file handle là tay nắm, pattern lệch hay chưa tối ưu, xếp lỗi vào nhóm điểm mù). Mọi con số và ý (5 lỗi, 0/5, 5/5, năm hàng bảng, gradient đầy đủ kiểm thử, tháp kiểm thử dẫn How Google Tests Software, ba thay đổi hành vi, đĩa mì, Types→Config→Repo→Service→Runtime→UI và Provider, lệnh grep, ba phần thông báo lỗi, năm bước thăng cấp, 'một tháng sau', 'chi phí đó nhỏ', thứ bậc xác minh, bài tập 1) truy được về L10 index.md:8-152 và code/review-feedback-to-rule.md:15 ở lhe@fe2c4eb; đã mở lại bài OpenAI (Ryan Lopopolo, 11/02/2026): internal beta, 0 dòng code viết tay, 'uneven or suboptimal', Providers, custom lint kèm remediation. Không có phát hiện cao hay vừa."}

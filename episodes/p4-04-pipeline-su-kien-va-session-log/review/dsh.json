@@ -4,20 +4,20 @@
   "findings": [
     {
       "severity": "thap",
-      "segment": "s08-mot-log-nhieu-cong-dung",
-      "claim": "Khi nâng định dạng, dsh ghi một file mới bên cạnh và không bao giờ đổi tên hay xóa file cũ.",
-      "problem": "Đúng ý chính nhưng thiếu điều kiện (góp ý lần trước chưa áp dụng): chỉ khi mở phiên để ghi mới xuất bản file thế hệ mới; mở để đọc thì migrate trong bộ nhớ, không ghi file. Đây là hành vi của bộ lưu JSONL (nguồn ghi 'The JSONL provider owns ... exclusive publication'), backend khác như sqlite có thể khác.",
-      "evidence": "dsh@841f76d docs/architecture.md:134 ('A read open uses that in-memory result without publishing a successor; a write open first encodes, verifies, and exclusively publishes the final version-named successor beside the unchanged source'; 'committed generation paths are never renamed, replaced, or deleted')",
-      "fix": "Khi phiên cũ được mở để ghi tiếp, bộ lưu JSONL ghi một file định dạng mới bên cạnh, và không bao giờ đổi tên hay xóa file cũ."
+      "segment": "s04-cua-truoc-khi-chay",
+      "claim": "các listener nối thành chuỗi, mỗi listener gọi hàm next để chuyển tiếp.",
+      "problem": "Nói như mọi listener đều gọi next. Theo Cordis, listener chính sách có thể trả về mà không gọi next() để tự quyết (short-circuit là thiết kế cho sự kiện một quyết định, như deny ở tools/pre-execute); chỉ listener chú thích hoặc quan sát mới bắt buộc chuyển tiếp. Câu này cũng làm s10 ('quên gọi next là chuỗi bị cắt ngang') nghe như mọi lần không gọi next đều là lỗi. Không sai hẳn, chỉ thiếu sắc thái.",
+      "evidence": "dsh@841f76d docs/cordis-primer.md:31 ('return without next() to short-circuit'), :35 ('A policy listener can return without next() when it owns the decision, while a listener that only annotates or observes must delegate'); docs/architecture.md:112",
+      "fix": "các listener nối thành chuỗi, mỗi listener gọi hàm next để chuyển tiếp, trừ khi nó tự đưa ra quyết định cuối, như từ chối."
     },
     {
       "severity": "thap",
-      "segment": "s06-pipeline-tool",
-      "claim": "ngữ cảnh thêm vào thì được ghi thành tin nhắn riêng ngay sau.",
-      "problem": "Chính xác hơn: phần additionalContexts được chèn thành user/message sau khi cả lô tool đã có đủ tool/result, không phải ngay sau từng kết quả. Lời đọc hiện tại không sai hẳn, chỉ có thể gây hiểu nhầm khi một lượt gọi nhiều tool.",
-      "evidence": "dsh@841f76d docs/tool-execution-pipeline.md:26 ('Active-batch additionalContexts FIFO / injected user/message after recorded tool results'), :28, :60-61 (toolResult --> allResults --> context)",
-      "fix": "ngữ cảnh thêm vào thì được ghi thành tin nhắn riêng, sau khi các kết quả tool của lô đã được ghi."
+      "segment": "s03-ghi-truoc-khi-chay",
+      "claim": "Việc đầu tiên nó làm không phải là chạy tool mà là ghi.",
+      "problem": "Theo sơ đồ vòng đời, execute phân loại lời gọi theo executionMode và xếp lịch trước, rồi mới ghi tool/call cho từng lời gọi lúc lời gọi đó bắt đầu. Ý đúng là ghi trước khi chạy mỗi lời gọi, không phải ghi là việc đầu tiên của hàm.",
+      "evidence": "dsh@841f76d docs/agent-lifecycle.md:56-60 ('classify pending call by executionMode' ... 'opt call starts' -> 'tool/call'); docs/tool-execution-pipeline.md:6, :11 ('logged before execution')",
+      "fix": "Trước khi chạy bất kỳ lời gọi nào, nó ghi lại lời gọi đó trước."
     }
   ],
-  "notes": "HEAD của dsh trùng pin 841f76d (drift 0 commit), nên không có mục upgrade-guide mới cần đối chiếu. Các lỗi lần trước ở s05 (112 sự kiện được khai báo, đếm lại đúng 112 dòng giữa BEGIN/END GENERATED) và s06 (ba waterfall xen guard; kết quả duy nhất của lời gọi) đã được sửa đúng; mọi tên sự kiện, gói và API (turn/*, step/*, system/message, user/message, request/header, assistant/message, assistant/attempt, tool/call, tool/result, agent/pre-step, agent/turn-stopping serial, tools/pre-execute|execute|post-execute, agent/assistant-stream, deriveMessages(), agent.inject(), compaction-basic, session.jsonl, session.v1.jsonl) tồn tại ở HEAD. Kịch bản không hướng dẫn cài đặt và đã nhắc developer preview ở s05; chỉ còn hai góp ý mức thấp."
+  "notes": "HEAD của dsh trùng pin 841f76d (drift 0 commit), không có mục upgrade-guide mới. Mọi tên sự kiện, hàm và gói trong kịch bản (tool/call, tools/pre-execute|execute|post-execute, tools/result, tool/result, ctx.tools.execute(), ctx.approval, finalizeContent, deriveMessages(), hook/invoked, hook/result, fs/observed, todo/write, assistant/message, assistant/attempt, agent/assistant-stream, session/event, hooks-claude-code, hooks-codex, auto-review, session.jsonl, session.v1.jsonl) tồn tại ở HEAD và đúng vai; các góp ý vòng trước đã được áp dụng. Kịch bản không hướng dẫn cài đặt nhưng đã nhắc developer preview ở s10; chỉ còn hai góp ý mức thấp."
 }

@@ -1,9 +1,9 @@
 {
  "code": "P2-02",
  "verdict": "pass",
- "summary": "Vong 1: 0 cao, 0 vua; 11 muc thap (gop trung con 8) chi la chinh xac hoa cau chu, tuy chon: s08 ghi 3 vong va 256 la mac dinh, goal-round-driver la goi rieng, khung terminal nen ghi dsh Web; s01 'nua cu nua moi'; s02 trinh tu mo bai L09; s05/s06 them cau danh doi; s06 gan 'end-to-end'. Drift 0 o lhe fe2c4eb, dsh 841f76d.",
- "reviewed_at": "2026-12-02T10:14:11+00:00",
- "script_sha256": "0b9f79d86a593188a69c866eabd3d7d206bc250514b72d0c1845dd210a1275f1",
+ "summary": "Vong 1: 4 vai khong co phat hien cao/vua, drift 0. Gop trung: s08 chu 'Bat' goal round driver (nguon+dsh, thap: ban Web da nap san); s02/s09 'chac chan'/'luon' ve test do (su-that+su-pham, thap: lap luan chung, khong so lieu); s10 AGENTS.md phong theo L09 (thap: chuyen the hop ly); s09 thieu y 'tai cau truc la thuoc doc' (thap, tuy chon). Chap nhan, co the sua tuy chon khi chinh kich ban.",
+ "reviewed_at": "2026-12-02T16:05:57+00:00",
+ "script_sha256": "0c6b704ec84069ad48daac0cc020f706e3e48cbc3356bcf1af4e28715a6ea3fb",
  "refs": [
   "L09",
   "DSH-GOAL"

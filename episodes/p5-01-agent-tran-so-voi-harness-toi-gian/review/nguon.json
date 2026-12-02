@@ -1,14 +1,23 @@
-{"role": "nguon", "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
- "findings": [
-  {"severity": "thap", "segment": "s07-dinh-nghia-xong",
-   "claim": "và xoá nhật ký phiên trong tệp tiến độ",
-   "problem": "thiếu chi tiết: nguồn dặn xoá nhật ký phiên nhưng giữ tiêu đề của claude-progress.md (song song với việc giữ các trường trong feature list mà kịch bản đã nói)",
-   "evidence": "PRJ01 docs/en/projects/project-01-baseline-vs-minimal-harness/index.md dòng 23 và 68: 'clear the session log in claude-progress.md (keep the title)'",
-   "fix": "và xoá nhật ký phiên trong tệp tiến độ, chỉ giữ lại tiêu đề."},
-  {"severity": "thap", "segment": "s03-repo-mau",
-   "claim": "Thư mục starter là lượt chạy harness yếu ... Trước khi chạy, hãy xoá mã nguồn, file package chấm json, các file cấu hình và thư mục scripts",
-   "problem": "nguồn ở HEAD tự mâu thuẫn nhẹ: projects/project-01/README.md mục How to Use vẫn bảo 'cd starter; npm install' (giữ mã tham chiếu) và với solution thì 'product code should already satisfy the same four features', khác giao thức docs/en (xoá mã starter, hai thư mục tách biệt, đặt lại bằng chứng). docs/vi dòng 19 còn ghi Git 'quản lý branch và so sánh', trái với docs/en dòng 43 'Do not use git branches'. Kịch bản đã chọn đúng bản mới nhất (docs/en, commit 95a50db 2026-08-05), không cần sửa lời; chỉ ghi để trọng tài biết docs/vi và README tụt sau.",
-   "evidence": "projects/project-01/README.md dòng 14-31; docs/vi/projects/project-01-baseline-vs-minimal-harness/index.md dòng 19; docs/en/.../index.md dòng 22, 42-43",
-   "fix": "Giữ nguyên. Nếu muốn, mô tả video có thể ghi giao thức theo bản tiếng Anh của trang dự án."}
- ],
- "notes": "drift --video P5-01: 0 commit mới từ pin (pin lhe = HEAD fe2c4eb), không có ref đổi để diff. Đối chiếu từng đoạn với docs/en, docs/vi, README, starter/task-prompt.md, solution/AGENTS.md, CLAUDE.md, init.sh, feature_list.json, claude-progress.md ở HEAD: mọi ý (bốn tính năng, cách ly hai thư mục, xoá mã starter, data đối xứng, định nghĩa xong 5 điều, đặt lại bằng chứng, 5 thước đo, bài nộp, khung thí nghiệm) đều còn đúng; không bỏ sót ý mới quan trọng, chỉ hai ghi chú mức thấp."}
+{
+  "role": "nguon",
+  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s07-ba-file-loi",
+      "claim": "Lõi gồm ba file. ... Bản đầy đủ thêm CLAUDE chấm md, tệp tiến độ claude progress, và thư mục docs chứa đặc tả.",
+      "problem": "Lệch nhẹ cách gọi so với HEAD: docs/en mục Harness Mechanism định nghĩa harness tối giản là cả sáu thành phần (AGENTS.md + init.sh + feature_list.json + CLAUDE.md + claude-progress.md + docs/), không tách 'lõi' và 'bản đầy đủ'; ba file chỉ là ví dụ ở đoạn mở đầu ('e.g.'). Cách chia 'lõi ba file' khớp docs/vi (dòng 25) nhưng docs/vi đang tụt sau docs/en. Không sai về nội dung, chỉ là khung diễn đạt của kênh.",
+      "evidence": "lhe docs/en/projects/project-01-baseline-vs-minimal-harness/index.md dòng 12 ('e.g. AGENTS.md, init.sh, feature_list.json') và dòng 36 (Minimal harness gồm sáu thành phần); dòng 59-66 (chuẩn bị đủ sáu thứ trước lần chạy mạnh); docs/vi/.../index.md dòng 25",
+      "fix": "Lần hai, trong thư mục improved, harness tối giản được đặt sẵn trước khi gọi agent. Trang dự án tính đủ sáu thứ; ba file đáng chú ý nhất là: AGENTS chấm md ... Đi kèm còn CLAUDE chấm md, tệp tiến độ claude progress, và thư mục docs chứa đặc tả mà AGENTS bảo agent đọc trước."
+    },
+    {
+      "severity": "thap",
+      "segment": "s12-con-so-cua-ban",
+      "claim": "Bài nộp gồm bản ghi của hai lần chạy và một ghi chú so sánh dài một đến hai trang.",
+      "problem": "Bỏ sót chi tiết nhỏ ở HEAD: bản ghi lần chạy mạnh phải kèm cả các file harness đã chuẩn bị; mỗi bản ghi gồm prompt, log/transcript, diff cuối, bằng chứng khởi chạy. Không sai, chỉ thiếu.",
+      "evidence": "lhe docs/en/projects/project-01-baseline-vs-minimal-harness/index.md dòng 80-84 (What to Submit)",
+      "fix": "Bài nộp gồm bản ghi của hai lần chạy, mỗi bản có prompt, log, diff và bằng chứng khởi chạy, lần hai kèm cả các file harness bạn đã đặt, cộng một ghi chú so sánh dài một đến hai trang."
+    }
+  ],
+  "notes": "drift --video P5-01: 0 commit mới từ pin; lhe HEAD fe2c4eb trùng commit kịch bản ghi. Mọi ý giao thức (hai thư mục cách ly, không dùng branch, xoá src/package.json/cấu hình/scripts trong starter, data/ đối xứng, đặt lại feature_list và claude-progress, định nghĩa hoàn thành 5 điều, năm thước đo, khung thí nghiệm, khoảng thời gian chỉ là ví dụ) khớp docs/en và projects/project-01 ở HEAD. Lưu ý: docs/vi (Công cụ: 'Git (quản lý branch và so sánh)') và projects/project-01/README.md ('cd starter; npm install', không xoá mã tham chiếu) tụt sau docs/en; kịch bản đã đúng khi theo docs/en, không nên trích hai chỗ đó."
+}

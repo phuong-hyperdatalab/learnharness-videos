@@ -1,9 +1,9 @@
 {
  "code": "P3-01",
  "verdict": "pass",
- "summary": "Pass: 0 cao, 0 vua. 4 reviewer (nguon, su-that, su-pham; dsh khong ap dung) chi co phat hien thap, gop trung con 8: Cherny bo 'Opus 4.5' va moc 27/12/2025 (nguon+su-that); ket qua nanochat 2,02->1,80h den tu ban rieng chay ~2 ngay, 12 thi nghiem/gio la uoc tinh README (nguon+su-that); /goal bo nhanh het ngan sach; s10 thieu buoc dat lich chay hang ngay (de danh P5-07); luoc vong lap theo su kien; thieu cau danh doi cuoi moi phan; 'gan nhu luon' nen bam cach noi kinh nghiem. Tat ca so lieu khop L13 HEAD fe2c4eb, drift 0. Muc thap co the sua tuy chon truoc long tieng.",
- "reviewed_at": "2026-12-02T10:26:02+00:00",
- "script_sha256": "76a0fd3009ac9a95474c21b0c3088cddf073e4136f77d3f363349d7404932006",
+ "summary": "Vong 1 pass: 0 cao. 1 vua (s01 'hon ba muoi ngay') chap nhan: khop nguyen van docs/vi L13:99 'trong hon 30 ngay', ban en 'over 30 days' mo ho; khuyen doi thanh 'ba muoi ngay' neu sua lan sau. 5 thap khong bat buoc (s01 bo sung 497 commit, s04 loop 10m la loi chon nham kieu vong lap, s05 nhan 'thi nghiem tu duy', s06 dinh nghia thuc the, s08 sac thai 10,9%). dsh khong ap dung.",
+ "reviewed_at": "2026-12-02T16:08:08+00:00",
+ "script_sha256": "442daff00e7c93c3be1d55e33d7c55ead91afea7bd2ac5385b9879e1274efd26",
  "refs": [
   "L13"
  ],

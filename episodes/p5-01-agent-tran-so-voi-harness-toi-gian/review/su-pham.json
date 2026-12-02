@@ -1,24 +1,9 @@
 {"role": "su-pham", "source_commits": {"lhe": "fe2c4eb"},
  "findings": [
-  {"severity": "thap", "segment": "s01-hook",
-   "claim": "Bạn giao cho agent đúng một câu ... Dự án thực hành đầu tiên trả lời bằng một thí nghiệm. Hãy xem từng bước.",
-   "problem": "Phần mở khoảng 70 từ (~25 giây), vượt mức mở ≤ 15 giây của STYLE_GUIDE.md mục 6.",
-   "evidence": "STYLE_GUIDE.md mục 6 dòng 59",
-   "fix": "Rút còn: \"Bạn giao cho agent một câu: dựng ứng dụng Electron. Agent báo xong. Bạn gõ npm start, và cửa sổ không mở. Lỗi ở mô hình hay ở cách giao việc? Hãy xem từng bước.\""},
-  {"severity": "thap", "segment": "s07-dinh-nghia-xong / s10-lam-ngay",
-   "claim": "Điểm đáng chú ý trong AGENTS là định nghĩa thế nào là xong ... Thêm vào AGENTS chấm md một mục định nghĩa xong",
-   "problem": "Hình s07 ghi \"Định nghĩa hoàn thành\", lời s10 nói \"định nghĩa xong\"; nên dùng một thuật ngữ trong cùng tập (các tập P0-01, P2-02 dùng \"định nghĩa hoàn thành\").",
-   "evidence": "grep episodes/*/script.md: \"định nghĩa hoàn thành\" ở P0-01/P2-01/P2-02",
-   "fix": "s10: \"Thêm vào AGENTS chấm md một mục định nghĩa hoàn thành, ghi rõ lệnh nào phải chạy qua.\""},
-  {"severity": "thap", "segment": "s04-tach-thu-muc, s07-dinh-nghia-xong",
-   "claim": "tệp tiến độ",
-   "problem": "Các tập trước dùng lẫn \"file tiến độ\" (11 lần) và \"tệp tiến độ\" (7 lần); không sai nhưng nên chốt một cách gọi cho cả kênh.",
-   "evidence": "grep -o trên episodes/*/script.md",
-   "fix": "Giữ \"tệp tiến độ\" và thống nhất ở các tập sau, hoặc đổi sang \"file tiến độ\" theo số đông."},
-  {"severity": "thap", "segment": "s02..s08",
-   "claim": "(câu kết của từng phần)",
-   "problem": "STYLE_GUIDE mục 6 yêu cầu kết mỗi phần bằng một câu đánh đổi; chỉ s09 có câu đánh đổi rõ. Không ảnh hưởng nội dung.",
-   "evidence": "STYLE_GUIDE.md mục 6 dòng 61",
-   "fix": "Ví dụ cuối s04: \"Cách ly tốn thêm một lần dọn thư mục, nhưng đổi lại kết quả so sánh sạch.\""}
+  {"severity": "thap", "segment": "s05-cach-ly-hai-thu-muc",
+   "claim": "Agent có toàn quyền với hệ thống file và sẽ lục cả thư mục bên cạnh lẫn branch khác.",
+   "problem": "'sẽ lục' khẳng định hơi mạnh; ý nguồn là agent có thể đọc được thư mục và branch khác nên thí nghiệm có nguy cơ bị nhiễm.",
+   "evidence": "PRJ01 docs/en/projects/project-01-baseline-vs-minimal-harness/index.md (phần giao thức chạy, cách ly hai thư mục)",
+   "fix": "Agent có toàn quyền với hệ thống file nên có thể đọc cả thư mục bên cạnh lẫn branch khác."}
  ],
- "notes": "Không có phát hiện cao/vừa. Không phóng đại so với nguồn (\"toàn quyền hệ thống file\" khớp 'full filesystem access' ở docs/en dòng 43; kịch bản tránh nêu số đo theo đúng cảnh báo của trang). Không mâu thuẫn P1-02/P1-03; câu kết dẫn đúng video kế tiếp P1-03 \"Feature list là viên gạch nền của harness\"."}
+ "notes": "Đúng flow F4, mở H7 (ngày đầu, kể theo thời gian), kết E2 (câu hỏi mở, mời bình luận) theo data/flows.json; lint P5-01 ok, không lỗi/cảnh báo. Thuật ngữ thống nhất ('định nghĩa hoàn thành', 'tệp tiến độ', 'harness tối giản' khớp câu hỏi cuối P1-02); 'tập sau mổ xẻ file feature list' đúng tập đăng kế tiếp P1-03 theo schedule.json. Không có con số bịa, nhận xét riêng được đánh dấu rõ."}

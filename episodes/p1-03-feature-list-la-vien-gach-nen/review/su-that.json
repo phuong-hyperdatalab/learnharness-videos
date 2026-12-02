@@ -1,23 +1,14 @@
-{
-  "role": "su-that",
-  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
-  "findings": [
-    {
-      "severity": "thap",
-      "segment": "s04-three-fields",
-      "claim": "Mẫu trong bài giảng là mục F ba: gửi yêu cầu thêm sản phẩm vào giỏ thì phải nhận về mã hai trăm lẻ một, kèm đúng câu lệnh curl để kiểm tra, trạng thái passing và bằng chứng trỏ tới commit.",
-      "problem": "Nội dung khớp nguồn, nhưng lệnh curl mẫu trong bài giảng không thực sự kiểm tra mã HTTP: `jq .status` đọc trường status trong thân JSON chứ không phải mã trả về, và `== 201` nằm ngoài biểu thức jq nên lệnh không trả lỗi khi sai. Nói 'đúng câu lệnh curl để kiểm tra' có thể khiến người xem chép dùng như lệnh xác minh chạy được. Hình đã rút gọn thành `curl ... | jq .status` nên không sai, chỉ cần lời đọc đừng khẳng định lệnh này dùng được nguyên văn.",
-      "evidence": "lhe@fe2c4eb docs/vi/lectures/lecture-08-why-feature-lists-are-harness-primitives/index.md dòng 84-90 (F03, behavior 'POST /cart/items ... trả về 201', verification 'curl ... | jq .status == 201', evidence 'commit abc123, test output log')",
-      "fix": "Mẫu trong bài giảng là mục F ba: gửi yêu cầu thêm sản phẩm vào giỏ thì phải nhận về mã hai trăm lẻ một, kèm câu lệnh curl cần chạy để kiểm tra, trạng thái passing và bằng chứng trỏ tới commit."
-    },
-    {
-      "severity": "thap",
-      "segment": "header",
-      "claim": "Nguồn: L08 (lhe@fe2c4eb) — docs/vi/lectures/lecture-08-why-feature-lists-are-harness-primitives/index.md và code/feature_list.json, code/pass-gate-policy.md.",
-      "problem": "Hai tệp code được ghi là nguồn nhưng dùng lược đồ khác hẳn bài giảng: `passes: true/false` và `verification` là danh sách bước thủ công (ví dụ qna-001), không có bốn trạng thái not_started/active/blocked/passing. Kịch bản không dùng ý nào từ hai tệp này nên không sai, nhưng ghi chúng là nguồn dễ gây hiểu lầm khi reviewer/biên tập đối chiếu.",
-      "evidence": "lhe@fe2c4eb .../code/feature_list.json dòng 1-15; .../code/pass-gate-policy.md dòng 1-7; so với index.md dòng 36, 59",
-      "fix": "Ghi nguồn chỉ là index.md, hoặc thêm chú thích: 'code/feature_list.json dùng lược đồ passes true/false, không dùng trong lời đọc'."
-    }
-  ],
-  "notes": "Đối chiếu từng đoạn s01-s10 với L08 ở HEAD fe2c4eb: mọi con số (F03, 201, 10 tính năng, 3 phiên, 20 phút / 3 phút, F01-F05/F06/F07-F10, 4 trạng thái, 4 thành phần, 5 tính năng ở bài tập), so sánh database, CLAUDE.md, độ hạt, ghế ba chân, nguồn sự thật duy nhất, áp lực ngược đều truy được về index.md (dòng 8-12, 16-28, 36-75, 85-117, 124, 138-142). Câu chuyện 10 tính năng nguồn gọi là 'Câu chuyện thật' nhưng không dẫn nghiên cứu, kịch bản đã nói rõ là ví dụ minh họa (s08) là đúng. Không có phát hiện cao hay vừa."
-}
+{"role": "su-that", "source_commits": {"lhe": "fe2c4eb"},
+ "findings": [
+  {"severity": "thap", "segment": "s06-cong-len-passing",
+   "claim": "Giống ràng buộc trong cơ sở dữ liệu do engine ép, không câu lệnh nào né được, còn kiểm tra ở tầng ứng dụng thì có thể vô tình bị lách.",
+   "problem": "Nguồn dùng phép so sánh ràng buộc (trigger) cơ sở dữ liệu để nói về feature list với tư cách nguyên thủy nói chung (mục 'Vì sao feature list phải là nguyên thuỷ'), không gắn riêng với pass-state gating. Đặt ngay sau câu về gating thì hơi đổi trọng tâm, nhưng ý không sai.",
+   "evidence": "L08 docs/vi/lectures/lecture-08-why-feature-lists-are-harness-primitives/index.md dòng 64-68 (so sánh DB), dòng 60 và 95 (gating)",
+   "fix": "Mở câu bằng 'Bài giảng ví feature list như ràng buộc trong cơ sở dữ liệu...' hoặc giữ nguyên vì chỉ lệch nhẹ."},
+  {"severity": "thap", "segment": "s04-truong-lenh-xac-minh",
+   "claim": "Thiếu trường này, agent thường tự lấy chuẩn lỏng.",
+   "problem": "Nguồn nói agent tự lấy chuẩn ngầm 'code không có lỗi cú pháp rõ ràng' khi không có feature list (không có định nghĩa 'xong'), không nói riêng về việc thiếu trường lệnh xác minh. Suy luận hợp lý, không phải trích nguồn.",
+   "evidence": "L08 index.md dòng 8, 18",
+   "fix": "'Không có định nghĩa xong rõ ràng, agent thường tự lấy chuẩn lỏng: code không lỗi cú pháp là xong.'"}
+ ],
+ "notes": "Đã đối chiếu mọi con số, trích dẫn và mẫu với L08 ở lhe@fe2c4eb: câu trích (dòng 66), bộ ba và ghế ba chân (58, 124), máy trạng thái (43-53, 59), F03/POST/201/curl jq .status (83-90), gating một chiều (60, 95), bốn thành phần và áp lực ngược (62, 70-75), luật CLAUDE.md (99-105), độ hạt (109), câu chuyện 10 tính năng/3 phiên/20 phút/3 phút/F01-F05/F06 (111-117), bài tập 5 tính năng, lỏng/nghiêm, TODO (136-142); số dòng ghi trong phần đầu kịch bản đều khớp, nhận xét về code/ (passes, verification là mảng) đúng. Nguồn đặt tiêu đề 'Câu chuyện thật' nhưng không dẫn nghiên cứu, kịch bản gọi là ví dụ minh họa là đúng quy định; chỉ có hai lỗi thấp về gắn ý."}

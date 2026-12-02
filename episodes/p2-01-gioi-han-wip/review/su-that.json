@@ -1,39 +1,6 @@
 {
   "role": "su-that",
   "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
-  "findings": [
-    {
-      "severity": "thap",
-      "segment": "s09-example",
-      "claim": "Bài giảng so sánh hai cách làm trên một REST API tám tính năng, đây cũng là ví dụ minh họa.",
-      "problem": "Số liệu (5 tính năng, ~800 dòng/12 tệp, 20%, 3/8, ~200 dòng/4 tệp, 7/8, 87,5% so với 37,5%) khớp nguồn và phép tính đúng (1/5 = 20%, 7/8 = 87,5%, 3/8 = 37,5%). Nhưng bài giảng đặt mục này dưới tiêu đề 'Câu chuyện thật' / 'Real-World Case', không dẫn dự án hay dữ liệu nào. Gọi là 'ví dụ minh họa' là thận trọng đúng luật REVIEW.md, nhưng câu hiện tại ngụ ý chính bài giảng gọi nó là minh họa.",
-      "evidence": "L07 docs/vi/lectures/lecture-07-why-agents-overreach-and-under-finish/index.md dòng 101-109; bản en cùng thư mục dòng 101 'Real-World Case'",
-      "fix": "Bài giảng kể một trường hợp REST API tám tính năng, không kèm dữ liệu công bố, nên ta xem như ví dụ minh họa."
-    },
-    {
-      "severity": "thap",
-      "segment": "s05-why-agents",
-      "claim": "Bài giảng nhắc rằng Steve McConnell, trong cuốn Rapid Development, đã coi việc phình phạm vi là nguyên nhân hàng đầu làm dự án thất bại.",
-      "problem": "Truy được về nguồn (đã gắn 'bài giảng nhắc rằng'), nhưng nguồn chỉ dẫn link Goodreads, không có chương/trang; reviewer không kiểm được nguyên văn trong sách. Cách nói 'nguyên nhân hàng đầu' là mạnh, chỉ dựa vào lời bài giảng.",
-      "evidence": "L07 index.md dòng 68 và dòng 124 (link goodreads.com/book/show/125171, không chứa trích dẫn)",
-      "fix": "Giữ nguyên cách gán cho bài giảng; nếu muốn an toàn hơn: 'Bài giảng dẫn cuốn Rapid Development của Steve McConnell, xếp việc phình phạm vi vào nhóm nguyên nhân hàng đầu làm dự án thất bại.'"
-    },
-    {
-      "severity": "thap",
-      "segment": "s05-why-agents",
-      "claim": "Kanban có định luật Little cho chuyện này.",
-      "problem": "Định luật Little thuộc lý thuyết hàng đợi, Kanban chỉ vận dụng nó; nguồn viết 'Theo ngôn ngữ Kanban: định luật Little cho ta L = lambda * W'. Câu hiện tại dễ hiểu thành định luật này của Kanban.",
-      "evidence": "L07 index.md dòng 66",
-      "fix": "Trong Kanban, người ta hay dùng định luật Little để nói chuyện này."
-    },
-    {
-      "severity": "thap",
-      "segment": "s04-two-failures",
-      "claim": "Dở dang, hay under-finish, là khi phần lớn tác vụ đã mở không vượt qua được bước xác minh end-to-end",
-      "problem": "Nguồn định nghĩa dở dang là tỷ lệ tác vụ pass xác minh trên tác vụ đã kích hoạt tụt dưới ngưỡng, không nói 'phần lớn'. Sai lệch nhỏ.",
-      "evidence": "L07 index.md dòng 56",
-      "fix": "Dở dang, hay under-finish, là khi tỷ lệ tác vụ đã mở vượt qua được bước xác minh end-to-end tụt xuống dưới ngưỡng"
-    }
-  ],
-  "notes": "Mọi con số, công thức (C/k, L = λ × W, VCR < 1.0), sáu bước 'tiện thể', quy tắc AGENTS.md/CLAUDE.md, ví dụ curl 201, bốn trạng thái scope surface và bốn dòng next-task đều khớp L07 ở HEAD fe2c4eb (index.md dòng 8-109, code/next-task-template.md dòng 3-6); tình huống mở đầu và ví dụ REST API đã được nói rõ là minh họa. Không có phát hiện mức cao; chỉ 4 điểm diễn đạt mức thấp."
+  "findings": [],
+  "notes": "Vòng 2: hai lỗi vòng 1 đã sửa (hình s06 giờ nối tiếp nhiều ô mỗi phiên, khớp 7/8 hết phiên 4; s01 bỏ 'cùng một agent'). Mọi con số và ý (3/8, 7/8, ~800 dòng/12 tệp, 20%, ~200 dòng/4 tệp, ~800/4 phiên so với ~1.200/3 phiên, 87,5%/37,5%, C/k dòng 16, sáu bước dòng 20-25, định nghĩa dòng 55-60, Little dòng 66, tiện thể không tốn token dòng 68, ba quy tắc dòng 77-80, curl 201 dòng 89, tệp JSON/Markdown dòng 95, VCR < 1.0 dòng 99, Anthropic làm-xác minh-commit-cập nhật tiến độ dòng 29) truy được về L07 docs/vi/lectures/lecture-07-why-agents-overreach-and-under-finish/index.md ở HEAD fe2c4eb; trường hợp REST API (dòng 101-109) được gắn nhãn ví dụ minh họa trong lời và hình."
 }

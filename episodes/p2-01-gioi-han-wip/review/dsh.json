@@ -1,3 +1,6 @@
-{"role": "dsh", "source_commits": {"lhe": "fe2c4eb"},
- "findings": [],
- "notes": "không áp dụng"}
+{
+  "role": "dsh",
+  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+  "findings": [],
+  "notes": "không áp dụng: vòng 2, P2-01 chỉ có ref L07 thuộc nguồn lhe, không có ref thuộc dsh, installer, flow hay map; kịch bản bản mới cũng không nhắc lệnh, gói, sự kiện, khoá cấu hình hay phiên bản nào của DeepSeek Harness."
+}

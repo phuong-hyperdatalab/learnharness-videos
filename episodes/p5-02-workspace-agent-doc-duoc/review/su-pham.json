@@ -1,20 +1,8 @@
 {"role": "su-pham", "source_commits": {"lhe": "fe2c4eb"},
  "findings": [
-  {"severity": "thap", "segment": "s05-luot-yeu", "claim": "Harness yếu là harness mỏng, không phải trống, nên đừng xoá file nào.",
-   "problem": "Lệch thuật ngữ: docs/vi và tiêu đề P5-01 dùng 'harness tối giản'; 'mỏng' là từ mới, người xem nối P5-01 sang P5-02 dễ tưởng là khái niệm khác.",
-   "evidence": "lhe docs/vi/projects/project-02-agent-readable-workspace/index.md mục 'Lượt thứ nhất': 'harness yếu là tối giản, không phải trống'; plan.json P5-01 'harness tối giản'",
-   "fix": "Harness yếu là harness tối giản, không phải trống, nên đừng xoá file nào."},
-  {"severity": "thap", "segment": "s04-cach-ly", "claim": "Agent đọc được branch khác và thư mục bên cạnh, và nếu lượt yếu nhìn thấy file của lượt mạnh thì phép so sánh mất công bằng.",
-   "problem": "Nói chắc hơn nguồn: nguồn viết 'có thể đọc'.",
-   "evidence": "docs/vi PRJ02 Quy trình thực nghiệm bước 1: 'Agent có thể đọc nhánh khác hoặc thư mục ngang cấp'",
-   "fix": "Agent có thể đọc branch khác và thư mục bên cạnh, và nếu lượt yếu nhìn thấy file của lượt mạnh thì phép so sánh mất công bằng."},
-  {"severity": "thap", "segment": "s10-lam-ngay", "claim": "dòng hình: icon_doc AGENTS.md có dòng cyan \"Đọc session-handoff.md trước khi code\"",
-   "problem": "Hình chỉ nói nửa luật; lời đọc nói cả 'đọc khi bắt đầu, cập nhật khi kết thúc'. Hình và lời nên khớp từng ý (STYLE_GUIDE mục 6).",
-   "evidence": "script.md s10 lời đọc; STYLE_GUIDE.md mục 6 'mỗi câu một ý gắn với một thay đổi trên hình'",
-   "fix": "Thêm dòng thứ hai trên hình: \"Cập nhật session-handoff.md trước khi kết thúc phiên\"."},
-  {"severity": "thap", "segment": "s02-muc-tieu..s08-do-luong", "claim": "(cuối các phần s02-s08)",
-   "problem": "STYLE_GUIDE yêu cầu kết mỗi phần bằng một câu đánh đổi; chỉ s04 (ngầm) và s09 có. Không bắt buộc sửa hết, nhưng s05 hoặc s07 nên có một câu đánh đổi rõ.",
-   "evidence": "STYLE_GUIDE.md mục 6 'Kết mỗi phần bằng một câu đánh đổi'",
-   "fix": "Cuối s07 thêm: 'Cái giá là phiên A phải dành thêm vài phút để viết bàn giao trước khi đóng.'"}
+  {"severity": "thap", "segment": "s03-hai-thu-muc-cach-ly", "claim": "Agent có thể đọc branch khác hay thư mục bên cạnh, và lượt yếu thấy file của lượt mạnh thì phép so sánh hết công bằng.",
+   "problem": "Câu ghép hai ý nối bằng 'và' khiến quan hệ nhân quả hơi lỏng khi nghe; người xem dễ hiểu là hai sự kiện độc lập.",
+   "evidence": "docs/vi PRJ02 Quy trình thực nghiệm bước 1: 'Agent có thể đọc nhánh khác hoặc thư mục ngang cấp; nếu nhóm yếu thấy tệp của nhóm mạnh, phép so sánh không còn công bằng.'",
+   "fix": "Agent có thể đọc branch khác hay thư mục bên cạnh. Nếu lượt yếu thấy file của lượt mạnh, phép so sánh hết công bằng."}
  ],
- "notes": "Thuật ngữ (lượt, phiên A/B, ghi chú bàn giao, tiếp quản, harness yếu/mạnh) khớp docs/vi và các tập trước; không có số đo bịa, mở đầu ghi rõ ví dụ giả định. Câu kết dẫn đúng P2-03 (video đăng kế tiếp theo plan.json), không mâu thuẫn P5-01/P2-03. Chỉ có lỗi nhỏ, không chặn."}
+ "notes": "Vòng 1 trên bản viết lại theo flow mới. Đúng F2 Trước/Sau, mở H5 (cảnh kết quả giả định rồi 'Tua lại từ đầu'), kết E4 (mẫu session-handoff chép được) như data/flows.json; hình chia đôi nhất quán suốt tập. Lint data/review/P5-02-lint.json ok, không lỗi/cảnh báo, 870 từ. Thuật ngữ khớp docs/vi và tập trước: harness tối giản (không 'mỏng'), lượt/phiên A/B, ghi chú bàn giao, tiếp quản, feature list. Không phóng đại: 'có thể đọc', 'cảnh giả định, chưa phải số đo', không nêu số đo; 'năm thứ chính' khớp các mục Startup Rules/Docs Hierarchy/Definition of Done/Session Handoff của solution/AGENTS.md; cái giá ở s09 nói rõ là suy ra. Mẫu bàn giao: bốn ý theo trang dự án, mục thứ năm 'Lệnh' khớp docs/vi/resources/templates/session-handoff.md. Câu kết nhắc test end-to-end ở tập sau, đúng P2-03 đăng kế tiếp theo data/schedule.json (2027-01-06). Không mâu thuẫn P5-01/P2-03. Chỉ một gợi ý nhỏ, không chặn."}

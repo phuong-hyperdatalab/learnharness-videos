@@ -1,19 +1,14 @@
 {"role": "su-pham", "source_commits": {"lhe": "fe2c4eb"},
  "findings": [
-  {"severity": "thap", "segment": "s01-hook, s04-dark-mode",
-   "claim": "Dòng nguồn nhỏ: \"ví dụ minh họa, L11\"",
-   "problem": "STYLE_GUIDE.md mục 11 (dòng 103) quy định ví dụ giả định ghi nhãn \"ví dụ giả định\"; các tập P0-03, P0-04 dùng đúng nhãn này. Kịch bản dùng \"ví dụ minh họa\" nên lệch quy ước giữa các tập; lời đọc đã nói rõ là minh họa nên không sai nội dung.",
-   "evidence": "STYLE_GUIDE.md:103; episodes/p0-03.../script.md:10, episodes/p0-04.../script.md:10; L11 index.md:28 (\"Hãy hình dung...\")",
-   "fix": "Đổi dòng nguồn trong cột hình thành \"ví dụ giả định, L11\" (lời đọc giữ nguyên hoặc dùng \"ví dụ giả định\" như P0-03)."},
-  {"severity": "thap", "segment": "s09-anthropic-daw",
-   "claim": "bản cập nhật chạy trên Opus 4.6, không chia sprint ... Ở bản đầu của thí nghiệm, evaluator dùng Playwright ...",
-   "problem": "Đúng nguồn (index.md:125, 138, 144), nhưng ngay sau s08 vừa giới thiệu sprint contract, câu \"không chia sprint\" không giải thích có thể khiến người xem nghĩ sprint contract bị bỏ hay vô dụng; việc nhảy qua lại giữa \"bản cập nhật\" và \"bản đầu\" trong cùng đoạn cũng hơi khó theo khi nghe.",
-   "evidence": "L11 docs/vi/lectures/lecture-11-why-observability-belongs-inside-the-harness/index.md:125, 138, 144, 148",
-   "fix": "Thêm nửa câu: \"bản cập nhật chạy trên Opus 4.6, bỏ việc chia sprint vì mô hình mạnh hơn, nhưng vẫn giữ evaluator sau mỗi vòng build\"; hoặc gom hai ý về bản đầu (Playwright, evaluator tự cho qua) thành một câu mở đầu bằng \"Ở bản đầu,\"."},
-  {"severity": "thap", "segment": "s08-contract-rubric",
-   "claim": "Hai vai này có thể chỉ là hai lần gọi khác nhau của cùng một agent.",
-   "problem": "Đúng nguồn (index.md:85), nhưng đặt giữa phần liệt kê hai công cụ làm ngắt mạch nhịp đọc.",
-   "evidence": "L11 docs/vi/.../index.md:85",
-   "fix": "Chuyển thành mệnh đề phụ: \"generator và evaluator, có khi chỉ là hai lần gọi của cùng một agent, thống nhất...\""}
+  {"severity": "thap", "segment": "s09-evaluator-tu-cho-qua",
+   "claim": "Bản chạy trên Opus 4.6 bỏ việc chia sprint nhưng vẫn giữ evaluator sau mỗi vòng build. ... Evaluator chấm bốn chiều, mỗi chiều có ngưỡng cứng. Bản đầu có lúc thấy lỗi thật rồi tự thuyết phục mình cho qua.",
+   "problem": "Mạch câu dễ khiến người xem hiểu bốn chiều chấm thuộc bản Opus 4.6; nguồn ghi mô tả vai (bốn chiều, ngưỡng cứng, chấm mỗi sprint) ứng với bản đầu (Opus 4.5). Không sai số liệu, chỉ mờ về bản nào.",
+   "evidence": "lhe docs/vi/lectures/lecture-11-.../index.md dòng 125, 138, 144",
+   "fix": "Thay câu thứ năm bằng: 'Ngay từ bản đầu, evaluator đã chấm bốn chiều, mỗi chiều có ngưỡng cứng, nhưng có lúc thấy lỗi thật rồi tự thuyết phục mình cho qua.'"},
+  {"severity": "thap", "segment": "s05-loai-tung-gia-thuyet",
+   "claim": "Timing cũng loại, vì khâu hỏng báo lỗi rõ ràng.",
+   "problem": "Lý do loại timing hơi nhảy cóc: lỗi rõ ràng chưa đủ loại timing; lý do mạnh hơn là log nêu nguyên nhân xác định (lệch chiều 768/1536) và tái hiện được.",
+   "evidence": "code/runtime-logger.ts (dim mismatch) trong L11",
+   "fix": "Timing cũng loại, vì log nêu một nguyên nhân xác định: hai bên dùng vector khác chiều, chạy lại vẫn hỏng y hệt."}
  ],
- "notes": "Review lại sau khi s09 được sửa: thuật ngữ khớp docs/vi (khả năng quan sát, sprint contract, rubric, quan sát runtime/quá trình), không có từ phóng đại vượt nguồn, ví dụ dựng sẵn được nói rõ, số liệu DAW gắn nguồn Anthropic 03/2026. Câu kết dẫn đúng video kế tiếp trong plan.json (P4-04 \"Pipeline sự kiện và session log: model thấy gì thì phải ghi lại\"), không mâu thuẫn P2-03. Chỉ có góp ý mức thấp."}
+ "notes": "Kịch bản theo đúng F3/H3/E6 trong data/flows.json; lint ok, không lỗi, không cảnh báo (846 từ). Thuật ngữ khớp docs/vi L11 (khả năng quan sát, sprint contract, rubric, evaluator) và nhất quán với P2-02/P2-03; số DAW khác ví dụ game ở P2-02 nhưng là ứng dụng khác nên không mâu thuẫn. Không phóng đại; ví dụ giả định được nói rõ. Câu kết nối đúng tập đăng kế tiếp P4-04 (pipeline sự kiện và session log) theo data/schedule.json."}

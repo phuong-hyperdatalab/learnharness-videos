@@ -4,36 +4,12 @@
   "findings": [
     {
       "severity": "thap",
-      "segment": "s10-viec-lam-ngay",
-      "claim": "Nếu đã cài dsh, chạy lệnh dsh với profile web và cờ dump-config, rồi tìm các dòng shell, fs và llm trong cây plugin.",
-      "problem": "Lệnh `dsh --profile web --dump-config` tồn tại ở HEAD. Nhưng cây mặc định không có dòng nào tên đúng là `shell` hay `fs`: các dòng có id `tool-bash`/`bash-sandbox` (macOS/Linux) hoặc `tool-pwsh`/`pwsh-sandbox` (Windows), `fs-sandbox`, `tool-fs`, `llm`, `llm-deepseek`. Người xem dùng Windows sẽ không thấy chữ bash, và có thể không biết dòng nào là provider của seam shell.",
-      "evidence": "DSH-ARCH docs/architecture.md:33-35 (lệnh dump-config); docs/cli-help.md:43; packages/bundle/base/cordis.patch.yml:34, 239-240, 259-266, 291-296, 306, 559-567 (các id của dòng)",
-      "fix": "... rồi tìm các dòng có tên bash hoặc pwsh, fs và llm trong cây plugin: dòng tool là bên tiêu dùng, dòng còn lại là nhà cung cấp."
-    },
-    {
-      "severity": "thap",
-      "segment": "s04-vi-du-shell",
-      "claim": "Bên cung cấp có bản chạy bash trên máy, bản chạy bash trong sandbox, và bản chạy PowerShell trên máy.",
-      "problem": "Câu đúng với bảng seam sinh tự động (ba bản). Nhưng ở HEAD còn có gói `pwsh-sandbox`, cũng đăng ký `ctx.shell`, và bundle dsh-base mặc định gắn `bash-sandbox` (macOS/Linux) hoặc `pwsh-sandbox` (Windows), không gắn `bash-local`. Bảng sinh tự động bỏ sót `pwsh-sandbox`. Nếu nói 'có ba bản' như danh sách đầy đủ thì thiếu.",
-      "evidence": "DSH-SEAMS docs/capability-seams.md:840; packages/shell/pwsh-sandbox/README.md:28 ('It registers as `ctx.shell`'); packages/bundle/base/cordis.patch.yml:259-266",
-      "fix": "Bảng seam liệt kê bản chạy bash trên máy, bản chạy bash trong sandbox, và bản chạy PowerShell trên máy; gói cũng có bản PowerShell trong sandbox."
-    },
-    {
-      "severity": "thap",
-      "segment": "s06-doi-mo-hinh",
-      "claim": "Bảng seam hiện liệt kê ba bộ chuyển đổi: một cho DeepSeek, một bộ tên pi ai, và một bộ tên replay.",
-      "problem": "Đúng với bảng, nhưng không nói rõ hai bộ sau là gì: `llm-pi-ai` định tuyến tới nhiều nhà cung cấp qua thư viện pi-ai, còn `llm-replay` nằm trong packages/test-support, không gọi mô hình mà phát lại luồng đã ghi để chạy test không cần khóa. Người xem có thể tưởng replay là một nhà cung cấp mô hình.",
-      "evidence": "DSH-SEAMS docs/capability-seams.md:775; packages/llm/llm-pi-ai/README.md:2; packages/test-support/llm-replay/README.md:2, 12",
-      "fix": "Bảng seam hiện liệt kê ba bộ chuyển đổi: một cho DeepSeek, một bộ pi ai để nối tới nhiều nhà cung cấp khác, và một bộ replay phát lại phiên đã ghi để chạy test mà không cần khóa API."
-    },
-    {
-      "severity": "thap",
-      "segment": "s08-gan-chinh-sach",
-      "claim": "Ví dụ seam hệ thống file có một plugin đi kèm, góp thêm các bước kiểm tra trạng thái file đã quan sát, thông qua cổng sự kiện file.",
-      "problem": "Đúng với bảng seam. Bổ sung: các bản phân phối đi kèm để plugin này tắt (`disabled: true` trong dsh-base). Nếu người xem chạy dump-config ở s10 sẽ thấy dòng này bị tắt, nên nói một ý để khỏi bất ngờ.",
-      "evidence": "DSH-SEAMS docs/capability-seams.md:848; packages/fs/fs-observation-policy/README.md:30; packages/bundle/base/cordis.patch.yml:302-304",
-      "fix": "Ví dụ seam hệ thống file có một plugin đi kèm, mặc định đang tắt, khi bật thì bắt agent đọc file trước khi sửa, thông qua cổng sự kiện file."
+      "segment": "s05-hang-shell",
+      "claim": "Bản dsh base mặc định đã dùng bash trong sandbox; đổi sang bản nào khác thì các tool vẫn đứng yên. (hình: nhãn \"mặc định của dsh-base\" trên bash-sandbox)",
+      "problem": "Đúng trên macOS/Linux. Trên Windows, dsh-base tắt bash-sandbox và tool-bash, dùng pwsh-sandbox và tool-pwsh. s08 đã nói rõ điều này nên người xem không bị dẫn sai; chỉ là s05 chưa nhắc điều kiện nền tảng.",
+      "evidence": "dsh@841f76d packages/bundle/base/cordis.patch.yml:259-267 (`bash-sandbox` disabled khi `process.platform === 'win32'`, `pwsh-sandbox` disabled khi khác win32), :291-297 (tool-bash / tool-pwsh tương tự)",
+      "fix": "Không bắt buộc. Nếu muốn: \"Ngoài Windows, bản dsh base mặc định đã dùng bash trong sandbox; ...\""
     }
   ],
-  "notes": "Mọi tên gói (tool-bash, tool-pwsh, hooks-claude-code, hooks-codex, bash-local, bash-sandbox, pwsh-local, fs-local/sandbox/ssh, subprocess-local/ssh, llm-deepseek, llm-pi-ai, llm-replay, compaction-basic, fs-observation-policy), sự kiện fs/* tools/* telemetry/*, lệnh --dump-config và số đếm 66/39/22/1 đều khớp HEAD 841f76d (trùng pin, drift 0, không có upgrade-guide mới); bảng sinh tự động có bước kiểm tra phân loại (scripts/gen-doc-graphs.ts:1177). Kịch bản đã nhắc developer preview ở s07; chỉ còn 4 góp ý mức thấp để rõ hơn."
+  "notes": "Vòng 2: nguồn dsh ở HEAD trùng pin 841f76d (drift 0, upgrade-guide không có bản mới), nên không có thay đổi phá vỡ. Cả 4 phát hiện vòng 1 đã được sửa: s07 nay chèn dòng `@deepseek-ai/dsh-llm-pi-ai/provider` với route (khớp packages/llm/llm-pi-ai/README.md:104-124), s04 có `llm-pi-ai` nhãn 'đã có, chưa có route' (cordis.patch.yml:131-140), s05 đúng mặc định bash-sandbox và pwsh-sandbox 'gói có, bảng chưa liệt kê' (packages/shell/pwsh-sandbox có; capability-seams.md:840 chỉ liệt kê 3 provider), s03 đã nhắc developer preview. Đã đối chiếu lại: `--dump-config`, `--patch`, thứ tự lớp (architecture.md:25), các id llm/llm-deepseek/llm-pi-ai/subprocess/tool-fs/tool-bash/tool-pwsh/bash-sandbox/pwsh-sandbox/fs-observation-policy (disabled: true)/agent-loop/compaction-basic, llm-replay, fs-ssh/subprocess-ssh, sự kiện fs/* tools/* telemetry/*, số đếm 66/39/22/1, ghi chú 'services discovered... roles classified' (capability-seams.md:871), LSP đúng 4 thao tác, computerUse không có API hành động chung, ctx.credentials đổi khóa có hiệu lực request kế tiếp: tất cả có ở HEAD."
 }

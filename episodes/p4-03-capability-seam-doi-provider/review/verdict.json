@@ -1,9 +1,9 @@
 {
  "code": "P4-03",
  "verdict": "pass",
- "summary": "Vong 1: 0 cao, 2 vua, 9 thap (gop trung con 8). Nguon drift 0, dsh@841f76d trung pin; so 66/39/22/1, lenh dump-config, ten goi, su kien deu khop HEAD. Chap nhan vua (1) s10 tim dong shell/fs trong cay plugin: ten seam la shell/fs, dong cu the la bash-sandbox/pwsh-sandbox/fs-sandbox, chuoi fs van tim thay va llm dung; chi la huong dan tham khao, khong sai ve kien truc. Chap nhan vua (2) s01/s05 'nha cung cap' hai nghia: s02 da dinh nghia nha cung cap = ban cai dat, s05 noi ro ngu canh fs/subprocess, s06 dung 'nha cung cap mo hinh' rieng. Goi y neu sua lan sau: s06 noi llm-replay la bo phat lai cho kiem thu; s08 fs-observation-policy mac dinh tat; s10 doi thanh 'dong llm, subprocess, va cac dong bash/pwsh/fs co duoi sandbox'.",
- "reviewed_at": "2026-12-02T10:13:36+00:00",
- "script_sha256": "83bad8efb82019b27b4832ba5ef7db4e58bf46e2ecdffe24d186ffc63e4fce5c",
+ "summary": "Vong 2: 4 vai khong con phat hien cao/vua; loi cao vong 1 (s07 dong provider pi-ai) da sua dung HEAD dsh@841f76d. 3 gop y thap chap nhan: thu tu dong llm-deepseek trong khoi rut gon s04, s05 chua nhac dieu kien ngoai Windows (s08 da noi), link cookbook adding-an-llm-adapter dua vao mo ta video.",
+ "reviewed_at": "2026-12-02T16:11:33+00:00",
+ "script_sha256": "655a069e390be4488acb49922db0b38209f6f28e2f7ceab0be0a743236a4ef82",
  "refs": [
   "DSH-SEAMS",
   "DSH-ARCH"

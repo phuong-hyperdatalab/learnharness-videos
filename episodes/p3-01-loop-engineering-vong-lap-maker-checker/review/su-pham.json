@@ -1,14 +1,9 @@
 {"role": "su-pham", "source_commits": {"lhe": "fe2c4eb"},
  "findings": [
-  {"severity": "thap", "segment": "s02-goal, s03-four-stages, s04-goal-vs-loop, s05-outside-loop, s07-maker-checker, s08-autoresearch",
-   "claim": "(câu cuối mỗi phần)",
-   "problem": "STYLE_GUIDE mục 6 muốn mỗi phần kết bằng một câu đánh đổi; chỉ s06 ('Agent quên, repo thì không') và s09 có câu kiểu này.",
-   "evidence": "STYLE_GUIDE.md mục 6",
-   "fix": "Ví dụ s04: 'Goal tích lũy tiến độ nhưng cần đích rõ; loop rẻ nhưng không nhớ gì.'"},
-  {"severity": "thap", "segment": "s07-maker-checker",
-   "claim": "Agent viết code xong mà tự chấm thì gần như luôn cho mình điểm cao.",
-   "problem": "Nguồn nói đây là điều kinh nghiệm xác nhận lặp đi lặp lại; 'gần như luôn' chấp nhận được, nhưng bám cách nói kinh nghiệm sẽ sát nguồn hơn.",
-   "evidence": "L13 docs/vi/lectures/lecture-13-loop-engineering/index.md dòng 280",
-   "fix": "Agent viết code xong mà tự chấm thì, theo kinh nghiệm lặp đi lặp lại, nó sẽ cho mình điểm cao."}
+  {"severity": "thap", "segment": "s04-vong-hai-doc-lai-tien-do",
+   "claim": "Thiếu file đó là gặp lỗi quen: đặt lệnh loop mười phút một lần để làm tiếp hệ thống thanh toán. Mỗi lần chạy độc lập, nên lần nào cũng bắt đầu lại từ đầu.",
+   "problem": "L13 trình bày ví dụ /loop 10m như lỗi chọn sai công cụ (ép việc của /goal vào /loop), không phải hệ quả của việc thiếu file tiến độ; ghép hai ý có thể khiến người xem hiểu rằng thêm file tiến độ là đủ để dùng /loop cho việc có kết thúc, lệch với nhánh cây quyết định ở s11.",
+   "evidence": "L13 docs/vi/lectures/lecture-13-loop-engineering/index.md dòng 77 (\"ép thứ gì đó đáng lẽ là /goal vào một /loop\") và dòng 188",
+   "fix": "Một lỗi quen khác là chọn nhầm kiểu vòng lặp: đặt lệnh loop mười phút một lần để làm tiếp hệ thống thanh toán. Loop chạy cùng một chỉ dẫn độc lập mỗi lần, không nhớ chỗ dừng, nên lần nào cũng bắt đầu lại từ đầu; việc có kết thúc như vậy thuộc về goal."}
  ],
- "notes": "Lỗi thuật ngữ s09 lần trước đã sửa: nay dùng 'thối rữa hiểu biết' và 'đầu hàng nhận thức' khớp docs/vi (dòng 148, 396, 465), cả lời đọc lẫn nhãn Cảnh 9. Mạch sư phạm tốt, không mâu thuẫn tập trước/sau; câu kết dẫn đúng video kế 'Dự án 7: vòng lặp đầu tiên'. Không có phát hiện mức cao hay vừa."}
+ "notes": "Đúng flow F11 (vòng 1, vòng 2, điểm gãy s05, chỉnh một tham số s06, quy tắc), mở H1 bằng 259 PR có nguồn, kết E5 cây ba nhánh; lint sạch. Thuật ngữ maker/checker, bốn chi phí thầm lặng, luật sư bào chữa khớp docs/vi L13; không phóng đại (đã dùng 'kinh nghiệm lặp đi lặp lại'). Câu nối 'Tập sau dựng vòng lặp đầu tiên' khớp P5-07 đăng kế tiếp 2027-01-11 theo schedule.json."}

@@ -1,9 +1,23 @@
-{"role": "nguon", "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
- "findings": [
-  {"severity": "thap", "segment": "s10-lam-ngay",
-   "claim": "tạo file session handoff chấm md ở gốc repo với bốn mục, đã xác minh, đã thay đổi, còn hỏng hoặc chưa kiểm chứng, và bước tiếp theo",
-   "problem": "thiếu so với nguồn HEAD: mẫu bàn giao của khóa học (docs/vi/resources/templates/session-handoff.md) có mục thứ năm 'Lệnh' (khởi động, xác minh, debug tập trung). Trang dự án chỉ liệt kê bốn ý nên s07 vẫn đúng; riêng lời khuyên làm ngay ở s10 bỏ mất mục giúp phiên sau đỡ phải đi tìm lệnh build, đúng loại tìm lại mà s01 nêu.",
-   "evidence": "lhe@fe2c4eb docs/vi/resources/templates/session-handoff.md dòng 'Bước Tốt nhất Tiếp theo' rồi '## Lệnh' (Khởi động / Xác minh / Lệnh debug tập trung); docs/vi/projects/project-02-agent-readable-workspace/index.md dòng 64 chỉ nêu bốn ý",
-   "fix": "Tùy chọn: '...và bước tiếp theo; mẫu của khóa học còn thêm một mục ghi các lệnh khởi động và kiểm tra.' Không bắt buộc."}
- ],
- "notes": "drift --video P5-02: 0 commit mới từ pin ở mọi nguồn; lhe HEAD = fe2c4eb trùng commit kịch bản ghi. Đã đối chiếu s01-s10 với docs/vi và docs/en trang PRJ02, projects/project-02/README.md, starter/AGENTS.md, solution/AGENTS.md (năm mục Startup Rules, Docs Hierarchy, cập nhật docs, Definition of Done có evidence, Session Handoff) và mẫu bàn giao: mọi ý còn đúng ở HEAD, không có phần bị xoá hay số liệu đổi. Chỉ một gợi ý mức thấp."}
+{
+  "role": "nguon",
+  "source_commits": {"lhe": "fe2c4eb"},
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s07-phien-a-viet-ban-giao",
+      "claim": "Trang dự án đòi ít nhất bốn ý: đã xác minh được gì, đã sửa gì, còn hỏng hoặc chưa kiểm chứng gì, và bước tiếp theo tốt nhất.",
+      "problem": "Chữ \"ít nhất\" không có trong nguồn ở HEAD: trang dự án chỉ yêu cầu viết theo mẫu bàn giao và liệt kê đúng bốn ý, không nói đó là mức tối thiểu. Ý vẫn đúng, chỉ hơi thêm sắc thái.",
+      "evidence": "PRJ02 lhe@fe2c4eb: docs/vi/projects/project-02-agent-readable-workspace/index.md dòng 64; docs/en/projects/project-02-agent-readable-workspace/index.md dòng 74 (\"following the session handoff template: what is verified, what changed, what is broken or unverified, and the next best step\")",
+      "fix": "Trang dự án yêu cầu viết theo mẫu bàn giao, gồm bốn ý: đã xác minh được gì, đã sửa gì, còn hỏng hoặc chưa kiểm chứng gì, và bước tiếp theo tốt nhất."
+    },
+    {
+      "severity": "thap",
+      "segment": "s10-mau-session-handoff",
+      "claim": "Trong AGENTS chấm md, thêm hai dòng: bắt đầu phiên thì đọc file này, kết thúc phiên thì cập nhật nó.",
+      "problem": "Không sai, nhưng mục Session Handoff trong solution/AGENTS.md liệt kê bốn ý khác mẫu (đã làm gì, còn gì, vướng mắc/quyết định, file đã sửa). Người xem chép cả mục từ solution sẽ có hai danh sách lệch nhau; nên khuyên khi chép thì trỏ luật cập nhật về các mục của mẫu. Tuỳ chọn, không bắt buộc.",
+      "evidence": "lhe@fe2c4eb: projects/project-02/solution/AGENTS.md dòng 61-68; docs/vi/resources/templates/session-handoff.md dòng 1-30",
+      "fix": "Giữ nguyên câu; nếu muốn, thêm vế ngắn: \"cập nhật theo đúng các mục của mẫu\"."
+    }
+  ],
+  "notes": "drift --video P5-02: 0 commit mới từ pin (lhe pin = HEAD fe2c4eb), commit gần nhất chạm PRJ02 là 2da9020 (đồng bộ giao thức thí nghiệm giữa các ngôn ngữ) đã nằm trong pin. Đối chiếu từng đoạn với docs/vi + docs/en trang dự án 02, README, starter/solution AGENTS.md, feature_list.json (3 chức năng not-started) và mẫu session-handoff.md ở HEAD: mọi ý đều khớp, kể cả lượt ba tách tác động bàn giao, quy tắc không dùng branch và năm chỉ số đo; không có ý mới quan trọng bị bỏ sót. Chỉ hai ghi chú mức thấp về sắc thái."
+}

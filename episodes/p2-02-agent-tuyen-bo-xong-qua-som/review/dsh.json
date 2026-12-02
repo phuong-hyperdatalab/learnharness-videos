@@ -1,23 +1,15 @@
 {
   "role": "dsh",
-  "source_commits": {"dsh": "841f76d3c51966375ebed9b25512ebce4ac02079"},
+  "source_commits": {"dsh": "841f76d3c5"},
   "findings": [
     {
       "severity": "thap",
-      "segment": "s08-dsh-goal",
-      "claim": "Nhãn hình: \"blocked sau 3 vòng liên tiếp\"",
-      "problem": "Nhãn dễ hiểu thành goal tự chuyển sang blocked sau 3 vòng. Thực tế 3 vòng là ngưỡng tối thiểu: runtime từ chối lệnh blocked trước khi đủ 3 vòng goal liên tiếp, còn việc trở ngại có giống nhau hay không do mô hình tự phán đoán. Lời đọc đã nói đúng (\"chỉ báo bị chặn khi ... ít nhất ba vòng liên tiếp\"), chỉ nhãn hình bị rút gọn quá.",
-      "evidence": "DSH-GOAL: .cache/sources/dsh/packages/goal/tool-goal/README.md dòng 12, 55, 116 (blockedAfterConsecutiveRounds: 3; \"a blocked call is mechanically rejected until the configured number of consecutive rounds has passed\")",
-      "fix": "Đổi nhãn thành \"báo blocked: ít nhất 3 vòng liên tiếp\"."
-    },
-    {
-      "severity": "thap",
-      "segment": "s08-dsh-goal",
-      "claim": "Gõ lệnh gạch chéo goal kèm mục tiêu, phiên giữ mục tiêu đó qua nhiều lượt, và một bộ điều phối tự chạy tiếp từng vòng, mặc định tối đa hai trăm năm mươi sáu vòng.",
-      "problem": "Đúng ở HEAD với bundle mặc định (goal, goal-round-driver, command-goal, tool-goal đều được nạp trong packages/bundle/base/cordis.patch.yml dòng 339-346, 466). Tài liệu nhấn mạnh tự chạy tiếp là gói riêng (goal-round-driver) và sau khi resume/fork phiên thì goal bị tắt chạy tiếp cho tới khi người dùng /goal resume. Không bắt buộc sửa; nếu muốn chính xác hơn có thể thêm một vế ngắn.",
-      "evidence": "DSH-GOAL: packages/goal/README.md dòng 12 (\"automatic continuation must therefore be enabled separately\"); command-goal/README.md dòng 37-40; goal/README.md dòng 12, 46 (defaultMaxGoalRounds 256); goal-round-driver/README.md dòng 53 (hết cap thì ghi blocker round-limit)",
-      "fix": "Tùy chọn: \"... mặc định tối đa hai trăm năm mươi sáu vòng; mở lại phiên thì phải gõ goal resume để nó chạy tiếp.\""
+      "segment": "s08-goal-giu-muc-tieu",
+      "claim": "Bật gói goal round driver, harness tự chạy tiếp, mặc định tối đa hai trăm năm mươi sáu vòng.",
+      "problem": "Chữ 'Bật' gợi ý người dùng Web client phải tự nạp thêm gói. README nhóm goal đúng là gọi driver là gói tuỳ chọn, phải bật riêng, nhưng bản dsh dựng sẵn ở HEAD đã nạp goal-round-driver trong bundle base, và Web giữ goal service cùng driver trên Host. Vì vậy trong Web client, '/goal <mục tiêu>' tạo goal và kích hoạt (arm) nó ngay, các vòng tự chạy tiếp mà không cần bật gì thêm. Câu đọc không sai về kiến trúc nhưng dễ làm người xem hiểu nhầm cách dùng thực tế.",
+      "evidence": "dsh@841f76d packages/bundle/base/cordis.patch.yml:342-343 (id goal-round-driver trong base); packages/goal/command-goal/README.md:64 ('The Web bundle keeps the goal service and driver on the Host'); packages/goal/command-goal/README.md:38 ('/goal <objective>' creates and arms a goal); packages/goal/README.md:12 ('automatic continuation must therefore be enabled separately')",
+      "fix": "Việc tự chạy tiếp nằm ở gói riêng tên goal round driver; bản dsh dựng sẵn đã nạp gói này, nên goal vừa tạo là harness tự chạy tiếp, mặc định tối đa hai trăm năm mươi sáu vòng."
     }
   ],
-  "notes": "Nguồn dsh ở HEAD 841f76d trùng pin (drift 0, không có upgrade-guide mới nào chạm tới goal). Mọi lệnh và giá trị trong s08 đều có ở HEAD: /goal <mục tiêu>, /goal pause, /goal resume, bốn pha active/paused/blocked/complete, cap mặc định 256, ngưỡng blocked 3 vòng, \"No independent evaluator\" (goal/README.md dòng 159, goal-round-driver/README.md dòng 125); kịch bản có nhắc dsh là developer preview (README.md dòng 11-13). Chỉ có hai góp ý mức thấp."
+  "notes": "Nguồn dsh ở HEAD 841f76d trùng với commit pin (drift 0), nên upgrade-guide không có thay đổi phá vỡ nào cần đối chiếu. Các lệnh /goal, /goal pause, /goal resume, bốn trạng thái active/paused/blocked/complete, defaultMaxGoalRounds 256, blockedAfterConsecutiveRounds 3, việc mô hình tự phán 'cùng một trở ngại' và mục 'No independent evaluator' đều có trong README các gói ở HEAD; kịch bản đã nói dsh là developer preview. Chỉ còn một chỗ diễn đạt mức thấp: chữ 'Bật' trước gói goal round driver."
 }

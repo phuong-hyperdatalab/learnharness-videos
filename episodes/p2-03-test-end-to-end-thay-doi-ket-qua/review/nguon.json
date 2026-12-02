@@ -4,20 +4,12 @@
   "findings": [
     {
       "severity": "thap",
-      "segment": "s06-architecture-first",
-      "claim": "Họ chia mỗi domain thành các lớp cố định, phụ thuộc chỉ chảy một chiều, và mọi phụ thuộc khác bị chặn bằng lint tự viết.",
-      "problem": "Bỏ sót ý ở HEAD: mối quan tâm xuyên domain đi vào qua các interface Provider tường minh. Không sai, nhưng 'mọi phụ thuộc khác bị chặn' nghe như giữa các domain không có lối hợp lệ nào.",
-      "evidence": "L10 HEAD fe2c4eb: .cache/sources/lhe/docs/vi/lectures/lecture-10-why-end-to-end-testing-changes-results/index.md dòng 76",
-      "fix": "Tùy chọn: 'Họ chia mỗi domain thành các lớp cố định, phụ thuộc chỉ chảy một chiều, việc xuyên domain phải đi qua interface Provider rõ ràng, và mọi phụ thuộc khác bị chặn bằng lint tự viết.'"
-    },
-    {
-      "severity": "thap",
-      "segment": "s06-architecture-first",
-      "claim": "Theo kinh nghiệm của một nhóm OpenAI để Codex viết toàn bộ code cho một sản phẩm",
-      "problem": "Chi tiết 'để Codex viết toàn bộ code cho một sản phẩm' không có trong L10 ở HEAD; bài giảng chỉ ghi 'Kinh nghiệm của OpenAI' / 'Trong thực hành Codex' và dẫn link bài OpenAI. Ý này phải truy về bài OpenAI mà L10 dẫn (việc của vai Sự thật); về độ mới nguồn thì không mâu thuẫn HEAD.",
-      "evidence": "L10 HEAD: index.md dòng 58, 74, 80 (link https://openai.com/index/harness-engineering/)",
-      "fix": "Giữ nếu reviewer Sự thật đã đối chiếu bài OpenAI; nếu không, rút gọn thành 'Theo kinh nghiệm của OpenAI khi dùng Codex, ...'."
+      "segment": "s07-ranh-gioi-tu-ngay-dau",
+      "claim": "Mỗi domain chia lớp cố định, phụ thuộc chảy một chiều, xuyên domain đi qua interface Provider, còn lại bị lint tự viết chặn.",
+      "problem": "Bỏ sót (không bắt buộc) ý chính còn ở HEAD của mục 'Cách thực hiện 0': nguyên tắc 'thực thi bất biến, đừng vi quản lý triển khai' (ví dụ yêu cầu dữ liệu được parse tại ranh giới nhưng không ép thư viện). Ý này nối thẳng với lint ranh giới ở s07-s08. Đã nêu ở vòng 1, kịch bản chưa thêm; vẫn chỉ là mức thấp.",
+      "evidence": "lhe@fe2c4eb docs/vi/lectures/lecture-10-why-end-to-end-testing-changes-results/index.md dòng 78; bản en cùng mục dòng 78 ('Enforce invariants; don't micromanage implementation')",
+      "fix": "Tùy chọn, thêm sau câu cuối s07: 'Nguyên tắc là ép bất biến, như dữ liệu phải được kiểm tra ở ranh giới, chứ không ép cách làm cụ thể.'"
     }
   ],
-  "notes": "drift --video P2-03: lhe 0 commit mới từ pin, diff L10 rỗng; kịch bản ghi lhe@fe2c4eb đúng HEAD. Các sửa chưa commit (s02 mock từng lớp = dòng 121, s04 'giữ nguyên hoặc tăng' = dòng 63, s05 điều kiện ràng buộc kiến trúc = dòng 29, s06 pattern 'không nhất quán hoặc chưa tối ưu' = dòng 74, s07 'parse tại ranh giới' = dòng 78 và lint bắt cả import khớp code/review-feedback-to-rule.md, s10 Mức 3 = dòng 90) đều khớp HEAD; năm khiếm khuyết, thông báo lỗi ba phần và câu đánh đổi s09 (dòng 133) khớp. Chỉ còn hai ý mức thấp."
+  "notes": "drift --video P2-03: 0 commit mới từ pin (lhe HEAD = pin fe2c4eb). Đối chiếu từng đoạn với index.md, code/architecture-rules.md, code/review-feedback-to-rule.md ở HEAD (và spot-check bản en): câu chuyện xuất tệp, bảng 5 khiếm khuyết 0/5 và 5/5, bốn nhóm điểm mù, gradient đầy đủ kiểm thử, ba thay đổi hành vi, kiến trúc phân lớp/Provider, lệnh grep, thông báo lỗi ba phần, thăng cấp phản hồi review, câu 'chậm hơn nhưng chi phí đó nhỏ', thứ bậc xác minh và bài tập 1 đều khớp; s02 đã sửa 'preload là cầu nối lo việc truy cập tệp' theo vòng 1. Chỉ còn một ý bỏ sót mức thấp."
 }

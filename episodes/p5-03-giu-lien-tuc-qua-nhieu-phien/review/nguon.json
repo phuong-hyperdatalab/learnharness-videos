@@ -4,12 +4,20 @@
   "findings": [
     {
       "severity": "thap",
-      "segment": "s10-lam-ngay",
-      "claim": "File AGENTS của solution dự án ba dặn cuối phiên cập nhật bốn ý: đã làm, còn lại, vướng mắc hay quyết định, file đã sửa. File session handoff mẫu trong thư mục solution có đủ các ý đó, thêm vướng mắc và bước tiếp theo.",
-      "problem": "Diễn đạt hơi lặp: 'vướng mắc' đã nằm trong bốn ý ('vướng mắc hay quyết định'), nên 'thêm vướng mắc' nghe như mục mới. Thực tế file solution/session-handoff.md tách 'Decisions Made' và 'Blockers' thành hai mục riêng, rồi có thêm 'Next Steps'. Ý chính vẫn đúng với HEAD, hình (sáu tiêu đề) cũng khớp.",
-      "evidence": "lhe@fe2c4eb projects/project-03/solution/AGENTS.md:84-91; projects/project-03/solution/session-handoff.md:5,33,37,44,62,66",
-      "fix": "Tùy chọn: 'File session handoff mẫu trong thư mục solution có đủ các ý đó, tách riêng quyết định và vướng mắc, và thêm mục bước tiếp theo.'"
+      "segment": "s02-bon-tinh-nang-moi",
+      "claim": "trích metadata như số từ, số dòng, số đoạn",
+      "problem": "Nguồn ở HEAD không thống nhất về danh sách metadata: README và solution/feature_list.json ghi số từ, số dòng, số đoạn (solution còn thêm loại file và số ký tự), còn starter/AGENTS.md và starter/feature_list.json ghi số từ, số dòng, loại file. Câu trong kịch bản khớp README và solution, dùng chữ 'như' nên không sai; chỉ ghi lại để reviewer khác không bắt nhầm.",
+      "evidence": "lhe@fe2c4eb projects/project-03/README.md mục Features Covered ('word count, line count, paragraph count'); starter/AGENTS.md mục Features to Implement số 2 ('word count, line count, file type'); solution/feature_list.json mục metadata-extraction ('word count, line count, file type, and paragraph count')",
+      "fix": "Giữ nguyên. Nếu muốn khớp cả hai bản: 'trích metadata như số từ, số dòng, số đoạn, loại file'."
+    },
+    {
+      "severity": "thap",
+      "segment": "s09-phien-ba-mot-tinh-nang",
+      "claim": "Mỗi vòng xong, nhật ký claude progress ghi thêm: đã thay đổi gì, kiểm chứng ra sao, và đã cập nhật feature list.",
+      "problem": "solution/AGENTS.md không quy định nội dung claude-progress.md; ba ý này suy ra từ khuôn lặp trong nhật ký mẫu (mỗi tính năng: các thay đổi, dòng 'Verified:', dòng 'Updated feature_list.json'). Đúng với file mẫu ở HEAD, nhưng lời đọc đang nói như một quy tắc.",
+      "evidence": "lhe@fe2c4eb projects/project-03/solution/claude-progress.md dòng 9-46 (mỗi mục Feature kết bằng 'Verified: ...' và 'Updated feature_list.json: ... -> pass'); solution/AGENTS.md không có mục về claude-progress.md",
+      "fix": "Mỗi vòng xong, nhật ký claude progress trong bản solution ghi thêm ba thứ: đã thay đổi gì, kiểm chứng ra sao, và đã cập nhật feature list."
     }
   ],
-  "notes": "drift --video P5-03: 0 commit mới so với pin (lhe HEAD fe2c4eb), ref duy nhất PRJ03. Đã đối chiếu lại s01-s10 với docs/en và docs/vi, README, AGENTS.md và feature_list.json của starter và solution, init.sh, session-handoff.md, claude-progress.md, clean-state-checklist.md của solution, và mẫu templates/session-handoff.md: mọi ý còn đúng ở HEAD, ba phát hiện lượt trước (bốn mục vs sáu tiêu đề, 'video dự án hai', 'làm tiếp') đều đã sửa. Chỉ còn một lệch diễn đạt nhỏ ở s10; không thấy ý quan trọng nào của nguồn bị bỏ sót."
+  "notes": "drift --video P5-03: lhe 0 commit mới từ pin fe2c4eb, nên không có ref nào đổi; đã đối chiếu từng đoạn với README, docs/en, starter và solution (AGENTS.md, feature_list.json, init.sh, session-handoff.md, claude-progress.md, clean-state-checklist.md) ở HEAD, mọi ý đều còn đúng. Kịch bản đã né đúng câu cũ ở docs/vi dòng 12 ('chạy hai lần... thực thi nghiêm ngặt') mà docs/en đã bỏ; không thấy ý mới quan trọng nào ở nguồn bị bỏ sót."
 }

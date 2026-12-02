@@ -1,9 +1,9 @@
 {
  "code": "P5-02",
  "verdict": "pass",
- "summary": "Vong 1 pass: 0 cao, 0 vua; 7 ghi chu thap tuy chon (mau ban giao co them muc Lenh o s07/s10, 'dai hon o nam cho' s06, 'mong'->'toi gian' s05, 'co the doc' s04, hinh s10 them dong cap nhat handoff, cau danh doi cuoi s07)",
- "reviewed_at": "2026-12-02T10:19:18+00:00",
- "script_sha256": "0539b04ff9db4bed2c4a873ab35115ee9bb64ad0e0de5e5f53e76240fc0344e5",
+ "summary": "Vong 1: 0 cao, 0 vua; 3 goi y thap (s07 bo chu 'it nhat'; s10 tuy chon them 'cap nhat theo dung cac muc cua mau'; s03 tach cau 'va' thanh hai cau) khong chan. Nguon khop HEAD fe2c4eb, drift 0, dsh khong ap dung, lint sach.",
+ "reviewed_at": "2026-12-02T16:05:58+00:00",
+ "script_sha256": "4d1662af556fefae00a553902aadcfebee4de80033d25e8b54b49d41913d46f0",
  "refs": [
   "PRJ02"
  ],

@@ -1,23 +1,23 @@
 {
   "role": "nguon",
-  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+  "source_commits": {"lhe": "fe2c4eb"},
   "findings": [
     {
       "severity": "thap",
-      "segment": "s04-two-failures",
-      "claim": "Dở dang, hay under-finish, là khi phần lớn tác vụ đã mở không vượt qua được bước xác minh end-to-end",
-      "problem": "diễn đạt hơi lệch định nghĩa ở HEAD: nguồn định nghĩa dở dang là khi tỷ lệ tác vụ pass xác minh trên tác vụ đã kích hoạt tụt xuống dưới một ngưỡng, không nói 'phần lớn'. Không sai nghiêm trọng nhưng nên khớp với VCR ở s08.",
-      "evidence": "L07 @ lhe HEAD fe2c4eb, docs/vi/lectures/lecture-07-why-agents-overreach-and-under-finish/index.md dòng 56",
-      "fix": "Dở dang, hay under-finish, là khi tỷ lệ tác vụ đã mở mà vượt qua được bước xác minh end-to-end tụt xuống dưới mức chấp nhận được."
+      "segment": "s06-wip-bang-mot",
+      "claim": "Tổng code còn ít hơn: khoảng tám trăm dòng qua bốn phiên, so với chừng một nghìn hai trăm dòng qua ba phiên.",
+      "problem": "Không sai, ghi nhận để đối chiếu: commit 403167d (2026-11-15) chỉ thêm nhãn chế độ cho câu tổng kết (WIP=1 ~800 dòng/4 phiên, không ràng buộc ~1200 dòng/3 phiên), không đổi số. Kịch bản gắn đúng chiều theo bản HEAD; bản en cùng số.",
+      "evidence": "lhe@fe2c4eb docs/vi/lectures/lecture-07-why-agents-overreach-and-under-finish/index.md dòng 109; docs/en/.../index.md dòng 109; git log 403167d",
+      "fix": "Giữ nguyên."
     },
     {
       "severity": "thap",
-      "segment": "s06-wip-one",
-      "claim": "Cách chặn trực tiếp nhất là giới hạn WIP ... Chọn một việc, làm, xác minh. Pass thì commit rồi mới mở việc tiếp",
-      "problem": "ý quan trọng ở nguồn bị bỏ sót: bài giảng dựa khuyến nghị WIP=1 vào hướng dẫn 'Effective harnesses for long-running agents' của Anthropic (làm từng tính năng một, xác minh, commit, cập nhật tiến độ trước khi sang việc tiếp). Kịch bản chỉ dẫn Kanban, Little và McConnell; thêm một câu dẫn Anthropic giúp neo WIP=1 vào thực hành agent hiện nay và nối sang P1-04 (cập nhật tiến độ cuối phiên). Không bắt buộc.",
-      "evidence": "L07 @ lhe HEAD fe2c4eb, index.md dòng 12 và 29; URL https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents (link vẫn còn ở HEAD, dòng 29 và 121)",
-      "fix": "Thêm vào s06 sau câu WIP bằng một: 'Hướng dẫn của Anthropic về agent chạy dài cũng yêu cầu đúng vậy: làm từng tính năng, xác minh, commit và cập nhật tiến độ rồi mới sang việc tiếp.'"
+      "segment": "s09-ba-dong-trong-agents-md",
+      "claim": "Phiên đầu trông chậm, nhưng phần đã xong là xong thật.",
+      "problem": "Bỏ sót ý ở nguồn (không bắt buộc): mục 'Những điểm chính cần nhớ' nói số dòng code của agent và tỷ lệ hoàn thành tính năng có tương quan âm. Kịch bản đã nêu ý 'tổng code ít hơn mà xong nhiều hơn' ở s06 nên chỉ là gợi ý. Ý 'áp lực hoàn thành' (dòng 60) mà vòng 1 gợi ý đã được đưa vào s09.",
+      "evidence": "index.md dòng 117 (tương quan âm), dòng 60 (Áp lực hoàn thành)",
+      "fix": "Tuỳ chọn, không cần sửa."
     }
   ],
-  "notes": "drift --video P2-01: 0 commit mới từ pin ở mọi nguồn; L07 ở HEAD = fe2c4eb, trùng commit ghi trong script. Commit gần nhất chạm L07 (403167d, 15/11/2026) chỉ ghi rõ nhãn câu tổng số dòng (~800 dòng/4 phiên WIP=1 so với ~1200 dòng/3 phiên không ràng buộc), không đổi số; kịch bản không dùng câu này và mọi số khác ở s01, s09 (12 tệp, 800/200 dòng, 4 tệp, 20%, 3/8, 7/8, 87,5% so với 37,5%), quy tắc AGENTS.md, mẫu curl 201, bốn trạng thái scope surface, VCR < 1.0 và mẫu next-task bốn dòng đều khớp HEAD. Chỉ có hai góp ý mức thấp."
+  "notes": "Vòng 2. drift --video P2-01: 0 commit mới từ pin; lhe HEAD fe2c4eb (commit cuối chạm L07 là 403167d, chỉ sửa nhãn câu tổng kết). Đối chiếu lại toàn bộ kịch bản với index.md ở HEAD: C/k, sáu bước tiện thể, định nghĩa vượt phạm vi/dở dang/bằng chứng hoàn thành/bề mặt phạm vi bốn trạng thái/áp lực hoàn thành, định luật Little, curl 201, VCR < 1.0, ba quy tắc AGENTS.md/CLAUDE.md, hướng dẫn Anthropic và mọi số liệu câu chuyện REST API (5 việc, ~800 dòng/12 tệp, 20%, 3/8, ~200 dòng/4 tệp, 7/8, 87,5% so với 37,5%) đều khớp; không có phần bị xoá, số bị sửa hay link đổi. Ba tệp code/ được nhắc vẫn tồn tại. Không có phát hiện cao hay vừa."
 }

@@ -3,21 +3,37 @@
   "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
   "findings": [
     {
-      "severity": "thap",
-      "segment": "s05-outside-loop",
-      "claim": "Boris Cherny, người phụ trách Claude Code, kể rằng trong hơn ba mươi ngày anh merge hai trăm năm mươi chín PR, mọi dòng do Claude Code viết.",
-      "problem": "Đúng số liệu nhưng rút gọn nguồn: bài giảng ghi mọi dòng do 'Claude Code + Opus 4.5' viết, trong báo cáo cá nhân ngày 27-12-2025. Bỏ mô hình không sai, nhưng nên giữ để khớp trích dẫn.",
-      "evidence": "L13: .cache/sources/lhe/docs/vi/lectures/lecture-13-loop-engineering/index.md dòng 93 (trưởng phòng Claude Code tại Anthropic), dòng 99 (hơn 30 ngày, 259 PR, Claude Code + Opus 4.5), dòng 270",
-      "fix": "... mọi dòng do Claude Code chạy Opus bốn phẩy năm viết."
+      "severity": "vua",
+      "segment": "s01-hai-tram-nam-muoi-chin-pr",
+      "claim": "Hai trăm năm mươi chín PR trong hơn ba mươi ngày ... (hình: \"hơn 30 ngày · mọi dòng do Claude Code + Opus 4.5 viết\")",
+      "problem": "Lệch bản dịch: bản vi ghi \"trong hơn 30 ngày\" nhưng bản en (nguồn cấu trúc chuẩn của khóa) ghi \"over 30 days\" theo nghĩa \"trong suốt 30 ngày\", và chính L13 gọi đây là \"báo cáo 30 ngày\". \"Hơn ba mươi ngày\" nói dư một khoảng thời gian không có trong nguồn.",
+      "evidence": "L13 en docs/en/lectures/lecture-13-loop-engineering/index.md:99 \"over 30 days he landed 259 PRs\" và :270 \"Cherny's 30-day report ... 259 PRs\"; bản vi docs/vi/lectures/lecture-13-loop-engineering/index.md:99 \"trong hơn 30 ngày\", :270 \"Báo cáo 30 ngày của Cherny\" (lhe@fe2c4eb)",
+      "fix": "Lời: \"Hai trăm năm mươi chín PR được merge trong ba mươi ngày, ...\"; hình: \"30 ngày · mọi dòng do Claude Code + Opus 4.5 viết\"."
     },
     {
       "severity": "thap",
-      "segment": "s08-autoresearch",
-      "claim": "Khoảng mười hai thí nghiệm mỗi giờ. Vòng đầu trên nanochat giảm thời gian huấn luyện từ hai phẩy không hai giờ xuống một phẩy tám mươi giờ, khoảng mười phẩy chín phần trăm.",
-      "problem": "Số liệu khớp nguồn (2,02 → 1,80 giờ trên 8×H100, ~10,9%; tự tính lại (2,02−1,80)/2,02 ≈ 10,9%). Tuy vậy nguồn ghi 12 thí nghiệm/giờ là ước tính của README, và kết quả nanochat đến từ một phiên bản riêng của autoresearch Karpathy chạy khoảng hai ngày; lời đọc trình bày như kết quả trực tiếp của vòng lặp vừa mô tả.",
-      "evidence": "L13 index.md dòng 296 (tháng 3/2026, ~630 dòng, 5 phút), dòng 346 (README ước tính ~12/giờ; phiên bản riêng chạy ~2 ngày cho vòng nanochat), dòng 378 (2,02 → 1,80 giờ, ~10,9%)",
-      "fix": "README ước tính khoảng mười hai thí nghiệm mỗi giờ. Karpathy chạy một phiên bản riêng của vòng lặp này khoảng hai ngày cho nanochat, và vòng đầu giảm thời gian huấn luyện từ hai phẩy không hai giờ xuống một phẩy tám mươi giờ, khoảng mười phẩy chín phần trăm."
+      "segment": "s06-tach-nguoi-cham-khoi-nguoi-lam",
+      "claim": "người chấm phải là thực thể khác, không chung phiên và prompt với người làm, có khi khác cả mô hình",
+      "problem": "Nguồn định nghĩa \"cùng một thực thể\" là cùng mô hình, cùng prompt; kịch bản đổi \"mô hình\" thành \"phiên\". Ý tách phiên có nguồn (phiên giám sát mới của /goal) nên không sai, nhưng định nghĩa không khớp nguyên văn nguồn.",
+      "evidence": "L13 vi index.md:284 \"không bao giờ để cùng một thực thể (cùng mô hình, cùng prompt) vừa làm việc vừa review\"; en :284 \"same model, same prompt\"; :286 phiên giám sát độc lập của /goal",
+      "fix": "\"người chấm phải là thực thể khác: khác prompt, khác phiên, có khi khác cả mô hình.\" (giữ được, chỉ cần không trình bày như định nghĩa của nguồn)"
+    },
+    {
+      "severity": "thap",
+      "segment": "s08-mot-dem-mot-tram-thi-nghiem",
+      "claim": "khoảng mười phẩy chín phần trăm, phần lớn nhờ các tối ưu nhỏ cộng dồn",
+      "problem": "Nguồn nói phần lớn các thay đổi là tối ưu nhỏ xếp chồng, không nói phần lớn mức giảm đến từ chúng. Khác biệt nhỏ về sắc thái.",
+      "evidence": "L13 vi index.md:380 \"Hầu hết các thay đổi là những tối ưu nhỏ xếp chồng lên nhau\"; en :380 \"Most of the changes were small optimizations that stacked\"",
+      "fix": "\"..., khoảng mười phẩy chín phần trăm; hầu hết các thay đổi là những tối ưu nhỏ cộng dồn.\""
+    },
+    {
+      "severity": "thap",
+      "segment": "s05-checker-tu-cham-bai",
+      "claim": "Thanh điểm vọt lên kịch trần ... \"vòng 3, 4, 5\", mỗi vòng một PR mới hiện ra với viền đỏ đứt nét",
+      "problem": "Cảnh là thí nghiệm tư duy (ghi ở đầu kịch bản), lời đọc đã báo \"Đổi một chỗ để thấy cơ chế gãy\" nhưng hình không có nhãn minh họa như s03/s04; thanh điểm không phải số đo.",
+      "evidence": "Đầu script.md: \"Cảnh 'checker tự chấm bài' là thí nghiệm tư duy\"; L13 vi index.md:280-282 chỉ nêu nguyên tắc định tính, không có điểm số",
+      "fix": "Thêm dòng nhỏ trên hình: \"thí nghiệm tư duy, không phải số đo\"."
     }
   ],
-  "notes": "Mọi con số, ngày tháng, tên người và tên sản phẩm (đầu 2026 cho /goal, Codex cần bật thủ công, Osmani 7/6/2026, Cherny 259 PR, autoresearch 3/2026, ~630 dòng, 5 phút, 12 thí nghiệm/giờ, 2,02→1,80 giờ, ~10,9%, lệnh /loop 15m, git reset HEAD~1) đều truy được về L13 ở HEAD fe2c4eb; câu kết về Dự án 7 khớp docs/vi/projects/project-07-loop-engineering-first-loop/index.md dòng 11. Không có phát hiện cao; hai mục thấp chỉ là làm rõ nguồn gốc."
+  "notes": "Đã đối chiếu mọi con số, ngày và tên với L13 vi và en ở lhe@fe2c4eb: 259 PR/Opus 4.5/27-12-2025 (:99), /goal đầu 2026 và Codex cần bật thủ công (:18, :58), dừng khi đạt hoặc hết ngân sách/lượt tối đa (:58, :71), /loop chết khi đóng phiên, hết hạn 7 ngày (:188), Osmani 7/6/2026 (:95), autoresearch 03/2026, ~630 dòng, 5 phút (:296), ~12/giờ, ~100/đêm, phiên bản riêng ~2 ngày (:346), 2,02 -> 1,80 giờ, ~10,9% (:378, tính lại 10,89%). Không có phát hiện cao; một mục vừa là \"hơn 30 ngày\" do bản dịch vi lệch bản en."
 }

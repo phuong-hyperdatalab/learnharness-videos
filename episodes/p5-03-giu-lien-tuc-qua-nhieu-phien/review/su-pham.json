@@ -1,15 +1,14 @@
-{
- "role": "su-pham",
- "source_commits": {"lhe": "fe2c4eb"},
+{"role": "su-pham", "source_commits": {"lhe": "fe2c4eb"},
  "findings": [
-  {
-   "severity": "thap",
-   "segment": "s10-lam-ngay",
-   "claim": "File session handoff mẫu trong thư mục solution có đủ các ý đó, thêm vướng mắc và bước tiếp theo.",
-   "problem": "Lặp ý: 'vướng mắc' đã nằm trong bốn ý vừa liệt kê ('vướng mắc hay quyết định'), nên 'thêm vướng mắc' gây rối. Mẫu solution tách riêng Decisions Made và Blockers, rồi có thêm Next Steps.",
-   "evidence": "lhe projects/project-03/solution/session-handoff.md dòng 37 (Decisions Made), 62 (Blockers), 66 (Next Steps)",
-   "fix": "File session handoff mẫu trong thư mục solution có đủ các ý đó, tách vướng mắc thành mục riêng và thêm bước tiếp theo."
-  }
+  {"severity": "thap", "segment": "s01-ngay-mot-mo-starter",
+   "claim": "Trong repo chưa có thư bàn giao nào.",
+   "problem": "Thuật ngữ 'thư bàn giao' xuất hiện từ s01 nhưng tới s05 mới gắn với tên file session handoff; docs/vi dùng 'handoff' / 'bàn giao phiên'. Người xem mới có thể chưa biết 'thư bàn giao' là file nào.",
+   "evidence": "docs/vi/projects/project-03-multi-session-continuity/index.md (dùng 'handoff', 'bàn giao phiên'); hình s01 đã có nhãn session-handoff.md",
+   "fix": "Trong repo chưa có thư bàn giao nào, tức file session handoff mà phiên trước để lại cho phiên sau."},
+  {"severity": "thap", "segment": "s11-nhin-lai-cau-hoi-mo",
+   "claim": "Khi một tính năng phải làm đi làm lại tới lúc đạt, ta cần vòng lặp có người làm và người kiểm.",
+   "problem": "Câu nối sang P3-01 (tập đăng kế tiếp theo schedule, Loop engineering maker/checker) là đúng tập, nhưng chen giữa ý đánh đổi và câu hỏi mở nên hơi đột ngột; không bắt buộc sửa.",
+   "evidence": "data/schedule.json: P5-03 2027-01-09, P3-01 2027-01-10; data/plan.json P3-01 'Loop engineering: vòng lặp maker và checker'",
+   "fix": "Giữ, hoặc nối mềm hơn: 'Ở đây chính agent tự kiểm việc của mình; khi muốn tách người làm và người kiểm thành hai vai, ta cần một vòng lặp khác.'"}
  ],
- "notes": "Ba phát hiện vòng trước (s10 'video dự án hai', s03 'làm tiếp', s09 'có thể bỏ sót') đã được sửa. Thuật ngữ thống nhất với P1-03, P1-04, P5-02; không có phóng đại. P4-04 dẫn đúng vào tập này và câu kết dẫn đúng P3-01 'Loop engineering: vòng lặp maker và checker' theo plan.json."
-}
+ "notes": "Đúng flow F10 (lịch phiên bên trái, trạng thái repo bên phải), mở H7 Ngày 1 (khác H2 của P4-04 đăng liền trước), kết E2 câu hỏi mở; lint P5-03 ok, không lỗi/cảnh báo. Không phóng đại: 'nguyên nhân phổ biến nhất' khớp solution/AGENTS.md dòng 26, 'có thể bỏ sót' đã giảm nhẹ, nhật ký nói rõ là giả định. Không mâu thuẫn tập trước/sau; chỉ hai góp ý mức thấp."}

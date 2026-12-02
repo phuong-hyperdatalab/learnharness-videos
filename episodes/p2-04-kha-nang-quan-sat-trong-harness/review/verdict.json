@@ -1,9 +1,9 @@
 {
  "code": "P2-04",
  "verdict": "pass",
- "summary": "Không có phát hiện cao/vừa; drift 0, số liệu L11 và bài Anthropic khớp HEAD fe2c4eb; dsh không áp dụng. Còn góp ý thấp: s09 'hay' -> 'có lúc', thêm ý bỏ sprint nhưng giữ evaluator; s03 thêm ý bản ghi tiến độ; nhãn 'ví dụ giả định'.",
- "reviewed_at": "2026-12-02T10:25:17+00:00",
- "script_sha256": "1dfb08a43c2c4fc454006eb3431431c1a528e653e8bcd37bbbbd7a344515cb9b",
+ "summary": "Vòng 1: không có phát hiện cao/vừa. 5 mục thấp (gộp còn 3): s09 gán bốn chiều/ngưỡng cứng cho bản đầu Opus 4.5 cho rõ (3 vai cùng nêu, nên sửa khi tiện); s02 'rất thật' là cảnh kênh dựng; s05 lý do loại timing nên dựa vào nguyên nhân xác định 768/1536. Số liệu khớp lhe@fe2c4eb, drift 0, dsh không áp dụng.",
+ "reviewed_at": "2026-12-02T16:06:42+00:00",
+ "script_sha256": "6627f8b179300fbfb34c562f94e4e06b6d9ab0f639a90277954faaba9018611d",
  "refs": [
   "L11"
  ],

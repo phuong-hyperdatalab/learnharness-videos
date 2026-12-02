@@ -1,9 +1,9 @@
 {
  "code": "P1-04",
  "verdict": "pass",
- "summary": "Vong 1: khong co phat hien cao/vua; 6 gop y thap (tuy chon): s06 giu 'gia dinh' do nguon tu mau thuan, giai thich 'vong phan hoi duong'; s02 dong nguon them Lehman; s03 PR co muc tieu; s05/s08 them cau danh doi. Nguon khop HEAD fe2c4eb, 0 drift.",
- "reviewed_at": "2026-12-02T10:13:09+00:00",
- "script_sha256": "a283f72ea7e4d2c95a5cf3cd242b3ab776a9589fe4190fd55f4d73a318bb0c91",
+ "summary": "Vong 1 (ban viet lai): khong co phat hien cao/vua; dsh khong ap dung. 5 gop y thap tuy chon: s10 them ly do (mo hinh manh len) va nhanh 'tut thi bat lai/thay nhe hon' (nguon+su-pham trung); s07 'co the duoc duyet va tu merge' trong 1 phut; s01 bo suy dien 'repo van sach'; s06 'khong con theo kip' -> 'cai gia qua dat'; s11 tuy chon them 103->11 tep tam. Nguon khop HEAD fe2c4eb, 0 drift.",
+ "reviewed_at": "2026-12-02T16:06:17+00:00",
+ "script_sha256": "c842d459b0b06fa9a2f2316df30294866336b490c27c5c7050826fc3b0ceea0d",
  "refs": [
   "L12"
  ],

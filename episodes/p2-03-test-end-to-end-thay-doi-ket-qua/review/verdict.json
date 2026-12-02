@@ -1,9 +1,9 @@
 {
  "code": "P2-03",
  "verdict": "pass",
- "summary": "Vong 3: 0 cao, 0 vua; cac muc fix vong 2 da sua dung (s08 'Tap ve agent tuyen bo xong qua som', s06 nhom OpenAI de Codex viet toan bo code, s07 grep dang don gian nhat + lint bat ca require lan import). Nguon khop HEAD lhe fe2c4eb, drift 0; dsh khong ap dung. Con 10 muc thap (gop trung Codex/beta noi bo cua nguon+su-that) chap nhan, nen sua khi tien: s06 'ban beta noi bo', nhac interface Provider; s04 goi ten 'gradient day du kiem thu'; s07 noi ro nguyen tac thuoc kinh nghiem OpenAI va bo 'va kiem tra'; s03 giai thich file handle, noi thuat ngu voi P2-02; do dai ~970 tu nhinh muc tieu 900. Chua dang YouTube.",
- "reviewed_at": "2026-12-02T10:30:31+00:00",
- "script_sha256": "89401c0be308a3a539c9a51ea78288708f481fe82c9e0c592bc311fd44819cd5",
+ "summary": "Vong 2: khong con phat hien cao/vua. Nguon 1 thap (s07 tuy chon them y 'ep bat bien, khong ep cach lam'), su-that 1 thap (s02 suy dien hop ly, giu nguyen), dsh khong ap dung, su-pham sach; sua vong 1 da vao kich ban; drift 0 commit tu pin fe2c4eb.",
+ "reviewed_at": "2026-12-02T16:09:52+00:00",
+ "script_sha256": "97823fd5cdff0afd33b3819982fb0c1e20fa1fd352de1e75a23c7508a3cef457",
  "refs": [
   "L10"
  ],

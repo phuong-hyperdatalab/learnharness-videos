@@ -1,3 +1,3 @@
 {"role": "dsh", "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
  "findings": [],
- "notes": "không áp dụng: P3-01 chỉ có ref L13 (nguồn lhe), không có ref thuộc dsh, installer, flow hay map; kịch bản chỉ nhắc /goal, /loop của Claude Code và Codex, autoresearch, không nhắc lệnh, gói, sự kiện hay khoá cấu hình nào của DeepSeek Harness."}
+ "notes": "không áp dụng: P3-01 chỉ có ref L13 (nguồn lhe), không có ref thuộc dsh, installer, flow hay map; kịch bản không hướng dẫn cài đặt dsh."}

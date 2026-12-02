@@ -4,12 +4,20 @@
   "findings": [
     {
       "severity": "thap",
-      "segment": "s10-lam-ngay",
-      "claim": "File session handoff mẫu trong thư mục solution có đủ các ý đó, thêm vướng mắc và bước tiếp theo.",
-      "problem": "Chưa chính xác về cấu trúc: 'vướng mắc' đã nằm trong bốn ý của AGENTS.md (blockers or decisions), nên nói 'thêm vướng mắc' là lặp. Thực tế file mẫu tách quyết định và vướng mắc thành hai mục riêng (Decisions Made, Blockers) và có thêm Next Steps.",
-      "evidence": "PRJ03 lhe@fe2c4eb: projects/project-03/solution/AGENTS.md dòng 86-91 (4 ý: accomplished, remains, blockers or decisions, files modified); projects/project-03/solution/session-handoff.md dòng 5, 33, 37, 44, 62, 66 (What Was Accomplished, What Remains, Decisions Made, Files Modified, Blockers, Next Steps)",
-      "fix": "File session handoff mẫu trong thư mục solution có đủ các ý đó, tách quyết định và vướng mắc thành hai mục riêng, và thêm bước tiếp theo."
+      "segment": "s09-phien-ba-mot-tinh-nang",
+      "claim": "Mỗi vòng xong, nhật ký claude progress ghi thêm: đã thay đổi gì, kiểm chứng ra sao, và đã cập nhật feature list.",
+      "problem": "Câu nói như một quy định của vòng lặp, nhưng solution/AGENTS.md (dòng 19-24, 84-91) không nhắc claude-progress.md. Ba ý này chỉ là cách nhật ký mẫu của bản solution được viết (mỗi mục tính năng có phần thay đổi, dòng 'Verified:', dòng 'Updated feature_list.json'); clean-state-checklist chỉ đòi 'claude-progress.md has session logs'. Không sai, nhưng nên ghi rõ là theo nhật ký mẫu.",
+      "evidence": "lhe@fe2c4eb projects/project-03/solution/claude-progress.md dòng 9-46 (mỗi tính năng: các thay đổi, 'Verified: ...', 'Updated feature_list.json: ... -> pass'); solution/AGENTS.md dòng 19-24 không có bước ghi progress; solution/clean-state-checklist.md dòng 48",
+      "fix": "Trong bản solution, nhật ký claude progress ghi cho mỗi tính năng: đã thay đổi gì, kiểm chứng ra sao, và đã cập nhật feature list."
+    },
+    {
+      "severity": "thap",
+      "segment": "s11-nhin-lai-cau-hoi-mo",
+      "claim": "Khi một tính năng phải làm đi làm lại tới lúc đạt, ta cần vòng lặp có người làm và người kiểm.",
+      "problem": "Không có trong bất kỳ file nào của PRJ03 (trang dự án, README, starter/solution). Đây là ý của bài loop engineering (maker/checker), không phải kết luận của dự án ba. Không phải số liệu nên không chặn, nhưng nên trình bày như lời dẫn sang chủ đề khác chứ không như điều dự án chứng minh.",
+      "evidence": "lhe@fe2c4eb docs/en/projects/project-03-multi-session-continuity/index.md (dòng 1-37), projects/project-03/README.md (dòng 1-53), solution/AGENTS.md: không có 'maker', 'checker' hay vòng làm-lại",
+      "fix": "Dự án này không bàn chuyện một tính năng phải làm lại nhiều lần tới khi đạt; đó là chỗ của vòng lặp có người làm và người kiểm."
     }
   ],
-  "notes": "Đã đối chiếu mọi con số và chi tiết (500 ký tự, metadata số từ/số dòng/số đoạn, 7 pass + 4 not-started, 11 pass, sáu bước một tính năng, câu 'nguyên nhân phổ biến nhất', đồ thị phụ thuộc, 4 ý bàn giao, ba bước init.sh, evidence grounded-qa top 2, năm nhóm checklist, fallback khi thiếu handoff ở starter, 4 mục template session-handoff, tên video kế P3-01) với README, docs/en, starter/ và solution/ của PRJ03 ở HEAD fe2c4eb: đều truy được. Tình huống mở đầu đã ghi là giả định; không có số đo kết quả nào. Chỉ còn một chỗ diễn đạt mức thấp ở s10."
+  "notes": "Mọi con số và tên đều truy được ở lhe@fe2c4eb: 7 pass/4 not-started (starter/feature_list.json dòng 5-92), ~500 ký tự theo đoạn và metadata số từ/dòng/đoạn (README dòng 45-46), luật ít nhất hai phiên và dừng giữa chừng (README dòng 18-19), dặn dựng lại trạng thái khi thiếu handoff (starter/AGENTS.md dòng 44-47), câu 'nguyên nhân phổ biến nhất' (solution/AGENTS.md dòng 26), thứ tự phụ thuộc (dòng 30-40), bốn ý bàn giao (dòng 86-91), sáu mục của session-handoff.md đúng thứ tự, init.sh ba bước install/check/build, bằng chứng grounded-qa top 2 (solution/feature_list.json dòng 90), checklist năm nhóm, 11 pass; commit bb0f248 xác nhận docs/en đã bỏ câu 'chạy hai lần'. Nhật ký phiên được nói rõ là giả định; không có số đo kết quả bịa. Chỉ hai mục thấp."
 }

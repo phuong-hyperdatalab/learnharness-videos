@@ -4,12 +4,20 @@
   "findings": [
     {
       "severity": "thap",
-      "segment": "s09-anthropic-daw",
-      "claim": "Nhưng phiên bản evaluator đầu tiên hay thấy lỗi rồi tự thuyết phục mình cho qua.",
-      "problem": "Hơi mạnh hơn nguồn: L11 viết 'Phiên bản đầu có thể phát hiện vấn đề hợp lý, rồi tự thuyết phục mình rằng vấn đề ấy không nghiêm trọng, cuối cùng duyệt'. Bài gốc của Anthropic (đã mở) dùng 'would identify legitimate issues, then talk itself into...' cho các lần chạy sớm, nên 'hay' vẫn chấp nhận được; chỉ là gợi ý cho sát chữ hơn.",
-      "evidence": "L11 docs/vi/lectures/lecture-11-why-observability-belongs-inside-the-harness/index.md dòng 148; https://www.anthropic.com/engineering/harness-design-long-running-apps (đã mở)",
-      "fix": "Nhưng evaluator ở những lần chạy đầu có thể thấy lỗi hợp lý rồi tự thuyết phục mình rằng lỗi không nghiêm trọng và cho qua."
+      "segment": "s09-evaluator-tu-cho-qua",
+      "claim": "Bản chạy trên Opus 4.6 bỏ việc chia sprint nhưng vẫn giữ evaluator sau mỗi vòng build. [...] Evaluator chấm bốn chiều, mỗi chiều có ngưỡng cứng.",
+      "problem": "Gán nhầm ngữ cảnh: L11 nói rõ các mô tả vai (gồm evaluator chấm mỗi sprint trên bốn chiều, ngưỡng cứng) ứng với bản đầu (Opus 4.5, có sprint), không phải bản Opus 4.6 vừa nhắc ngay trước. Câu đặt liền sau bảng 4.6 khiến người xem hiểu bốn chiều là của bản 4.6. Không sai số liệu, chỉ lệch bản.",
+      "evidence": "L11 docs/vi/lectures/lecture-11-why-observability-belongs-inside-the-harness/index.md dòng 125 (bản đầu cho Opus 4.5 có sprint; bản 4.6 bỏ sprint), dòng 138 ('Các mô tả vai dưới đây ứng với bản đầu tiên'), dòng 144 (bốn chiều: độ sâu sản phẩm, chức năng, thiết kế trực quan, chất lượng code; ngưỡng cứng)",
+      "fix": "Ở bản đầu, evaluator chấm từng sprint theo bốn chiều, mỗi chiều có ngưỡng cứng. Vậy mà nó có lúc thấy lỗi thật rồi tự thuyết phục mình cho qua."
+    },
+    {
+      "severity": "thap",
+      "segment": "s02-ba-cu-doan",
+      "claim": "Đây là ví dụ dựng sẵn trong bài mười một của khóa Learn Harness Engineering, nhưng cảnh agent xử lý nó thì rất thật.",
+      "problem": "Ba giả thuyết và cảnh agent đoán mò với pipeline này là phần dàn dựng của kênh (ghi chú đầu script.md dòng 6); L11 và runtime-logger.ts không có agent nào đoán trên ví dụ này. 'Rất thật' là nhận định của kênh, chỉ có chỗ dựa gián tiếp ở dòng 8-10 L11 (agent đáp 'có khi là vấn đề timing', 'kịch bản này quá phổ biến'). Chấp nhận được, nhưng nên nói rõ là cảnh kênh dựng.",
+      "evidence": "L11 index.md dòng 8, 10; code/runtime-logger.ts dòng 1-10, 72-77 (chỉ có pipeline và lỗi cài sẵn, không có agent đoán)",
+      "fix": "Đây là ví dụ dựng sẵn trong bài mười một của khóa Learn Harness Engineering. Thử hình dung một agent chỉ có dòng log mơ hồ ấy: bài giảng nói kiểu cảnh này rất phổ biến."
     }
   ],
-  "notes": "Mọi con số và ý trong kịch bản truy được về L11 ở HEAD fe2c4eb: tình huống 20 phút/2 test fail (dòng 8), bốn chi phí (16-24), dark mode 3-4 vòng ~45 phút, 2.1:1 vs WCAG AA 4.5:1, ~15 phút (28-32, được kịch bản gọi đúng là minh họa), hai lớp quan sát (38-52), ba lý do (65-69), năm tín hiệu và OpenTelemetry/Jaeger/Zipkin (75-81, 121), contract và rubric (85-117), bảng DAW Opus 4.6 bỏ sprint, Playwright ở bản đầu (125-148). Đã mở bài Anthropic (24/03/2026): bảng thời lượng/chi phí khớp từng dòng; bài gốc gắn việc bỏ sprint với Opus 4.6, khớp với cách L11 trình bày."
+  "notes": "Đối chiếu ở HEAD fe2c4eb: lỗi cài sẵn (report.pdf 2.3MB, 47 chunk, 230ms, 180ms, 1500ms, query 768 vs index 1536, topK 5 -> 0, câu trả lời 0 trích dẫn, các trường log có cấu trúc, 'Seconds (auto)') khớp code/runtime-logger.ts dòng 16-26, 45-109, 255; bốn cái giá (L11 dòng 16-24), ba lý do agent không tự log (65-69), năm nhóm tín hiệu và OpenTelemetry/Jaeger/Zipkin (75-81, 121), contract và rubric A-D (85-117), dark mode 3-4 vòng ~45 phút, 2.1:1 vs WCAG AA 4.5:1, ~15 phút (28-32, kịch bản gọi đúng là ví dụ giả định), bảng DAW Opus 4.6 và tổng 3h50/$124.70, QA $3.09-$4.06, cách sửa prompt QA (125-148); báo cáo Anthropic tháng 3/2026 theo L11 dòng 125, 150. Không có phát hiện cao; hai mục thấp về gán ngữ cảnh."
 }

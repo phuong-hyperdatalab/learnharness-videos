@@ -1,9 +1,9 @@
 {
  "code": "P5-03",
  "verdict": "pass",
- "summary": "Vong 4: pass. Khong con phat hien cao/vua; cac muc vong 3 da sua. Gop trung 1 muc thap (nguon+su-that+su-pham): s10 'them vuong mac va buoc tiep theo' lap y vi 'vuong mac' da nam trong bon y cua solution/AGENTS.md:84-91; file mau session-handoff.md tach Decisions Made va Blockers, them Next Steps. Chap nhan (thap, y chinh dung, hinh sau tieu de khop); tuy chon sua: 'co du cac y do, tach quyet dinh va vuong mac thanh hai muc rieng, va them buoc tiep theo'. dsh: khong ap dung. drift PRJ03 0 commit. Video chua dang.",
- "reviewed_at": "2026-12-02T10:33:34+00:00",
- "script_sha256": "23ac5f31c6b3f53f6d2d75dfc184d6f4651379adc3c9abadd9aece4795b55864",
+ "summary": "Vong 1 (rewrite F10): pass. Khong co phat hien cao/vua. Gop trung: s09 'nhat ky claude progress ghi them ba y' la theo nhat ky mau cua ban solution, khong phai quy dinh trong solution/AGENTS.md (nguon+su-that, thap); s11 cau noi sang maker/checker khong co trong PRJ03, la loi dan sang P3-01 (su-that+su-pham, thap); s01 'thu ban giao' chua gan ten file session handoff (su-pham, thap); s02 metadata khop README/solution (nguon, thap, giu). Chap nhan ca bon vi y chinh dung, tuy chon sua theo de xuat trong review. dsh: khong ap dung. drift PRJ03 0 commit.",
+ "reviewed_at": "2026-12-02T16:07:49+00:00",
+ "script_sha256": "ee535474c5582bebfffe411179e0d6055ffc2e09d327e29b26783af138fc0205",
  "refs": [
   "PRJ03"
  ],

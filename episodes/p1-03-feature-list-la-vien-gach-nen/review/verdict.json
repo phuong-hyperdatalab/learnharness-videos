@@ -1,9 +1,9 @@
 {
  "code": "P1-03",
  "verdict": "pass",
- "summary": "Vong 1: khong co phat hien cao/vua. 4 ghi chu thap (gop trung): dong Nguon ghi code/feature_list.json, pass-gate-policy.md dung luoc do passes true/false khac loi doc (nen chi ghi index.md); s04 'dung cau lenh curl' co the doi 'cau lenh curl can chay'; s07 co the them 'de script xac minh tu cap nhat'; thuat ngu feature list can thong nhat o P2-01. Khong bat buoc sua.",
- "reviewed_at": "2026-12-02T10:13:22+00:00",
- "script_sha256": "3db830fab0316f343f727624d016e2a6b8c9c69601d47cb841c15f2b6a966378",
+ "summary": "Vong 1: 0 cao, 0 vua; 6 ghi chu thap (khong bat buoc): s10 co the noi JSON hoac Markdown deu duoc; s07 co the them file trong repo co quan ly phien ban; s06 so sanh rang buoc CSDL nguon gan cho feature list noi chung, khong rieng gating; s04 'chuan long' la suy luan, nen gan voi thieu dinh nghia xong; s02 'chua dung duoc' -> 'chua hoan chinh'; ghi chu dau kich ban: P1-02 dung 'danh sach tinh nang' chu khong dung 'feature list'. dsh khong ap dung.",
+ "reviewed_at": "2026-12-02T16:04:09+00:00",
+ "script_sha256": "e0c6ec8d8956430c110784d5a61a9fbbb776f689f7b6ce42e09ba78bea06b1ef",
  "refs": [
   "L08"
  ],

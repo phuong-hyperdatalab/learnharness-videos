@@ -1,9 +1,9 @@
 {
  "code": "P2-01",
  "verdict": "pass",
- "summary": "Vong 1: 0 cao, 0 vua; 7 gop y thap (gop con 5): s04 'phan lon' -> 'ty le... tut duoi nguong'; s05 Little thuoc ly thuyet hang doi, Kanban chi dung lai; s05 McConnell da gan cho bai giang; s06 co the them cau dan Anthropic; s08 noi 'co the' cau hinh; s09 ghi chu minh hoa. Moi so lieu khop L07 HEAD fe2c4eb, drift 0. Gop y thap khong bat buoc.",
- "reviewed_at": "2026-12-02T10:13:20+00:00",
- "script_sha256": "16aa4f3a9d59fadbd2253d74376f1d142875852b29091f64fca8053311f5ca5a",
+ "summary": "Vong 2: 4 vai khong con phat hien cao/vua; nguon 2 muc thap (giu nguyen, tuy chon); su-that, dsh, su-pham sach",
+ "reviewed_at": "2026-12-02T16:08:45+00:00",
+ "script_sha256": "e2a70e704bb607feca35c872f4ff35d9c3c11a13a1bd6d313c83f7ae285a80c6",
  "refs": [
   "L07"
  ],

@@ -1,12 +1,8 @@
 {"role": "su-pham", "source_commits": {"lhe": "fe2c4eb"},
  "findings": [
-  {"severity": "thap", "segment": "s06-later-never", "claim": "Đó là vòng phản hồi dương.",
-   "problem": "Thuật ngữ được nêu mà không giải thích; người xem phổ thông có thể không hiểu 'phản hồi dương' nghĩa là lộn xộn tự khuếch đại.",
-   "evidence": "L12 docs/vi/lectures/lecture-12-why-every-session-must-leave-a-clean-state/index.md dòng 73 ('vòng phản hồi dương của entropy'); STYLE_GUIDE.md mục 6 (giải thích thuật ngữ một lần)",
-   "fix": "Đó là vòng phản hồi dương: lộn xộn sinh thêm lộn xộn."},
-  {"severity": "thap", "segment": "s05-transaction / s08-simplify", "claim": "Bước nào hỏng thì quay lại sửa trước khi thoát, không để cho phiên sau. / Kết quả không tụt thì gỡ hẳn, tụt thì bật lại hoặc thay bằng thứ nhẹ hơn.",
-   "problem": "STYLE_GUIDE mục 6 yêu cầu kết mỗi phần bằng một câu đánh đổi; hai đoạn này kết bằng chỉ dẫn, chưa nêu cái giá.",
-   "evidence": "STYLE_GUIDE.md mục 6",
-   "fix": "s05 thêm: 'Cái giá là phiên có thể kết thúc với ít tính năng hơn, đổi lại phiên sau không phải đoán.' s08 thêm: 'Tốn một lượt benchmark mỗi tháng, đổi lại harness không phình bằng những thứ mô hình đã tự làm được.'"}
+  {"severity": "thap", "segment": "s10-cuoi-tuan-cuoi-thang", "claim": "Mỗi tháng, tạm tắt một thành phần harness rồi chạy benchmark. Không tụt thì gỡ hẳn.",
+   "problem": "Câu đến đột ngột, thiếu lý do (mô hình mạnh lên làm giả định của harness lỗi thời) và bỏ nhánh 'tụt thì khôi phục hoặc thay bằng phương án nhẹ hơn'; người xem dễ hiểu là cứ gỡ dần harness.",
+   "evidence": "L12 docs/vi/lectures/lecture-12-why-every-session-must-leave-a-clean-state/index.md dòng 138 và dòng 144 (Thực hành khuyến nghị)",
+   "fix": "Mô hình mạnh lên thì vài thành phần harness thành thừa, nên mỗi tháng tạm tắt một thành phần rồi chạy benchmark. Không tụt thì gỡ hẳn, tụt thì bật lại hoặc thay bằng thứ nhẹ hơn."}
  ],
- "notes": "Thuật ngữ (feature list, harness, idempotent, evaluator) khớp P1-02/P1-03 và docs/vi L12; số liệu giả định/minh họa đều được nói rõ, 'không bao giờ dọn' bám đúng tiêu đề mục của nguồn. Không mâu thuẫn P1-03 (câu kết P1-03 dẫn đúng sang tập này); câu kết dẫn đúng video đăng kế tiếp P4-03 Capability seam. Chỉ có hai góp ý mức thấp."}
+ "notes": "Kịch bản theo đúng F10 (cột lịch nhật ký + bảng trạng thái), mở H4 (câu hỏi ngày thứ Sáu, được trả lời ở s06 và s07) và kết E1 (thử thách 15 phút); lint sạch, không có lỗi vua. Thuật ngữ (feature list, harness, idempotent, vòng phản hồi dương của entropy, trôi dạt) khớp docs/vi L12 và P1-03; số liệu giả định/minh họa đều được nói rõ, không phóng đại. Không mâu thuẫn P1-03 (P1-03 dẫn sang tập này); câu kết nhắc đúng tập đăng kế tiếp P4-03 Capability seam theo schedule.json."}

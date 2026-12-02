@@ -1,9 +1,9 @@
 {
  "code": "P5-01",
  "verdict": "pass",
- "summary": "4 vai: 0 cao, 0 vua; 8 thap (s03 'hai nhanh'->'hai thu muc con', s07 giu tieu de tep tien do, s01 hook dai, thuat ngu dinh nghia hoan thanh) de nghi sua tuy chon; ke ban docs/en o HEAD fe2c4eb, docs/vi va README tut sau",
- "reviewed_at": "2026-12-02T10:12:59+00:00",
- "script_sha256": "a0b6d07959e3bde34cc2fd498304dd122acf4fa1ff10ad9322c0fc09022417f7",
+ "summary": "4 vai: 0 cao, 0 vua; 5 thap tuy chon (s07 loi ba file vs docs/en sau thanh phan, s12 bai nop thieu chi tiet prompt/log/diff, s02 thang 0-4 la quy doi cua kenh, s06 lenh claude chi minh hoa, s05 'se luc'->'co the doc'); dsh khong ap dung; ban docs/en HEAD fe2c4eb, docs/vi va README tut sau",
+ "reviewed_at": "2026-12-02T16:06:18+00:00",
+ "script_sha256": "ccb639172258191f4222bfb8aee31add478dde455748b20ce4c13e65c0eeb777",
  "refs": [
   "PRJ01"
  ],

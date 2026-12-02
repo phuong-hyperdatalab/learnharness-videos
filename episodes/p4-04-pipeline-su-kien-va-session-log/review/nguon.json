@@ -4,36 +4,20 @@
   "findings": [
     {
       "severity": "thap",
-      "segment": "s06-pipeline-tool",
-      "claim": "ngữ cảnh thêm vào thì được ghi thành tin nhắn riêng ngay sau.",
-      "problem": "Hơi lệch thứ tự ở HEAD: additionalContexts được xếp hàng FIFO theo cả lô tool và chỉ được chèn thành user/message sau khi mọi tool/result của lô đã ghi xong (allResults --> context), không phải ngay sau từng kết quả. Ở chế độ PTC, sub-call không có additionalContexts.",
-      "evidence": "DSH-TOOLPIPE .cache/sources/dsh/docs/tool-execution-pipeline.md dòng 26, 28, 60-61, 64 (@841f76d)",
-      "fix": "ngữ cảnh thêm vào thì được ghi thành tin nhắn riêng, sau khi cả lô kết quả tool đã vào log."
+      "segment": "s09-mot-log-nhieu-viec",
+      "claim": "Log nằm trong file JSONL.",
+      "problem": "Khái quát hơi quá: JSONL chỉ là một bộ lưu (provider). dsh còn có session-persistence-sqlite và cho phép tự viết backend qua SessionPersistence. Câu sau của đoạn (file mới bên cạnh, không đổi tên/xóa) đúng cho bộ lưu JSONL.",
+      "evidence": "dsh docs/architecture.md:134 (The JSONL provider owns physical framing...), :174 (Store sessions in a new backend: implement SessionPersistence); docs/event-producer-consumer.md:88 (session-persistence-sqlite là consumer của session/event)",
+      "fix": "Với bộ lưu JSONL, log nằm trong file JSONL."
     },
     {
       "severity": "thap",
-      "segment": "s04-mot-buoc-trong-log",
-      "claim": "Log ghi mở lượt, rồi mở bước.",
-      "problem": "Bỏ sót một ý ở HEAD: giữa mở lượt và mở bước còn waterfall agent/pre-step; nếu nó từ chối hoặc lô đầu bị viết lại thành rỗng thì lượt đóng mà không có bước nào (khớp với 'lượt gồm không hoặc nhiều bước' ở s02). Ngoài request/header còn có request/context. Không sai, chỉ có thể nói thêm.",
-      "evidence": "DSH-ARCH .cache/sources/dsh/docs/architecture.md dòng 93-100, 118; DSH-LIFECYCLE docs/agent-lifecycle.md dòng 30-35, 42",
-      "fix": "Giữ câu; có thể thêm: 'Trước khi mở bước, các plugin được xem tin nhắn; nếu bị từ chối, lượt đóng mà không có bước nào.'"
-    },
-    {
-      "severity": "thap",
-      "segment": "s05-waterfall",
-      "claim": "Plugin nén ngữ cảnh dùng chính điểm này để đo áp lực ngữ cảnh.",
-      "problem": "Đúng ở HEAD. Bỏ sót ý: compaction-basic còn nghe agent/request-error khi tràn ngữ cảnh, cắt bớt kết quả tool trước khi tóm tắt và chỉ thử lại trong bước đang mở. Không bắt buộc cho tập này.",
-      "evidence": "DSH-LIFECYCLE .cache/sources/dsh/docs/agent-lifecycle.md dòng 86",
-      "fix": "Giữ nguyên; tùy chọn thêm 'và nghe lỗi request khi ngữ cảnh tràn'."
-    },
-    {
-      "severity": "thap",
-      "segment": "s01-hook",
-      "claim": "Còn file hướng dẫn được nạp, kết quả tool, đoạn chèn từ hook, bản tóm tắt sau khi nén ngữ cảnh thì không thấy đâu.",
-      "problem": "Ý mới ở nguồn có thể dùng để khép vòng s10: trong dsh, lời gọi hook và kết quả hook là sự kiện session do tool ghi (hook/invoked, hook/result, cùng todo/write, fs/observed), và bước hỏng thì ghi bù kết quả tool còn thiếu. Kịch bản không sai, chỉ bỏ sót bằng chứng cụ thể cho 'đoạn chèn từ hook' có trong log.",
-      "evidence": "DSH-TOOLPIPE .cache/sources/dsh/docs/tool-execution-pipeline.md dòng 20; DSH-ARCH docs/architecture.md dòng 126",
-      "fix": "Tùy chọn, ở s06 hoặc s08: 'Kể cả hook được gọi và trả về gì cũng thành sự kiện trong log.'"
+      "segment": "s06-mot-ket-qua-duy-nhat",
+      "claim": "Tool chạy xong, kết quả đi vào waterfall thứ ba. ... Bước chốt cuối kiểm nội dung, rồi kết quả đóng băng.",
+      "problem": "Bỏ sót (không sai): trước post-execute còn bước projectContent của định nghĩa tool, và mọi lỗi ném ra trong pipeline (pre, approval, guard, post) được chuẩn hóa thành kết quả isError rồi vẫn đi qua finalizeContent, tools/result. Ý sau củng cố thông điệp 'lời gọi nào cũng có đúng một tool/result'; có thể thêm nửa câu nếu còn chỗ, không bắt buộc.",
+      "evidence": "dsh docs/tool-execution-pipeline.md:6, :21-23, :37-57",
+      "fix": "Tùy chọn thêm: 'Kể cả khi một chặng nào đó ném lỗi, lỗi được chuẩn hóa thành một kết quả báo lỗi và vẫn đi tiếp tới bước chốt.'"
     }
   ],
-  "notes": "drift --video P4-04: 0 commit mới từ pin ở dsh (pin = HEAD = 841f76d, 28/11/2026), nên không có diff. Đã đối chiếu từng ý với 4 ref ở HEAD: step/turn, ba loại sự kiện, thứ tự log, waterfall và agent/turn-stopping, 112 sự kiện khai báo (đếm lại trong bảng generated), pipeline tool, 'Model-visible means logged', JSONL không đổi tên/xóa, mất tiến trình không còn lần thử dở đều còn đúng; chỉ có các ghi chú thấp."
+  "notes": "Nguồn dsh ở HEAD 841f76d trùng pin và trùng commit kịch bản ghi; drift --video P4-04 báo 0 commit mới. Đã đối chiếu từng đoạn với architecture.md (turn flow, session log, Model-visible means logged, định dạng session.vN.jsonl), tool-execution-pipeline.md (thứ tự pre-execute, approval, guards, execute, post-execute, finalizeContent, tools/result, additionalContexts sau cả lô), event-producer-consumer.md (hooks-claude-code, hooks-codex, auto-review nghe tools/pre-execute) và agent-lifecycle.md (assistant/attempt, stream tạm, SDK đọc session/event): mọi ý còn đúng, chỉ hai ghi chú mức thấp."
 }

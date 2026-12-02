@@ -1,42 +1,31 @@
 {
   "role": "su-that",
-  "source_commits": {
-    "lhe": "fe2c4ebd2010aa877b504e141437729296c934e8",
-    "dsh": "841f76d3c51966375ebed9b25512ebce4ac02079"
-  },
+  "source_commits": {"lhe": "fe2c4eb", "dsh": "841f76d3c5"},
   "findings": [
     {
       "severity": "thap",
-      "segment": "s08-dsh-goal",
-      "claim": "Gõ lệnh gạch chéo goal kèm mục tiêu, phiên giữ mục tiêu đó qua nhiều lượt, và một bộ điều phối tự chạy tiếp từng vòng, mặc định tối đa hai trăm năm mươi sáu vòng.",
-      "problem": "Đúng nhưng thiếu điều kiện: việc tự chạy tiếp thuộc gói riêng goal-round-driver, là tùy chọn phải bật riêng; bản thân goal chỉ lưu trạng thái, không lập lịch. Bản dsh dựng sẵn (Web) có gắn driver nên câu không sai, chỉ nên nói rõ.",
-      "evidence": "dsh packages/goal/README.md dòng 12 ('An optional continuation package ... automatic continuation must therefore be enabled separately'), dòng 30; packages/goal/goal/README.md dòng 12, 46 (defaultMaxGoalRounds 256), dòng 157; packages/goal/command-goal/README.md dòng 64 (Web bundle giữ goal service và driver trên Host)",
-      "fix": "Gõ lệnh gạch chéo goal kèm mục tiêu, phiên giữ mục tiêu đó qua nhiều lượt; khi bật gói goal-round-driver, harness tự chạy tiếp từng vòng, mặc định tối đa hai trăm năm mươi sáu vòng."
+      "segment": "s02-vi-sao-nghe-hop-ly",
+      "claim": "Unit test chạy nhanh, rẻ, cho kết quả ổn định, và một bộ test đỏ chắc chắn là chưa xong.",
+      "problem": "Không có trong nguồn: L09 không nói unit test nhanh/rẻ/ổn định, cũng không khẳng định test đỏ là 'chắc chắn' chưa xong. Đây là lập luận chung của người viết (không phải số liệu, tên hay trích dẫn) nên không chặn, nhưng chữ 'chắc chắn' là khẳng định mạnh không có nguồn (test đỏ cũng có thể do test sai hoặc flaky).",
+      "evidence": "L09: .cache/sources/lhe/docs/vi/lectures/lecture-09-why-agents-declare-victory-too-early/index.md dòng 44-52 (chỉ nói unit test cô lập và mock phụ thuộc); dòng 96 (lớp 1 'phải pass')",
+      "fix": "Unit test chạy nhanh và rẻ, và khi bộ test còn đỏ thì rõ ràng là chưa xong."
     },
     {
       "severity": "thap",
-      "segment": "s08-dsh-goal",
-      "claim": "chỉ báo bị chặn khi cùng một trở ngại kéo dài ít nhất ba vòng liên tiếp",
-      "problem": "Con số 3 là ngưỡng mặc định cấu hình được (blockedAfterConsecutiveRounds), giống 256; nhãn hình 'blocked sau 3 vòng liên tiếp' và lời đọc nên ghi 'mặc định' cho nhất quán với nhãn 256. Ngoài ra runtime chỉ đếm số vòng, việc 'cùng một trở ngại' do mô hình tự phán.",
-      "evidence": "dsh packages/goal/tool-goal/README.md dòng 12 ('configurable threshold of three consecutive rounds by default'), dòng 48 (blockedAfterConsecutiveRounds: 3), dòng 116 (lời dặn mô hình), dòng 149 ('Same-condition blocking remains model judgment')",
-      "fix": "... và chỉ báo bị chặn khi cùng một trở ngại kéo dài ít nhất ba vòng liên tiếp, ngưỡng mặc định. Nhãn hình: \"blocked sau 3 vòng liên tiếp (mặc định)\"."
+      "segment": "s09-unit-test-van-can",
+      "claim": "Nó là phần bắt buộc của lớp hai, và một bộ test đỏ luôn là tín hiệu thật.",
+      "problem": "'luôn là tín hiệu thật' không có trong nguồn. L09 chỉ xếp 'thực thi test' vào lớp 2 (dòng 97); vế 'bắt buộc' đúng tinh thần (dòng 126 'cả ba lớp đều cần thiết').",
+      "evidence": "L09 index.md dòng 97, 126",
+      "fix": "Nó là một phần của lớp hai, và một bộ test đỏ là tín hiệu cần sửa ngay."
     },
     {
       "severity": "thap",
-      "segment": "s01-hook",
-      "claim": "Migration dừng giữa chừng, để lại schema nửa cũ nửa mới.",
-      "problem": "Nguồn chỉ nói migration lỗi sau khi chạy một phần, để lại schema không nhất quán; 'nửa cũ nửa mới' là diễn giải thêm, chấp nhận được nhưng hơi cụ thể hơn nguồn.",
-      "evidence": "lhe docs/vi/lectures/lecture-09-why-agents-declare-victory-too-early/index.md dòng 8, dòng 118",
-      "fix": "Migration lỗi giữa chừng, để lại schema không nhất quán."
-    },
-    {
-      "severity": "thap",
-      "segment": "s02-overconfidence",
-      "claim": "Bài giảng chín của khóa Learn Harness Engineering mở đầu bằng một kết quả cũ.",
-      "problem": "Bài giảng mở đầu bằng câu chuyện đặt lại mật khẩu (dòng 8), kết quả của Guo ở đoạn thứ hai (dòng 10). Sai nhỏ về trình tự.",
-      "evidence": "lhe docs/vi/lectures/lecture-09-why-agents-declare-victory-too-early/index.md dòng 8, dòng 10",
-      "fix": "Bài giảng chín của khóa Learn Harness Engineering giải thích bằng một kết quả cũ."
+      "segment": "s10-ai-giu-quyen-noi-xong",
+      "claim": "Terminal 'AGENTS.md': ## Định nghĩa hoàn thành ... 1. Lint và typecheck pass / 2. Test pass, ứng dụng khởi động được / 3. Chạy hết luồng người dùng chính",
+      "problem": "Khối mẫu trong L09 nằm trong CLAUDE.md và ba cấp là unit / integration / end-to-end, khác ba cấp trong khung (lint / test + khởi động / luồng người dùng, vốn theo mục 'ba lớp' dòng 96-98). Lời đọc không nói đây là trích từ bài giảng nên không sai; chỉ lưu ý không gắn dòng nguồn 'L09' vào khung này như thể trích nguyên.",
+      "evidence": "L09 index.md dòng 81-92 (CLAUDE.md mẫu: Unit tests / Integration tests / End-to-end flow), dòng 96-98 (ba lớp)",
+      "fix": "Giữ nguyên; nếu thêm dòng nguồn thì ghi 'phỏng theo L09' thay vì 'L09'."
     }
   ],
-  "notes": "Mọi con số và tên khác đều truy được về ref ở HEAD: Guo và cộng sự ICML 2017 (L09 dòng 10, 132; arXiv 1706.04599), bảng 20 phút/9 đô và 6 giờ/200 đô, Opus 4.5, trò chơi retro 2D, Playwright (L09 dòng 68-75, khớp bản en), ba loại lỗi unit test (dòng 48-52), ba lớp (dòng 96-98), mẫu thông báo lỗi Codex của OpenAI và lỗi 500 (dòng 102), tín hiệu runtime (dòng 107-110), ưu tiên không tái cấu trúc (dòng 42), câu chuyện harness can thiệp (dòng 120); dsh: bốn phase active/paused/blocked/complete (goal/README.md dòng 56, 80), /goal, /goal pause, /goal resume (command-goal/README.md dòng 36-40), 'chưa có bộ đánh giá độc lập' (goal/README.md dòng 159, goal-round-driver/README.md dòng 125), developer preview (dsh README.md dòng 11-13). Không có phát hiện cao hay vừa; 4 mục thấp chỉ là chính xác hóa câu chữ."
+  "notes": "Mọi số liệu và tên đều truy được: câu chuyện đặt lại mật khẩu (L09 dòng 8, 114-120), Guo ICML 2017 (dòng 10, 132), bảng 1 agent 20 phút $9 / 3 agent 6 giờ $200, Opus 4.5, Playwright, nguồn Anthropic (dòng 66-75), ba ví dụ renderer/preload, cache ORM, môi trường (dòng 48-52), ba lớp và mẫu thông báo lỗi OpenAI/Codex (dòng 96-102); dsh: 256 mặc định (goal/README.md dòng 12, 46), ngưỡng 3 vòng liên tiếp và 'cùng trở ngại' do mô hình tự phán (tool-goal/README.md dòng 12, 48, 55, 149), bốn phase (goal/README.md dòng 56), /goal pause|resume trong Web client (command-goal/README.md dòng 28, 39-40, 130), round driver bật riêng (packages/goal/README.md dòng 12), 'No independent evaluator' (goal/README.md dòng 159; goal-round-driver/README.md dòng 125), developer preview (dsh README.md dòng 11-13). Không có phát hiện cao; ba mục thấp là khẳng định chung không nguồn."
 }

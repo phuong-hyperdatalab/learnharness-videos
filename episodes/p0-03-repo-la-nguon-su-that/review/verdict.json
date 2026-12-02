@@ -1,9 +1,9 @@
 {
  "code": "P0-03",
  "verdict": "pass",
- "summary": "Vòng 2: không còn phát hiện cao/vừa. Sửa vòng 1 ở s03 (OpenAI 'system of record', 'repo là spec' gán cho bài giảng, Anthropic: tiến độ vào file + git, su-that đã đối chiếu bài gốc) và s09 ('được mở và hợp nhất') đúng. Nhịp cảnh dài chấp nhận: hình đổi theo hàng/thẻ mỗi 3-5 giây. Còn ý thấp tùy chọn: s09 thêm thư mục docs có kiểm tra độ cập nhật/liên kết; s03 câu 'Bài giảng gọi vai trò này là hệ thống ghi chép' hơi lặp.",
- "reviewed_at": "2026-12-01T21:32:16+00:00",
- "script_sha256": "2d5fe70ee5049ab19fb987124881113f31dce1ed059d038005f234361bb9c734",
+ "summary": "Vong 1: 0 cao, 0 vua; 6 ghi chu thap (tuy chon): s01 'cau lenh'->'yeu cau'; s06 gan 'repo la spec' cho bai giang (co ly do, bai goc OpenAI dung 'system of record'); s07 them y trang dich tra loi du an la gi/chay the nao/xac minh ra sao; s08 'dinh nghia on'->'trang thai nhat quan'; s09 'san pham noi bo'->'ban beta noi bo', them docs co kiem tra do moi/lien ket. Drift lhe 0 commit, so lieu khop HEAD fe2c4eb, lint sach, dsh khong ap dung.",
+ "reviewed_at": "2026-12-02T15:56:45+00:00",
+ "script_sha256": "615cfc59ab9dcdad05dfe264b7f78093812328021fbda8c2382a0b330afdbfa4",
  "refs": [
   "L03"
  ],

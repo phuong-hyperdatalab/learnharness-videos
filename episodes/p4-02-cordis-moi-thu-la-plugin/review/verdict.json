@@ -1,9 +1,9 @@
 {
  "code": "P4-02",
  "verdict": "pass",
- "summary": "Vong 1: 0 cao, 0 vua; 4 tram chi co ghi chu thap (s05 FAILED thieu 'kiem tra cau hinh', s07 lop patch gian luoc, s01 hook nen noi ro minh hoa, s09 'mai', s10 nhac developer preview, thuat ngu session log). Nguon dsh HEAD 841f76d trung pin, drift 0. Chap nhan, co the sua tuy chon.",
- "reviewed_at": "2026-12-01T21:30:34+00:00",
- "script_sha256": "17ae2c9e1a3e2438ca8647fb484158e6b4a080d03810c7329c3e59f0153c48ca",
+ "summary": "Vong 1: 0 cao, 0 vua; 6 phat hien thap (gop con 5): s09 thieu lop bundle dsh-web-app trong loi doc; s10 'luat bat buoc goi next' nen gioi han listener chi quan sat; s08 nen noi them gan vao dsh that qua --patch; s03 lenh chi chay tu tmp/cordis-tutorial trong ban clone dsh; header ghi tra loi o s09 thay vi s08. Nguon khop HEAD 841f76d, khong drift.",
+ "reviewed_at": "2026-12-02T15:57:05+00:00",
+ "script_sha256": "ac30e3c33b008ae403d1892600b04c86f6ebbff28a3ff9b4de39aa585c416796",
  "refs": [
   "DSH-ARCH",
   "DSH-CORDIS",

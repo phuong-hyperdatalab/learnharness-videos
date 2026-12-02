@@ -1,31 +1,19 @@
-{
-  "role": "su-that",
-  "source_commits": {"dsh": "841f76d3c51966375ebed9b25512ebce4ac02079"},
-  "findings": [
-    {
-      "severity": "thap",
-      "segment": "s01-hook",
-      "claim": "Với nhiều agent, bạn chỉ có hai lựa chọn: chờ nhà phát triển thêm tùy chọn, hoặc sửa thẳng vào mã lõi. Rồi bản mới ra, phần bạn sửa có thể không còn khớp.",
-      "problem": "Nhận định chung về các agent khác, không ref nào của P4-02 nói vậy. Màn hình có chip 'ví dụ giả định' nhưng lời đọc không nói đây là tình huống minh họa. Không có số liệu hay tên sản phẩm cụ thể nên mức thấp.",
-      "evidence": "DSH-ARCH .cache/sources/dsh/docs/architecture.md dòng 11 chỉ nói về dsh ('There is no privileged core to patch'), không nói gì về các agent khác.",
-      "fix": "Thêm một chữ để rõ là minh họa: 'Thử hình dung: với một agent đóng kín, bạn thường chỉ có hai lựa chọn: ...'"
-    },
-    {
-      "severity": "thap",
-      "segment": "s07-profile-bundle",
-      "claim": "Trên cùng là file patch của chính bạn.",
-      "problem": "Đơn giản hóa thứ tự lớp. Nguồn: bundle của profile, rồi cordis.patch.yml của profile, rồi home patch, rồi các overlay --patch. File patch của profile chưa phải lớp trên cùng; home patch và --patch còn đè lên nó. Hình 'cordis.patch.yml của bạn' ở trên cùng vẫn chấp nhận được nếu lời đọc không khẳng định là lớp cuối.",
-      "evidence": "DSH-ARCH .cache/sources/dsh/docs/architecture.md dòng 17 (profile giữ cordis.patch.yml của người dùng) và dòng 25 ('the profile's ordered bundles, its cordis.patch.yml, the home patch, then --patch overlays').",
-      "fix": "'Phía trên là file patch của chính bạn, và các patch truyền thêm khi chạy lệnh còn có thể đè lên nữa.'"
-    },
-    {
-      "severity": "thap",
-      "segment": "s05-effect",
-      "claim": "hoặc rẽ sang thất bại nếu hàm apply ném lỗi.",
-      "problem": "Thiếu một nửa: FAILED xảy ra khi apply hoặc bước kiểm tra cấu hình ném lỗi. Không sai, chỉ chưa đầy đủ.",
-      "evidence": "DSH-CORDIS-TUT .cache/sources/dsh/docs/cordis-tutorial/02-lifecycle-and-effects.md dòng 79 ('FAILED — apply or config validation threw').",
-      "fix": "'hoặc rẽ sang thất bại nếu hàm apply hay bước kiểm tra cấu hình ném lỗi.'"
-    }
-  ],
-  "notes": "Đã đối chiếu từng ý với dsh@841f76d (HEAD trùng pin). Các ý kỹ thuật đều truy được về nguồn: Cordis được vendor (cordis-primer.md:5), mọi phần là plugin, kể cả model adapter, tool registry, session log, agent loop (architecture.md:9,11), ba dạng plugin (01:55-75), inject/PENDING/đảo thứ tự (03:59,72,76), fiber và thứ tự dọn ngược (02:73-94), năm kiểu dispatch, waterfall/next, ví dụ '** BLOCKED **', agent/pre-step, approval/request (04:84-140), profile/bundle/dsh-base/patch theo id và lệnh dsh --profile web --dump-config (architecture.md:15-37), greet-tool/tool-logger/output (07), luật bắt buộc về next() và không gian tên service (04:138, 03:94). Không có phát hiện mức cao; chỉ còn ba chỗ cần thêm vài chữ cho chính xác."
-}
+{"role": "su-that", "source_commits": {"dsh": "841f76d3c51966375ebed9b25512ebce4ac02079"},
+ "findings": [
+  {"severity": "thap", "segment": "s09-profile-va-patch",
+   "claim": "Bundle dsh base là lớp nền của hầu hết các profile, ... Bên trên là file patch của profile, patch ở thư mục home, rồi các patch truyền khi chạy lệnh.",
+   "problem": "thiếu một lớp trong lời đọc: nguồn ghi thứ tự là các bundle của profile theo thứ tự (dsh-base rồi bundle ứng dụng như dsh-web-app), sau đó mới tới cordis.patch.yml của profile, home patch, --patch. Hình đã có khối dsh-web-app nhưng lời đọc nhảy thẳng từ dsh base sang patch của profile.",
+   "evidence": "DSH-ARCH docs/architecture.md dòng 23 (dsh-web-app adds the browser application) và dòng 25 (Layers apply to an empty entry list: the profile's ordered bundles, its cordis.patch.yml, the home patch, then --patch overlays)",
+   "fix": "Bên trên là bundle của từng profile, như dsh web app cho giao diện web, rồi tới file patch của profile, patch ở thư mục home, và cuối cùng các patch truyền khi chạy lệnh."},
+  {"severity": "thap", "segment": "s10-gia-cua-su-im-lang",
+   "claim": "repo dsh coi việc gọi next là luật bắt buộc.",
+   "problem": "hơi khái quát: luật của repo chỉ bắt listener chỉ quan sát hoặc chú thích phải gọi next(); listener chính sách sở hữu quyết định được phép trả về không gọi next (chính s07 nói vậy). Câu đứng sau vế 'listener chỉ để ghi log' nên đúng trong ngữ cảnh, nhưng nghe tách riêng thì thành 'luôn phải gọi next'.",
+   "evidence": "DSH-CORDIS-TUT docs/cordis-tutorial/04-events.md dòng 138 (a waterfall listener that only observes or annotates must call next() ... It is a standing rule of this repository); DSH-CORDIS docs/cordis-primer.md dòng 212",
+   "fix": "và repo dsh đặt thành luật: listener chỉ quan sát thì phải gọi next."},
+  {"severity": "thap", "segment": "s08-tools-result",
+   "claim": "Đó là đáp án cho câu hỏi đầu video: không dòng lõi nào bị sửa.",
+   "problem": "đúng với nguồn (không có lõi đặc quyền phải vá), nhưng ví dụ tool-logger trong tutorial chạy trong một app Cordis riêng; để đưa vào dsh thật, nguồn chỉ cách gắn qua một overlay --patch nhỏ. Nói thêm nửa câu này giúp câu 'không dòng lõi' khớp với thử thách s11 (sửa cấu hình hay sửa mã).",
+   "evidence": "DSH-ARCH docs/architecture.md dòng 11; DSH-CORDIS-TUT docs/cordis-tutorial/07-into-the-harness.md dòng 357 (Add your greet-tool.ts through a small --patch overlay)",
+   "fix": "Đó là đáp án cho câu hỏi đầu video: không dòng lõi nào bị sửa; muốn gắn vào dsh thật, bạn chỉ thêm một file patch nhỏ."}
+ ],
+ "notes": "Đã đối chiếu mọi câu với DSH-ARCH, DSH-CORDIS, DSH-CORDIS-TUT ở dsh@841f76d (HEAD): bốn phần là plugin, launcher/Loader, apply ném lỗi và lỗi gõ tên module qua logger, PENDING/inject, đảo dòng vẫn Hello, world!, trạng thái fiber và FAILED gồm kiểm tra cấu hình, effect, năm kiểu phát, đầu ra ** BLOCKED **, agent/pre-step và approval/request, tools/result và '[tool-logger] greet -> Hello, Cordis!', dsh-base/sdk-minimal, patch theo id, lệnh dsh --profile web --dump-config, developer preview (README dòng 11-13) đều có bằng chứng. Không có phát hiện cao hay vừa; ba phát hiện thấp là chỗ diễn đạt thiếu hoặc khái quát nhẹ."}

@@ -4,36 +4,28 @@
   "findings": [
     {
       "severity": "thap",
-      "segment": "s03-repo-is-spec",
-      "claim": "OpenAI, trong bài viết về harness engineering, coi repo là hệ thống ghi chép ... Bài giảng tóm lại thành nguyên tắc repo là spec, tức bản đặc tả có thẩm quyền cao nhất.",
-      "problem": "Câu đã viết lại theo verdict vòng 1 nên khác cách gán của nguồn ở HEAD: bài giảng (vi và en) vẫn viết OpenAI 'gọi đây là nguyên tắc repo là spec'. Kịch bản chuyển cụm này sang bài giảng là có chủ ý (bài gốc OpenAI dùng 'system of record'), và tiêu đề mục OpenAI ở HEAD đúng là 'system of record', nên không sai với HEAD về nội dung. Chỉ ghi lại để trọng tài biết nguồn chưa đổi cách gán.",
-      "evidence": "L03 @fe2c4eb docs/vi/lectures/lecture-03-why-the-repository-must-become-the-system-of-record/index.md dòng 16 ('Họ gọi đây là nguyên tắc \"repo là spec\"'), dòng 101 (tiêu đề mục OpenAI); docs/en/.../index.md dòng 16 ('They call this the \"repo as spec\" principle')",
-      "fix": "Giữ nguyên câu đã sửa."
+      "segment": "s06-vi-sao-repo-co-tieng-noi-cuoi",
+      "claim": "Bài giảng tóm lại thành nguyên tắc repo là spec, bản đặc tả có thẩm quyền cao nhất.",
+      "problem": "Ở HEAD, bài giảng (cả en và vi) gán 'repo as spec' cho OpenAI ('They call this the \"repo as spec\" principle'), không phải lời tóm của bài giảng. Kịch bản cố ý ghi là lời bài giảng theo sửa chữa đã qua review Sự thật (bài gốc OpenAI dùng 'system of record'), nên không sai với nguồn gốc; chỉ ghi nhận để trọng tài biết kịch bản khác cách gán của L03.",
+      "evidence": "L03 @HEAD: docs/en/lectures/lecture-03-why-the-repository-must-become-the-system-of-record/index.md dòng 16; docs/vi/.../index.md dòng 16",
+      "fix": "Giữ nguyên (đã có lý do ở review trước)."
     },
     {
       "severity": "thap",
-      "segment": "s03-repo-is-spec",
-      "claim": "Anthropic, trong tài liệu về agent chạy dài, cho mỗi phiên ghi lại tiến độ vào file và commit vào git để phiên sau đọc tiếp.",
-      "problem": "Ý này không có trong L03 ở HEAD: bài giảng chỉ nói Anthropic coi trạng thái liên tục là điều kiện cần và khả năng phục hồi kiến thức xuyên phiên quyết định tỷ lệ thành công. Chi tiết 'ghi tiến độ vào file + commit git' lấy từ bài Anthropic mà bài giảng dẫn ở mục Đọc thêm. Không sai về độ mới, nhưng bằng chứng nằm ở URL ngoài chứ không ở ref; vai Sự thật cần xác nhận đã mở URL. Nhãn hình 'Anthropic: tiến độ ghi vào file + git' cũng vậy.",
-      "evidence": "L03 @fe2c4eb docs/vi/.../index.md dòng 18 và dòng 122 (https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)",
-      "fix": "Giữ nếu su-that đã đối chiếu bài Anthropic; nếu chưa thì bám bài giảng: 'Anthropic, trong tài liệu về agent chạy dài, coi trạng thái lưu bền qua các phiên là điều kiện để tác vụ dài đi tiếp.'"
+      "segment": "s07-bon-nguyen-tac-ve-ban-do",
+      "claim": "Hai, có một tệp đầu vào chuẩn, thường là AGENTS chấm md hoặc CLAUDE chấm md, làm trang đích cho agent; năm mươi tới một trăm dòng là đủ.",
+      "problem": "Thiếu ý (không sai): nguồn nói trang đích phải giúp agent trả lời nhanh ba câu 'dự án là gì, chạy thế nào, xác minh ra sao'.",
+      "evidence": "L03 @HEAD: docs/vi/lectures/lecture-03-.../index.md dòng 69",
+      "fix": "Tuỳ chọn: '... làm trang đích, đủ để agent biết dự án là gì, chạy thế nào, xác minh ra sao; năm mươi tới một trăm dòng là đủ.'"
     },
     {
       "severity": "thap",
-      "segment": "s09-openai-evidence",
-      "claim": "OpenAI giữ kiến trúc, quyết định thiết kế, kế hoạch và tiến độ trong các tệp có quản lý phiên bản.",
-      "problem": "Bỏ sót (không bắt buộc), vẫn còn từ vòng 1: mục OpenAI ở HEAD nói nhóm dùng thư mục docs có cấu trúc và kiểm tra độ cập nhật cùng liên kết, là ví dụ thực tế cho nguyên tắc 4 và chống suy giảm kiến thức ở s07.",
-      "evidence": "L03 @fe2c4eb docs/vi/.../index.md dòng 103; docs/en/.../index.md dòng 103 ('structured docs directory, with checks for freshness and cross-links')",
-      "fix": "(s09, sau câu về tệp có quản lý phiên bản) Nhóm xếp chúng vào một thư mục docs có cấu trúc, và kiểm tra tự động xem tài liệu còn cập nhật, liên kết còn sống không."
-    },
-    {
-      "severity": "thap",
-      "segment": "s05-fresh-session",
-      "claim": "Mở một phiên agent mới, chỉ cho nó nhìn repo, rồi hỏi năm câu.",
-      "problem": "Đúng với bài giảng ở HEAD. Ý bỏ sót (không bắt buộc): code/system-of-record-checklist.md ở HEAD có bảy câu, thêm 'ứng dụng nên làm gì cho người dùng' và 'tiêu chuẩn chất lượng nào quan trọng'. Dùng năm câu của bài giảng là hợp lý.",
-      "evidence": "L03 @fe2c4eb docs/vi/.../code/system-of-record-checklist.md dòng 3-11; docs/en/.../code/system-of-record-checklist.md dòng 3-11",
-      "fix": "Không cần sửa."
+      "segment": "s09-openai-giu-tri-thuc-trong-repo",
+      "claim": "OpenAI làm sản phẩm nội bộ bằng Codex và giữ kiến trúc, quyết định thiết kế, kế hoạch, tiến độ trong tệp có quản lý phiên bản.",
+      "problem": "Thiếu ý (không sai): nguồn thêm rằng nhóm dùng thư mục docs có cấu trúc và kiểm tra độ cập nhật cùng liên kết, nối thẳng vào ý suy giảm kiến thức ở s10.",
+      "evidence": "L03 @HEAD: docs/vi/lectures/lecture-03-.../index.md dòng 103",
+      "fix": "Tuỳ chọn thêm: 'Họ dùng thư mục docs có cấu trúc và có kiểm tra tài liệu còn mới, liên kết còn sống.'"
     }
   ],
-  "notes": "Vòng 2. drift --video P0-03: lhe 0 commit mới từ pin fe2c4eb (cache HEAD = origin/main = fe2c4eb, 24/11/2026), nên không có diff. Đối chiếu lại s01-s10 với L03 ở HEAD (vi và en): s09 đã sửa thành 'được mở và hợp nhất' khớp dòng 109; s04 'hơn hẳn' khớp bản en; các số liệu (50/500, 50-100 dòng, ACID, 1.500 PR, 5 tháng, 3 kỹ sư, 3,5 PR/người/ngày, 7 người, <10%) còn đúng. Không có phát hiện cao hay vừa."
+  "notes": "sources.py drift --video P0-03: lhe 0 commit mới từ pin; HEAD = fe2c4eb trùng commit kịch bản ghi. Lần sửa cuối của L03 (95c42ed, revert audit) có trước pin; mọi ý, số liệu (1.500 PR, 5 tháng, 3 kỹ sư, 3,5 PR, 7 người, 50/500, 50-100 dòng, <10%, ACID, năm câu kiểm tra phiên mới, cấu trúc repo mẫu) còn khớp HEAD. Chỉ có ghi chú mức thấp."
 }

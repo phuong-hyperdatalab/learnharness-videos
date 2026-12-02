@@ -4,20 +4,28 @@
   "findings": [
     {
       "severity": "thap",
-      "segment": "s10-viec-lam-ngay",
-      "claim": "Nếu đã cài dsh, chạy lệnh dsh với profile web và cờ dump-config, rồi tìm ba thành phần đó trong cây plugin.",
-      "problem": "Kịch bản gợi ý người xem chạy lệnh dsh nhưng không nhắc dsh đang ở developer preview, cờ và cấu trúc cây có thể đổi theo bản. Lệnh tồn tại ở HEAD (apps/cli/src/args.ts:181, docs/cli-help.md:43), chỉ thiếu lời nhắc.",
-      "evidence": "dsh README.md:11-13 'DeepSeek Harness is in _developer preview_ ... THERE WILL BE COMPATIBILITY-BREAKING CHANGES.'; docs/architecture.md:31-35",
-      "fix": "Nếu đã cài dsh, chạy lệnh dsh với profile web và cờ dump-config, rồi tìm ba thành phần đó trong cây plugin. dsh vẫn đang ở bản developer preview, nên tên cờ có thể đổi theo từng bản."
+      "segment": "s03-hello-ts",
+      "claim": "$ node --import tsx ../../vendor/cordis/bin.js",
+      "problem": "Lệnh đúng từng ký tự ở HEAD, nhưng chỉ chạy được bên trong bản clone repo deepseek-harness đã pnpm install, từ thư mục tmp/cordis-tutorial (đường dẫn ../../vendor trỏ về repo). Kịch bản không nói, người xem chạy ở thư mục khác sẽ lỗi không tìm thấy file.",
+      "evidence": "dsh docs/cordis-tutorial/index.md mục Setup (git clone, pnpm install, mkdir -p tmp/cordis-tutorial, cd tmp/cordis-tutorial; 'Every chapter runs the same command from this directory')",
+      "fix": "Thêm nửa câu vào lời s03: 'Chạy lên từ thư mục tmp/cordis-tutorial trong bản clone repo dsh, màn hình in đúng câu chào.' Hoặc thêm nhãn nhỏ trên hình cạnh terminal: 'trong repo dsh · tmp/cordis-tutorial'."
     },
     {
       "severity": "thap",
-      "segment": "s05-effect",
-      "claim": "Mỗi plugin có một fiber đi từ chờ, đang nạp, đang chạy, tới đang gỡ và đã gỡ, hoặc rẽ sang thất bại nếu hàm apply ném lỗi.",
-      "problem": "Thiếu một nửa điều kiện: nguồn ghi FAILED khi apply hoặc bước kiểm tra cấu hình ném lỗi. Câu hiện tại không sai, chỉ chưa đủ.",
-      "evidence": "dsh docs/cordis-tutorial/02-lifecycle-and-effects.md:79 '**FAILED** — `apply` or config validation threw.'",
-      "fix": "... hoặc rẽ sang thất bại nếu hàm apply hay bước kiểm tra cấu hình ném lỗi."
+      "segment": "s10-gia-cua-su-im-lang",
+      "claim": "và repo dsh coi việc gọi next là luật bắt buộc.",
+      "problem": "Nói hơi rộng. Luật của repo là listener chỉ quan sát hoặc chú thích phải gọi next(); listener chính sách sở hữu quyết định được phép trả về không gọi next (chính s07 dùng điều này). Nghe tách câu dễ hiểu là mọi listener waterfall đều phải gọi next.",
+      "evidence": "dsh docs/cordis-tutorial/04-events.md dòng 138 ('a waterfall listener that only observes or annotates must call next() ... It is a standing rule of this repository'); docs/cordis-primer.md dòng 35 ('A policy listener can return without next() when it owns the decision, while a listener that only annotates or observes must delegate')",
+      "fix": "'... và repo dsh đặt thành luật: listener chỉ quan sát thì bắt buộc gọi next.'"
+    },
+    {
+      "severity": "thap",
+      "segment": "s08-tools-result",
+      "claim": "Đó là đáp án cho câu hỏi đầu video: không dòng lõi nào bị sửa.",
+      "problem": "Đúng với nguồn, nhưng ví dụ chạy trên launcher Cordis của tutorial, không phải một profile dsh. Nguồn chỉ cách đưa plugin vào dsh thật: thêm qua một overlay --patch nhỏ. s09 đã nói về --patch nhưng không nối với tool-logger, nên câu 'Với DeepSeek Harness, đáp án là không dòng nào' ở s01 thiếu bước cuối.",
+      "evidence": "dsh docs/cordis-tutorial/07-into-the-harness.md dòng 244 ('Add your greet-tool.ts through a small --patch overlay'); docs/architecture.md dòng 25, 37 ('Any row it prints can be replaced by a patch of your own')",
+      "fix": "Cuối s09 thêm: 'Muốn đưa tool logger vào dsh thật, bạn chỉ thêm một dòng trong một patch truyền qua cờ patch, không sửa mã lõi.'"
     }
   ],
-  "notes": "Nguồn dsh ở HEAD 841f76d trùng pin, drift 0 commit nên không có mục upgrade-guide mới cần đối chiếu. Đã git grep xác nhận tồn tại ở HEAD: lệnh dsh --profile web --dump-config, gói @deepseek-ai/dsh-base và @deepseek-ai/dsh-web-app, cordis.patch.yml, sự kiện tools/result, agent/pre-step và approval/request (waterfall), các service ctx.tools/ctx.llm/ctx.sessions, 5 kiểu phát sự kiện, chuỗi trạng thái fiber và code hello.ts/cordis.yml trên hình. Chỉ có 2 góp ý mức thấp, không có lỗi cao hay vừa."
+  "notes": "HEAD dsh = pin 841f76d nên không có upgrade-guide mới từ pin đến HEAD; mọi lệnh (node --import tsx ../../vendor/cordis/bin.js, dsh --profile web --dump-config), tên gói (dsh-base, dsh-web-app, dsh-sdk-minimal), sự kiện (tools/result, agent/pre-step, approval/request), trạng thái fiber, năm kiểu dispatch, đầu ra '** BLOCKED **' và '[tool-logger] greet -> Hello, Cordis!' đều khớp HEAD. Kịch bản có nhắc developer preview ở s11. Chỉ còn ba góp ý mức thấp."
 }

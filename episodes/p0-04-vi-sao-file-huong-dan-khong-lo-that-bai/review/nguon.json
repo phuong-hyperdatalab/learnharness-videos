@@ -1,24 +1,23 @@
-{"role": "nguon", "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
- "findings": [
-  {"severity": "thap", "segment": "s01-hook",
-   "claim": "Hai quy tắc phong cách code mâu thuẫn nhau, và nó chọn đại một cái.",
-   "problem": "Lệch số nhỏ so với HEAD: đoạn mở bài của L04 nói 'ba quy tắc phong cách code mâu thuẫn'. Ví dụ strict mode / any ở mục 'Tích lũy mâu thuẫn' mới là cặp hai.",
-   "evidence": "L04 @fe2c4eb docs/vi/lectures/lecture-04-why-one-giant-instruction-file-fails/index.md dòng 8 (ba quy tắc) và dòng 26 (strict mode vs any); bản en dòng 8 tương ứng",
-   "fix": "Vài quy tắc phong cách code mâu thuẫn nhau, và lần nào nó cũng chọn đại một cái."},
-  {"severity": "thap", "segment": "s08-rule-lifecycle",
-   "claim": "OpenAI và Anthropic cũng nói cùng một ý: file điều khiển agent phải ngắn và súc tích.",
-   "problem": "Nguồn nói hai bên 'ngầm ủng hộ' cách chia nhỏ, và hai câu là của hai ngữ cảnh khác nhau (OpenAI: tệp đầu vào 'ngắn và thiên về định tuyến'; Anthropic: thông tin điều khiển cho long-running agent 'súc tích và ưu tiên cao'). Câu kịch bản gộp lại thành một tuyên bố chung, hơi mạnh hơn nguồn.",
-   "evidence": "L04 @fe2c4eb index.md dòng 94",
-   "fix": "OpenAI và Anthropic cũng ngầm đồng ý: OpenAI muốn tệp đầu vào ngắn, thiên về định tuyến; Anthropic muốn thông tin điều khiển agent súc tích và ưu tiên cao."},
-  {"severity": "thap", "segment": "s09-evidence",
-   "claim": "ETH Zurich không thấy file ngữ cảnh cải thiện thành công nói chung, còn chi phí suy luận tăng hơn hai mươi phần trăm.",
-   "problem": "Đúng với HEAD nhưng bỏ phạm vi 'trong các thiết lập đã đánh giá' và khuyến nghị chính của nghiên cứu (giữ yêu cầu do con người viết ở mức tối thiểu), là ý khớp trực tiếp với thông điệp của tập.",
-   "evidence": "L04 @fe2c4eb index.md dòng 100",
-   "fix": "ETH Zurich, trong các thiết lập họ thử, không thấy file ngữ cảnh cải thiện thành công nói chung, còn chi phí suy luận tăng hơn hai mươi phần trăm; họ khuyên giữ phần con người viết ở mức tối thiểu."},
-  {"severity": "thap", "segment": "s01-hook",
-   "claim": "Tiêu đề video 'Vì sao một file hướng dẫn khổng lồ thất bại' (plan.json)",
-   "problem": "Ở HEAD bài giảng đã đổi tiêu đề hiển thị thành 'Bài 04. Chia hướng dẫn ra thành nhiều tệp' (en: 'Lecture 04. Split Instructions Across Files'); slug thư mục vẫn giữ tên cũ. Không sai nội dung, chỉ cần lưu ý khi ghi nguồn trong mô tả video để người xem tìm đúng bài.",
-   "evidence": "L04 @fe2c4eb index.md dòng 6; docs/en/.../index.md dòng 6",
-   "fix": "Trong mô tả video ghi nguồn 'Learn Harness Engineering, Bài 04: Chia hướng dẫn ra thành nhiều tệp'; lời đọc không cần đổi."}
- ],
- "notes": "lhe HEAD = pin fe2c4eb, drift --video P0-04 báo 0 commit mới; commit gần nhất chạm L04 là revert 95c42ed (20/10/2026), phần bằng chứng OpenAI/ETH/Lulla vẫn còn ở HEAD và mọi số liệu trong kịch bản (200K, 10-20K, 300/450/600 dòng, 50-200, ≤15, 50-150, ~100 dòng, >20%, 124 nhiệm vụ, 98,57→70,34 s, 2.925→2.440) khớp bản vi và en. Không có phát hiện cao/vừa; chỉ 4 điểm thấp về sắc thái và tiêu đề bài đã đổi."}
+{
+  "role": "nguon",
+  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+  "findings": [
+    {
+      "severity": "thap",
+      "segment": "s04-ngan-sach-ngu-canh",
+      "claim": "Bài giảng lấy ví dụ một cửa sổ hai trăm nghìn token. Một file hướng dẫn phình to có thể ăn mất mười đến hai mươi nghìn token ngay từ đầu.",
+      "problem": "Đúng với HEAD (dòng 18). Nguồn tự lệch: mục khái niệm (dòng 30) tính 8-15% trên cửa sổ 128K. Kịch bản chỉ dùng 200K và không nêu phần trăm nên không mâu thuẫn.",
+      "evidence": "L04 HEAD lhe@fe2c4eb, docs/vi/lectures/lecture-04-why-one-giant-instruction-file-fails/index.md dòng 18 và 30",
+      "fix": "Giữ nguyên; không thêm tỷ lệ phần trăm vào lời hay hình."
+    },
+    {
+      "severity": "thap",
+      "segment": "s09-bang-chung-con-mong",
+      "claim": "Lulla và cộng sự so cùng nhiệm vụ có và không có file AGENTS: thời gian trung vị giảm hai mươi tám phẩy sáu tư phần trăm.",
+      "problem": "Bỏ sót một giới hạn phụ ở HEAD: mỗi nhiệm vụ chỉ đổi tối đa 100 dòng và năm tệp (nhiệm vụ nhỏ). Không bắt buộc vì kịch bản đã nêu hai giới hạn chính (đo hiệu suất, không đo việc chia file, chưa kiểm đủ tính đúng).",
+      "evidence": "L04 HEAD lhe@fe2c4eb, docs/vi/.../index.md dòng 102 ('Mỗi nhiệm vụ đổi tối đa 100 dòng và năm tệp')",
+      "fix": "Tùy chọn: thêm vào thẻ Lulla ở hình chú thích xám 'nhiệm vụ nhỏ: ≤100 dòng, ≤5 tệp'; lời đọc giữ nguyên."
+    }
+  ],
+  "notes": "drift --video P0-04: 0 commit mới từ pin ở mọi nguồn; HEAD lhe = fe2c4eb khớp mốc trong kịch bản, lần sửa cuối của L04 là 95c42ed (20/10/2026). Hai phát hiện mức vừa của vòng 1 ở s09 (giới hạn không đo việc chia file; khuyến nghị ETH giữ yêu cầu tối thiểu, file ngắn không tự bảo đảm tốt hơn) đã được sửa đúng theo dòng 100 và 102. Mọi số liệu (300/450/600 dòng, 200K, 10-20K, 50-200 và 50-150 dòng, tối đa 15 ràng buộc, ~100 dòng, >20%, 124 nhiệm vụ, 10 repo, 98,57→70,34 giây, 2.925→2.440 token) và tiêu đề bài 'Chia hướng dẫn ra thành nhiều tệp' khớp HEAD; chỉ còn hai ghi chú mức thấp."
+}

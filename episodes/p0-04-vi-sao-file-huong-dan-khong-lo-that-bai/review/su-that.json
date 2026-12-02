@@ -1,39 +1,14 @@
-{
-  "role": "su-that",
-  "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
-  "findings": [
-    {
-      "severity": "thap",
-      "segment": "s01-hook",
-      "claim": "Hai quy tắc phong cách code mâu thuẫn nhau, và nó chọn đại một cái.",
-      "problem": "Lệch nhẹ số lượng so với nguồn: phần mở bài nói 'ba quy tắc phong cách code mâu thuẫn'. Ví dụ cụ thể ở mục 'Tích lũy mâu thuẫn' chỉ nêu hai (strict mode / any), nên hình hai thẻ vẫn khớp.",
-      "evidence": "L04 docs/vi/lectures/lecture-04-why-one-giant-instruction-file-fails/index.md dòng 8 ('ba quy tắc phong cách code mâu thuẫn'), dòng 26 (strict mode và any)",
-      "fix": "Mấy quy tắc phong cách code mâu thuẫn nhau, và lần nào nó cũng chọn đại một cái."
-    },
-    {
-      "severity": "thap",
-      "segment": "s08-rule-lifecycle",
-      "claim": "OpenAI và Anthropic cũng nói cùng một ý: file điều khiển agent phải ngắn và súc tích.",
-      "problem": "Mạnh hơn nguồn. Bài giảng viết hai bên 'ngầm ủng hộ' cách chia nhỏ: OpenAI nói tệp đầu vào nên 'ngắn và thiên về định tuyến', còn Anthropic nói thông tin điều khiển cho long-running agent nên 'súc tích và ưu tiên cao'. Câu này gộp hai ý làm một và đổi 'nên' thành 'phải'.",
-      "evidence": "L04 index.md dòng 94",
-      "fix": "OpenAI và Anthropic cũng nghiêng về cách này: OpenAI nói file đầu vào nên ngắn và thiên về định tuyến, Anthropic nói thông tin điều khiển agent nên súc tích và ưu tiên cao."
-    },
-    {
-      "severity": "thap",
-      "segment": "s09-evidence",
-      "claim": "Hình: chú thích \"đo hiệu suất, không đo đúng sai\"; lời: \"token đầu ra giảm mười sáu phẩy năm tám phần trăm\"; \"ETH Zurich không thấy file ngữ cảnh cải thiện thành công nói chung\"",
-      "problem": "Mọi số liệu đều đúng: gpt-5.2-codex, 124 nhiệm vụ, 10 repo, 98,57 → 70,34 giây (−28,64%), 2.925 → 2.440 token (−16,58%). Tôi đã đối chiếu với nguồn và bài arXiv. Có ba chỗ nói rộng hơn nguồn. (1) Bài báo có kiểm tra thủ công 50 đầu ra, chỉ là chưa đánh giá đầy đủ tính đúng đắn, nên viết 'không đo đúng sai' là quá tay. (2) Đây là token đầu ra trung vị. (3) Kết quả của ETH chỉ đúng 'trong các thiết lập đã đánh giá'.",
-      "evidence": "L04 index.md dòng 100 (ETH: 'trong các thiết lập đã đánh giá', chi phí suy luận tăng hơn 20%), dòng 102 (Lulla Table 1, 'không đánh giá đầy đủ tính đúng đắn chức năng'). Đã mở https://arxiv.org/html/2601.20404v2: số liệu Table 1 khớp, tác giả kiểm tra thủ công 50 đầu ra nhưng để việc đánh giá tính đúng đắn cho nghiên cứu sau.",
-      "fix": "Hình: đổi chú thích thành \"đo hiệu suất, chưa đánh giá đủ tính đúng\". Lời: \"token đầu ra trung vị giảm mười sáu phẩy năm tám phần trăm\" và \"ETH Zurich, trong các thiết lập họ thử, không thấy file ngữ cảnh cải thiện thành công nói chung\"."
-    },
-    {
-      "severity": "thap",
-      "segment": "s03-context-budget",
-      "claim": "Bài giảng lấy ví dụ một cửa sổ hai trăm nghìn token, mức tiêu chuẩn của Claude. Một file hướng dẫn phình to có thể ăn mất mười đến hai mươi nghìn token.",
-      "problem": "Có nguồn và đã gắn đúng cho bài giảng. Lưu ý: chính nguồn không thống nhất, vì mục 'Phình hướng dẫn' tính 10.000–20.000 token là 8–15% của cửa sổ 128K. Kịch bản không nói tỷ lệ phần trăm nên không sai. 'Mức tiêu chuẩn của Claude' là nhận định của bài giảng tại thời điểm viết. Nên giữ cách quy cho bài giảng như hiện tại và không nói thêm.",
-      "evidence": "L04 index.md dòng 18 (200K, tiêu chuẩn của Claude, 10-20K), dòng 30 (8-15% cửa sổ 128K)",
-      "fix": "Giữ nguyên. Nếu muốn an toàn hơn, nói: \"Bài giảng lấy ví dụ một cửa sổ hai trăm nghìn token.\""
-    }
-  ],
-  "notes": "Mọi con số, tên nghiên cứu và năm đều truy được về L04 ở HEAD fe2c4eb (index.md dòng 8–102): 300/600 dòng, 200K, 10–20K, Liu et al. 2023, 50–200 dòng, ≤15 ràng buộc, 50–150 dòng, ~100 dòng của OpenAI, ETH >20%, Lulla 124/10/98,57→70,34/2.925→2.440. Số liệu Lulla đã đối chiếu với arXiv. Tình huống 600 dòng và dòng 300 được nói rõ là ví dụ giả định. Không có phát hiện mức cao, chỉ có bốn chỗ diễn đạt mạnh hơn nguồn một chút."
-}
+{"role": "su-that", "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+ "findings": [
+  {"severity": "thap", "segment": "s01-truy-van-ghep-chuoi",
+   "claim": "Trong file AGENTS chấm md của repo, ở dòng ba trăm, có quy tắc ghi rõ mọi truy vấn phải dùng tham số. Agent đã đọc file đó.",
+   "problem": "Lời đọc s01 vẫn kể như sự kiện, phải sang câu đầu s02 mới nói là tình huống giả định. Hình có nhãn 'ví dụ giả định, L04' và ghi chú đầu kịch bản đã khai rõ dòng code ghép chuỗi SQL là dàn dựng, nên chấp nhận được; chỉ là người chỉ nghe tiếng có thể tưởng chuyện thật trong vài giây.",
+   "evidence": "L04 lhe@fe2c4eb docs/vi/lectures/lecture-04-why-one-giant-instruction-file-fails/index.md dòng 8 và 20 (tình huống 300/450/600 dòng, quy tắc tham số hóa ở dòng 300 là ví dụ bài giảng dựng; nguồn không có dòng code SQL hay câu 'Agent báo xong').",
+   "fix": "Không bắt buộc. Có thể mở bằng 'Giả sử agent báo xong...' để lời đọc tự nói là giả định."},
+  {"severity": "thap", "segment": "s08-quy-tac-co-han-dung",
+   "claim": "Anthropic khuyên thông tin điều khiển agent súc tích và ưu tiên cao.",
+   "problem": "Nguồn giới hạn câu của Anthropic vào thông tin điều khiển cho long-running agent; kịch bản bỏ phạm vi này. Cũng nguồn dùng 'nói' chứ không phải 'khuyên', và chỉ nói hai bên 'ngầm ủng hộ' chia nhỏ (kịch bản đã giữ chữ 'ngầm'). Sai lệch nhỏ, không đổi ý chính.",
+   "evidence": "L04 index.md dòng 94: Anthropic nói thông tin điều khiển cho long-running agent nên 'súc tích và ưu tiên cao'.",
+   "fix": "Anthropic khuyên thông tin điều khiển cho agent chạy dài súc tích và ưu tiên cao."}
+ ],
+ "notes": "Vòng 2: lỗi 'vừa' ở s09 vòng 1 đã sửa (lời đọc nói rõ không đo tác động của việc chia file và chưa kiểm đủ tính đúng; hình thêm chú thích 'không đo việc chia file', khớp dòng 102). Đối chiếu lại toàn bộ số liệu với L04 ở HEAD fe2c4eb: tiêu đề bài (d.6), 300/450/600 dòng (d.8), vòng xoáy thêm quy tắc (d.14-16), 200K và 10-20K token (d.18), Liu et al. 2023 (d.20, d.116), eval/phong cách hàm/WebSocket (d.22), nợ kỹ thuật (d.24), 50-200 dòng, tối đa 15 ràng buộc, lệnh make setup && make test (d.62), FastAPI/PostgreSQL 15 và ba docs/ (d.68, d.81-83), 50-150 dòng (d.86), đặt trong code (d.88), nguồn gốc/áp dụng/hết hạn (d.90), đầu hoặc cuối (d.92), OpenAI ~100 dòng + lint/CI, không báo cáo tỷ lệ thành công (d.98), ETH Zurich >20% và giữ yêu cầu tối thiểu (d.100), Lulla gpt-5.2-codex 124 nhiệm vụ 10 kho, 98,57→70,34 giây (−28,64%), 2.925→2.440 (−16,58%) (d.102) đều khớp. Chỉ còn hai điểm 'thấp', không cần chặn."}

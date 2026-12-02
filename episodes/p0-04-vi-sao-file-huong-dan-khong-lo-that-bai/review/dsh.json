@@ -1,6 +1,3 @@
-{
-  "role": "dsh",
-  "source_commits": {"lhe": "fe2c4eb"},
-  "findings": [],
-  "notes": "không áp dụng: P0-04 chỉ có ref L04 (nguồn lhe), không có ref thuộc dsh, installer, flow hay map. Kịch bản không hướng dẫn cài đặt dsh; chỉ câu kết ở s10 nhắc tên video kế (Cordis, dsh) đúng tiêu đề P4-02 trong plan.json."
-}
+{"role": "dsh", "source_commits": {"lhe": "fe2c4ebd2010aa877b504e141437729296c934e8"},
+ "findings": [],
+ "notes": "không áp dụng: P0-04 chỉ có ref L04 (nguồn lhe), không có ref thuộc dsh/installer/flow/map; kịch bản không hướng dẫn lệnh, gói, khoá cấu hình hay phiên bản dsh. Câu nhắc tập sau ở s10 ('Cordis, vì sao trong dsh mọi thứ đều là plugin') khớp README.md:7 của dsh ở HEAD."}

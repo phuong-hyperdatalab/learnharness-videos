@@ -56,9 +56,10 @@ Code: `templates/bbg.py`. Cảnh mẫu (ở kênh SWD): `../SWD-Videos/episodes/
 ## 6. Lời đọc
 
 - Câu ngắn, trực tiếp, mỗi câu một ý gắn với một thay đổi trên hình.
-- Mở bằng câu hỏi hoặc tình huống cụ thể (≤ 15 giây), rồi "hãy xem từng bước".
+- Mở theo kiểu mở đã chọn cho tập (flows/hooks.md, ≤ 15 giây); không dùng câu chuyển cố định "hãy xem từng bước". Cấu trúc cảnh theo flow của tập (FLOWS.md, flows/), không theo một khuôn chung.
 - Thuật ngữ tiếng Anh giữ nguyên khi người làm nghề vẫn nói vậy (cache, broker, partition), giải thích một lần.
-- Kết mỗi phần bằng một câu đánh đổi.
+- Đánh đổi nói ở chỗ flow đặt (thường một lần mỗi tập), không bắt buộc cuối mỗi phần. Kết theo kiểu kết đã chọn (flows/endings.md).
+- Hạn mức chống lặp (kiểm bằng `python tools/script_lint.py <MÃ>`): 750–1.000 từ, mỗi cảnh 40–90 từ; mỗi cụm "không phải… mà…", "đánh đổi", "hãy xem từng bước", "quay lại", "theo bài giảng" tối đa 1 lần/tập; tối đa 3 cảnh terminal và 4 chip/tập.
 
 ## 7. Thumbnail (khác video)
 
